@@ -17,59 +17,33 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top left, #0f2557 0%, #061126 55%, #020813 100%);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
+      color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5;
     }
     a { color: inherit; text-decoration: none; }
     .hidden { display: none !important; }
 
-    /* Ticker */
     .ticker-bar {
-      background: rgba(30, 58, 138, 0.9);
-      border-bottom: 1px solid rgba(96, 165, 250, 0.3);
-      padding: 6px 0;
-      font-size: 12px;
-      font-weight: 500;
-      color: #dbeafe;
-      overflow: hidden;
-      white-space: nowrap;
+      background: rgba(30, 58, 138, 0.9); border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 6px 0; font-size: 12px; font-weight: 500; color: #dbeafe; overflow: hidden; white-space: nowrap;
     }
-    .ticker-text {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 24s linear infinite;
-    }
+    .ticker-text { display: inline-block; padding-left: 100%; animation: marquee 24s linear infinite; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    /* Glass & Layout */
     .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 16px; }
     .glass {
-      background: rgba(15, 35, 78, 0.55);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(96, 165, 250, 0.25);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-      border-radius: 18px;
+      background: rgba(15, 35, 78, 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(96, 165, 250, 0.25); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); border-radius: 18px;
     }
     header.navbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(8, 20, 48, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(96, 165, 250, 0.22);
+      position: sticky; top: 0; z-index: 40; background: rgba(8, 20, 48, 0.85);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(96, 165, 250, 0.22);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; gap: 12px; flex-wrap: wrap;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, #3b82f6, #4338ca);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: #fff; box-shadow: 0 6px 16px rgba(59, 130, 246, 0.45);
+      width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6, #4338ca);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.45);
     }
     .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
     .brand p { font-size: 11px; color: #93c5fd; font-weight: 500; }
@@ -77,45 +51,39 @@
     .nav-links { display: flex; align-items: center; gap: 8px; }
     .nav-btn {
       padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.25);
-      background: rgba(30, 64, 175, 0.25); color: #e2e8f0;
-      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+      background: rgba(30, 64, 175, 0.25); color: #e2e8f0; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .nav-btn:hover { background: rgba(37, 99, 235, 0.5); color: #fff; }
     .nav-btn.admin { background: rgba(15, 23, 42, 0.85); color: #93c5fd; }
 
-    /* Buttons */
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 12px;
       padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4); transition: all 0.2s;
     }
     .btn-primary:hover { background: linear-gradient(135deg, #3b82f6, #2563eb); transform: translateY(-1px); }
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: rgba(15, 23, 42, 0.7); color: #e2e8f0;
-      border: 1px solid rgba(96, 165, 250, 0.4); border-radius: 12px;
-      padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+      background: rgba(15, 23, 42, 0.7); color: #e2e8f0; border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 12px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .btn-outline:hover { background: rgba(30, 58, 138, 0.55); }
     .btn-wa {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #059669; color: #fff; border: none; border-radius: 10px;
-      padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; background: #059669; color: #fff;
+      border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-wa:hover { background: #10b981; }
+    .btn-success {
+      display: inline-flex; align-items: center; gap: 6px; background: #059669; color: #fff;
+      border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
 
-    /* Main */
     main { flex: 1; padding: 24px 16px; }
-    .space-y > * + * { margin-top: 20px; }
-
-    /* Hero */
+    .space-y > * + * { margin-top: 18px; }
     .hero {
-      padding: 36px 28px;
-      background: linear-gradient(135deg, rgba(30, 64, 175, 0.4), rgba(10, 25, 47, 0.75));
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      border-radius: 20px;
+      padding: 36px 28px; background: linear-gradient(135deg, rgba(30, 64, 175, 0.4), rgba(10, 25, 47, 0.75));
+      border: 1px solid rgba(96, 165, 250, 0.3); border-radius: 20px;
     }
     .hero-badge {
       display: inline-block; padding: 5px 12px; border-radius: 999px;
@@ -126,111 +94,74 @@
     .hero p { font-size: 15px; color: #dbeafe; opacity: 0.9; max-width: 640px; margin: 12px 0 20px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* Search & Chips */
-    .section-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .section-head h3 { font-size: 19px; font-weight: 700; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .search-box { position: relative; width: 100%; max-width: 320px; }
     .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #93c5fd; font-size: 13px; }
     input, select, textarea {
-      width: 100%; padding: 10px 14px; border-radius: 11px;
-      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #fff; font-size: 13px; outline: none; font-family: inherit;
+      width: 100%; padding: 9px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.35); color: #fff; font-size: 13px; outline: none; font-family: inherit;
     }
-    input:focus, select:focus { border-color: #60a5fa; }
+    input:focus, select:focus, textarea:focus { border-color: #60a5fa; }
     .search-box input { padding-left: 36px; }
     .uppercase-input { text-transform: uppercase; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      border: 1px solid rgba(59, 130, 246, 0.35); background: rgba(15, 23, 42, 0.65);
-      color: #bfdbfe; cursor: pointer; transition: all 0.2s;
+      border: 1px solid rgba(59, 130, 246, 0.35); background: rgba(15, 23, 42, 0.65); color: #bfdbfe; cursor: pointer;
     }
     .chip.active, .chip:hover { background: #2563eb; border-color: #60a5fa; color: #fff; }
 
-    /* Grid & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 
     .service-card {
       background: linear-gradient(145deg, rgba(30, 64, 175, 0.28), rgba(10, 25, 47, 0.72));
-      border: 1px solid rgba(147, 197, 253, 0.2); border-radius: 16px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      border: 1px solid rgba(147, 197, 253, 0.2); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: all 0.25s;
     }
-    .service-card:hover {
-      transform: translateY(-4px); border-color: rgba(96, 165, 250, 0.6);
-      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.3);
-    }
-    .cat-pill {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      padding: 3px 10px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.22); color: #93c5fd;
-    }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(96, 165, 250, 0.6); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.3); }
+    .cat-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
     .service-card h4 { font-size: 16px; font-weight: 700; margin-top: 8px; }
     .service-card .ta { font-size: 12px; color: #93c5fd; margin-top: 2px; }
-    .card-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 12px; border-top: 1px solid rgba(96, 165, 250, 0.2);
-    }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(96, 165, 250, 0.2); }
     .price { font-size: 20px; font-weight: 800; color: #60a5fa; }
     .time { font-size: 11px; color: #cbd5e1; }
 
-    /* Forms & Panels */
-    .panel { max-width: 780px; margin: 0 auto; padding: 24px; }
+    .panel { max-width: 820px; margin: 0 auto; padding: 24px; }
     .panel-sm { max-width: 560px; margin: 0 auto; padding: 24px; }
     .panel-xs { max-width: 420px; margin: 0 auto; padding: 24px; }
     label { display: block; font-size: 12px; font-weight: 600; color: #dbeafe; margin-bottom: 5px; }
-    .notice-box {
-      padding: 12px 14px; border-radius: 12px; font-size: 12px;
-      background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a;
+    .notice-box { padding: 12px 14px; border-radius: 12px; font-size: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .qr-box { background: #fff; color: #0f172a; padding: 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .order-item { padding: 15px; border-radius: 14px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(59, 130, 246, 0.25); font-size: 13px; }
+    .builder-row {
+      padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8);
+      border: 1px solid rgba(96, 165, 250, 0.28); space-y: 10px;
     }
-    .qr-box {
-      background: #fff; color: #0f172a; padding: 16px; border-radius: 14px;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-    }
-    .order-item {
-      padding: 16px; border-radius: 14px; background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(59, 130, 246, 0.25); font-size: 13px;
-    }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; background: #2563eb; color: #fff;
-    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #2563eb; color: #fff; }
     .btn-link { color: #60a5fa; text-decoration: underline; font-size: 12px; cursor: pointer; }
     .btn-danger { color: #fb7185; background: none; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
-
-    /* Footer & Floating WA */
-    footer {
-      margin-top: 40px; padding: 22px 16px; text-align: center;
-      font-size: 12px; color: #bfdbfe; border-top: 1px solid rgba(96, 165, 250, 0.2);
-      background: rgba(8, 20, 48, 0.75);
-    }
-    .wa-float {
-      position: fixed; bottom: 20px; right: 20px; z-index: 50;
-      width: 54px; height: 54px; border-radius: 50%;
-      background: #10b981; color: #fff; font-size: 26px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.45); transition: transform 0.2s;
-    }
-    .wa-float:hover { transform: scale(1.08); background: #059669; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    footer { margin-top: 40px; padding: 22px 16px; text-align: center; font-size: 12px; color: #bfdbfe; border-top: 1px solid rgba(96, 165, 250, 0.2); background: rgba(8, 20, 48, 0.75); }
+    .wa-float {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50; width: 54px; height: 54px; border-radius: 50%;
+      background: #10b981; color: #fff; font-size: 26px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.45);
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Scrolling Ticker -->
   <div class="ticker-bar">
     <div id="siteTicker" class="ticker-text">
       Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Aadhaar Mobile Update, Certificates & PVC Print • Salem & Belukkurichi
     </div>
   </div>
 
-  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <div class="brand" onclick="showTab('home')">
@@ -248,7 +179,6 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="container">
 
     <!-- ================= HOME TAB ================= -->
@@ -380,28 +310,85 @@
         <div class="glass flex-between" style="padding:14px 18px;">
           <div class="flex-row">
             <button onclick="showAdminSub('orders')" class="btn-primary">Orders</button>
-            <button onclick="showAdminSub('services')" class="btn-outline">Services</button>
+            <button onclick="showAdminSub('services')" class="btn-outline">Services & Form Builder</button>
             <button onclick="showAdminSub('settings')" class="btn-outline">UPI / WhatsApp / Ticker</button>
           </div>
           <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
         </div>
 
+        <!-- ORDERS SUB -->
         <div id="admin-orders" class="glass space-y" style="padding:20px;">
-          <h3 style="font-size:15px;">Client Orders (Live Firestore)</h3>
+          <h3 style="font-size:16px;">Client Orders (Live Firestore)</h3>
           <div id="adminOrdersList" class="space-y"></div>
         </div>
 
-        <div id="admin-services" class="hidden glass space-y" style="padding:20px;">
-          <h3 style="font-size:15px;">Add Quick Service</h3>
-          <div class="grid-4">
-            <input id="newSvcNameEn" placeholder="Service Name (EN)" />
-            <input id="newSvcNameTa" placeholder="Service Name (TA)" />
-            <input id="newSvcFee" type="number" placeholder="Fee (₹)" />
-            <button onclick="addNewService()" class="btn-primary">+ Add Service</button>
+        <!-- SERVICES & ADVANCED FORM BUILDER SUB -->
+        <div id="admin-services" class="hidden space-y">
+          <div class="glass space-y" style="padding:22px;">
+            <div class="flex-between">
+              <h3 id="builderHeading" style="font-size:16px;font-weight:800;">
+                <i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Service & Advanced Form Builder
+              </h3>
+              <button onclick="resetBuilder()" class="btn-outline" style="font-size:12px;">+ New Service</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label>Category / பிரிவு *</label>
+                <input id="bCat" placeholder="e.g. e-Sevai Certificates, Identity, PVC Print" />
+              </div>
+              <div>
+                <label>Processing Time</label>
+                <input id="bTime" placeholder="e.g. 3-7 Days / Same Day" />
+              </div>
+              <div>
+                <label>Service Name (English) *</label>
+                <input id="bNameEn" placeholder="e.g. Income Certificate" />
+              </div>
+              <div>
+                <label>Service Name (Tamil)</label>
+                <input id="bNameTa" placeholder="e.g. வருமானச் சான்றிதழ்" />
+              </div>
+              <div>
+                <label>Service Fee (₹) *</label>
+                <input id="bFee" type="number" placeholder="150" />
+              </div>
+              <div>
+                <label>Admin Notice / Hint (Optional)</label>
+                <input id="bNotice" placeholder="e.g. Upload signed VAO form if needed" />
+              </div>
+            </div>
+
+            <!-- Downloadable Links -->
+            <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
+              <div class="flex-between">
+                <label style="margin:0;font-size:13px;color:#fde68a;"><i class="fa-solid fa-file-arrow-down"></i> Downloadable Blank Form Links (e.g. VAO Form)</label>
+                <button type="button" onclick="addDownloadLinkRow()" class="btn-outline" style="font-size:11px;padding:5px 10px;">+ Add Link</button>
+              </div>
+              <div id="builderLinksBox" class="space-y"></div>
+            </div>
+
+            <!-- Dynamic Fields -->
+            <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
+              <div class="flex-between">
+                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Custom Form Fields (Inputs, Polls & File Rules)</label>
+                <button type="button" onclick="addFieldRow()" class="btn-primary" style="font-size:11px;padding:6px 12px;">+ Add Form Field</button>
+              </div>
+              <div id="builderFieldsBox" class="space-y"></div>
+            </div>
+
+            <button onclick="saveFullService()" class="btn-success" style="width:100%;justify-content:center;padding:12px;font-size:14px;">
+              <i class="fa-solid fa-floppy-disk"></i> Save Service & Form to Live Site
+            </button>
           </div>
-          <div id="adminServicesList" class="space-y"></div>
+
+          <div class="glass space-y" style="padding:20px;">
+            <h3 style="font-size:15px;">Existing Services</h3>
+            <div id="adminServicesList" class="space-y"></div>
+          </div>
         </div>
 
+        <!-- SETTINGS SUB -->
         <div id="admin-settings" class="hidden glass space-y" style="padding:20px;max-width:560px;">
           <h3 style="font-size:15px;">Global Site Settings</h3>
           <div>
@@ -456,6 +443,7 @@
     let allServices = [];
     let activeCategory = "ALL";
     let selectedService = null;
+    let editingServiceId = null;
 
     const defaultServices = [
       {
@@ -463,8 +451,9 @@
         fee: 200, time: "3-7 Days", notice: "Keep Aadhaar linked mobile number ready for OTP.",
         downloadLinks: [],
         fields: [
-          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar Front & Back", labelTa: "ஆதார் நகல்", maxKb: 200 },
-          { id: "photo_doc", type: "file", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, widthPx: 213, heightPx: 213 }
+          { id: "father_name", type: "text", labelEn: "Father Name", labelTa: "தந்தை பெயர்", required: true },
+          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar Front & Back", labelTa: "ஆதார் நகல்", maxKb: 200, required: true },
+          { id: "photo_doc", type: "file", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, widthPx: 213, heightPx: 213, required: true }
         ]
       },
       {
@@ -472,15 +461,15 @@
         fee: 150, time: "5-10 Days", notice: "If parent community certificate is not available, download and upload signed VAO Form.",
         downloadLinks: [{ labelEn: "Download VAO Form", labelTa: "VAO படிவம் பதிவிறக்க", url: "https://tnesevai.tn.gov.in/" }],
         fields: [
-          { id: "photo_doc", type: "file", labelEn: "Applicant Photo", labelTa: "விண்ணப்பதாரர் புகைப்படம்", maxKb: 45 },
-          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar & Smart Card", labelTa: "ஆதார் & ரேஷன் கார்டு", maxKb: 200 }
+          { id: "photo_doc", type: "file", labelEn: "Applicant Photo", labelTa: "விண்ணப்பதாரர் புகைப்படம்", maxKb: 45, required: true },
+          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar & Smart Card", labelTa: "ஆதார் & ரேஷன் கார்டு", maxKb: 200, required: true }
         ]
       },
       {
         id: "pvc-card", category: "PVC Print", nameEn: "PVC Smart Card Printing", nameTa: "பிளாஸ்டிக் அடையாள அட்டைகள்",
         fee: 100, time: "Same Day", notice: "Upload clear original PDF or Front/Back photo.",
         downloadLinks: [],
-        fields: [{ id: "card_doc", type: "file", labelEn: "Card PDF / Image", labelTa: "அட்டை PDF / படம்", maxKb: 300 }]
+        fields: [{ id: "card_doc", type: "file", labelEn: "Card PDF / Image", labelTa: "அட்டை PDF / படம்", maxKb: 300, required: true }]
       }
     ];
 
@@ -499,8 +488,7 @@
       } else {
         allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       }
-      renderCategories();
-      renderServices();
+      renderCategories(); renderServices();
     }
 
     function renderCategories() {
@@ -525,10 +513,7 @@
             <p class="ta">${s.nameTa || ""}</p>
           </div>
           <div class="card-footer">
-            <div>
-              <div class="price">₹${s.fee}</div>
-              <div class="time">${s.time || "Fast"}</div>
-            </div>
+            <div><div class="price">₹${s.fee}</div><div class="time">${s.time || "Fast"}</div></div>
             <button onclick="openApply('${s.id}')" class="btn-primary">Apply Now</button>
           </div>
         </div>
@@ -574,16 +559,32 @@
 
       document.getElementById("applyDownloadLinks").innerHTML = (selectedService.downloadLinks || []).map(l => `
         <a href="${l.url}" target="_blank" class="btn-outline" style="border-color:#fbbf24;color:#fde68a;font-size:12px;">
-          <i class="fa-solid fa-download"></i> ${l.labelEn} / ${l.labelTa || ""}
+          <i class="fa-solid fa-download"></i> ${l.labelEn} ${l.labelTa ? '/ ' + l.labelTa : ''}
         </a>
       `).join("");
 
-      document.getElementById("dynamicFormFields").innerHTML = (selectedService.fields || []).map(f => `
-        <div>
-          <label>${f.labelEn} / ${f.labelTa || ""} <span style="color:#60a5fa;">(Max ${f.maxKb || 200} KB)</span></label>
-          <input data-field-id="${f.id}" data-maxkb="${f.maxKb || 200}" data-w="${f.widthPx || ''}" data-h="${f.heightPx || ''}" type="file" required class="dyn-file" />
-        </div>
-      `).join("");
+      document.getElementById("dynamicFormFields").innerHTML = (selectedService.fields || []).map(f => {
+        const req = f.required !== false ? "required" : "";
+        const label = `${f.labelEn} ${f.labelTa ? '/ ' + f.labelTa : ''} ${f.required !== false ? '*' : ''}`;
+        if (f.type === "file") {
+          const rule = `Max ${f.maxKb || 200} KB${f.widthPx && f.heightPx ? `, ${f.widthPx}×${f.heightPx} px` : ''}`;
+          return `<div><label>${label} <span style="color:#60a5fa;">(${rule})</span></label>
+            <input data-label="${f.labelEn}" data-maxkb="${f.maxKb || 200}" data-w="${f.widthPx || ''}" data-h="${f.heightPx || ''}" type="file" ${req} class="dyn-file" /></div>`;
+        }
+        if (f.type === "textarea") {
+          return `<div><label>${label}</label><textarea data-label="${f.labelEn}" class="dyn-input" rows="2" ${req}></textarea></div>`;
+        }
+        if (f.type === "dropdown") {
+          const opts = (f.options || "").split(",").map(o => o.trim()).filter(Boolean);
+          return `<div><label>${label}</label><select data-label="${f.labelEn}" class="dyn-input" ${req}>${opts.map(o => `<option>${o}</option>`).join("")}</select></div>`;
+        }
+        if (f.type === "radio") {
+          const opts = (f.options || "Yes,No").split(",").map(o => o.trim()).filter(Boolean);
+          return `<div><label>${label}</label><div class="flex-row">${opts.map(o => `<label style="display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;"><input style="width:auto;" type="radio" name="rad-${f.id}" value="${o}" data-label="${f.labelEn}" class="dyn-radio" ${req} /> ${o}</label>`).join("")}</div></div>`;
+        }
+        const cls = f.type === "text" ? "dyn-input uppercase-input" : "dyn-input";
+        return `<div><label>${label}</label><input data-label="${f.labelEn}" type="${f.type === 'date' ? 'date' : f.type === 'mobile' ? 'tel' : 'text'}" class="${cls}" ${req} /></div>`;
+      }).join("");
 
       const upiUrl = `upi://pay?pa=${encodeURIComponent(globalSettings.upiId)}&pn=${encodeURIComponent("Kings Technology")}&am=${selectedService.fee}&cu=INR`;
       document.getElementById("upiQrBox").innerHTML = "";
@@ -606,11 +607,17 @@
         const cOtpTime = document.getElementById("cOtpTime").value;
         const cUtr = document.getElementById("cUtr").value.trim();
 
+        const extraInputs = {};
+        document.querySelectorAll(".dyn-input").forEach(el => {
+          extraInputs[el.dataset.label] = el.type === "text" ? el.value.trim().toUpperCase() : el.value.trim();
+        });
+        document.querySelectorAll(".dyn-radio:checked").forEach(el => { extraInputs[el.dataset.label] = el.value; });
+
         const uploadedFiles = [];
         for (const inp of document.querySelectorAll(".dyn-file")) {
           if (inp.files[0]) {
             const url = await compressAndUpload(inp.files[0], Number(inp.dataset.maxkb) || 200, inp.dataset.w ? Number(inp.dataset.w) : null, inp.dataset.h ? Number(inp.dataset.h) : null);
-            uploadedFiles.push({ label: inp.dataset.fieldId, url });
+            uploadedFiles.push({ label: inp.dataset.label, url });
           }
         }
         const payFile = document.getElementById("cPayScreenshot").files[0];
@@ -619,7 +626,7 @@
         await db.collection("orders").doc(orderId).set({
           orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
           clientName: cName, mobile: cMobile, area: cArea, otpCallTime: cOtpTime,
-          paymentUtr: cUtr, paymentScreenshotUrl, files: uploadedFiles,
+          extraInputs, paymentUtr: cUtr, paymentScreenshotUrl, files: uploadedFiles,
           status: "Pending", ackNumber: "", adminRemarks: "", createdAt: new Date().toISOString()
         });
 
@@ -649,23 +656,18 @@
       const waMsg = encodeURIComponent(`Hi Kings Technology,\nI want to track my application status.\n\nName: ${order.clientName}\nService: ${order.serviceName}\nACK Number: ${order.ackNumber || order.orderId}\n\nPlease update me.`);
       box.innerHTML = `
         <div class="order-item space-y">
-          <div class="flex-between">
-            <strong style="color:#93c5fd;">${order.orderId}</strong>
-            <span class="badge">${order.status}</span>
-          </div>
+          <div class="flex-between"><strong style="color:#93c5fd;">${order.orderId}</strong><span class="badge">${order.status}</span></div>
           <div><b>Name:</b> ${order.clientName} | <b>Service:</b> ${order.serviceName}</div>
           ${order.ackNumber ? `<div><b>ACK Number:</b> <span style="color:#34d399;font-family:monospace;">${order.ackNumber}</span></div>` : ""}
           ${order.adminRemarks ? `<div class="notice-box"><b>Remarks:</b> ${order.adminRemarks}</div>` : ""}
           <div class="flex-row">
             ${order.ackFileUrl ? `<a href="${order.ackFileUrl}" target="_blank" class="btn-primary">Download ACK</a>` : ""}
-            <a href="https://wa.me/${globalSettings.whatsappNumber}?text=${waMsg}" target="_blank" class="btn-wa">
-              <i class="fa-brands fa-whatsapp"></i> Track with WhatsApp
-            </a>
+            <a href="https://wa.me/${globalSettings.whatsappNumber}?text=${waMsg}" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> Track with WhatsApp</a>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
+    // ================= ADMIN AUTH & BUILDER =================
     auth.onAuthStateChanged(user => {
       if (user) {
         document.getElementById("adminLoginBox").classList.add("hidden");
@@ -678,9 +680,8 @@
     });
 
     async function adminSignIn() {
-      try {
-        await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
-      } catch (e) { document.getElementById("loginErr").textContent = e.message; }
+      try { await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value); }
+      catch (e) { document.getElementById("loginErr").textContent = e.message; }
     }
     function adminSignOut() { auth.signOut(); }
     function showAdminSub(id) {
@@ -694,27 +695,23 @@
       if (snap.empty) { box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No orders yet.</p>`; return; }
       box.innerHTML = snap.docs.map(d => {
         const o = d.data();
+        const extras = Object.entries(o.extraInputs || {}).map(([k,v]) => `<span><b>${k}:</b> ${v}</span>`).join(" | ");
         return `
           <div class="order-item space-y">
-            <div class="flex-between">
-              <strong style="color:#93c5fd;">${o.orderId} — ${o.clientName} (${o.serviceName})</strong>
-              <span class="badge">${o.status}</span>
-            </div>
+            <div class="flex-between"><strong style="color:#93c5fd;">${o.orderId} — ${o.clientName} (${o.serviceName})</strong><span class="badge">${o.status}</span></div>
             <div>Mobile: ${o.mobile} | Area: ${o.area} | OTP Time: ${o.otpCallTime} | UTR: <b>${o.paymentUtr}</b></div>
+            ${extras ? `<div style="font-size:12px;color:#bfdbfe;">${extras}</div>` : ""}
             <div class="flex-row">
-              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" target="_blank" class="btn-link" style="color:#34d399;">View Payment Screenshot</a>` : ""}
-              ${(o.files || []).map(f => `<a href="${f.url}" target="_blank" class="btn-link">File: ${f.label}</a>`).join("")}
+              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" target="_blank" class="btn-link" style="color:#34d399;">Payment Screenshot</a>` : ""}
+              ${(o.files || []).map(f => `<a href="${f.url}" target="_blank" class="btn-link">${f.label}</a>`).join("")}
             </div>
             <div class="grid-4">
-              <select id="st-${o.orderId}">
-                ${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}
-              </select>
+              <select id="st-${o.orderId}">${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select>
               <input id="ack-${o.orderId}" value="${o.ackNumber || ''}" placeholder="ACK Number" />
               <input id="rem-${o.orderId}" value="${o.adminRemarks || ''}" placeholder="Admin Remarks" />
               <button onclick="updateOrder('${o.orderId}')" class="btn-primary">Save Update</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
@@ -727,30 +724,137 @@
       alert("Order updated!"); loadAdminOrders();
     }
 
+    // ---- FORM BUILDER FUNCTIONS ----
+    function resetBuilder() {
+      editingServiceId = null;
+      document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form`;
+      ["bCat","bTime","bNameEn","bNameTa","bFee","bNotice"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("builderLinksBox").innerHTML = "";
+      document.getElementById("builderFieldsBox").innerHTML = "";
+      addFieldRow({ type: "file", labelEn: "Aadhaar Card", labelTa: "ஆதார் நகல்", maxKb: 200, required: true });
+    }
+
+    function addDownloadLinkRow(l = {}) {
+      const div = document.createElement("div");
+      div.className = "builder-row dl-row grid-4";
+      div.innerHTML = `
+        <input class="dl-en" placeholder="Button Label (EN)" value="${l.labelEn || ''}" />
+        <input class="dl-ta" placeholder="Button Label (TA)" value="${l.labelTa || ''}" />
+        <input class="dl-url" placeholder="PDF / Link URL" value="${l.url || ''}" />
+        <button type="button" onclick="this.parentElement.remove()" class="btn-danger">Remove Link</button>
+      `;
+      document.getElementById("builderLinksBox").appendChild(div);
+    }
+
+    function addFieldRow(f = {}) {
+      const div = document.createElement("div");
+      div.className = "builder-row f-row space-y";
+      const t = f.type || "file";
+      div.innerHTML = `
+        <div class="grid-4">
+          <select class="f-type">
+            ${["file","text","mobile","date","dropdown","radio","textarea"].map(opt => `<option value="${opt}" ${t===opt?'selected':''}>${opt.toUpperCase()}</option>`).join("")}
+          </select>
+          <input class="f-en" placeholder="Label (English)" value="${f.labelEn || ''}" />
+          <input class="f-ta" placeholder="Label (Tamil)" value="${f.labelTa || ''}" />
+          <select class="f-req">
+            <option value="true" ${f.required!==false?'selected':''}>Required *</option>
+            <option value="false" ${f.required===false?'selected':''}>Optional</option>
+          </select>
+        </div>
+        <div class="grid-4">
+          <input class="f-kb" type="number" placeholder="Max KB (e.g. 45 / 200)" value="${f.maxKb || ''}" />
+          <input class="f-w" type="number" placeholder="Width px (Optional)" value="${f.widthPx || ''}" />
+          <input class="f-h" type="number" placeholder="Height px (Optional)" value="${f.heightPx || ''}" />
+          <input class="f-opts" placeholder="Options (comma separated)" value="${f.options || ''}" />
+        </div>
+        <div style="text-align:right;">
+          <button type="button" onclick="this.closest('.f-row').remove()" class="btn-danger"><i class="fa-solid fa-trash"></i> Remove Field</button>
+        </div>
+      `;
+      document.getElementById("builderFieldsBox").appendChild(div);
+    }
+
+    function editService(id) {
+      const s = allServices.find(x => x.id === id);
+      if (!s) return;
+      editingServiceId = id;
+      document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-pen-to-square" style="color:#34d399;"></i> Editing: ${s.nameEn}`;
+      document.getElementById("bCat").value = s.category || "";
+      document.getElementById("bTime").value = s.time || "";
+      document.getElementById("bNameEn").value = s.nameEn || "";
+      document.getElementById("bNameTa").value = s.nameTa || "";
+      document.getElementById("bFee").value = s.fee || 0;
+      document.getElementById("bNotice").value = s.notice || "";
+
+      document.getElementById("builderLinksBox").innerHTML = "";
+      (s.downloadLinks || []).forEach(l => addDownloadLinkRow(l));
+
+      document.getElementById("builderFieldsBox").innerHTML = "";
+      (s.fields || []).forEach(f => addFieldRow(f));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function saveFullService() {
+      const nameEn = document.getElementById("bNameEn").value.trim();
+      if (!nameEn) { alert("Enter Service Name (English)"); return; }
+      const id = editingServiceId || nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const downloadLinks = [...document.querySelectorAll(".dl-row")].map(r => ({
+        labelEn: r.querySelector(".dl-en").value.trim(),
+        labelTa: r.querySelector(".dl-ta").value.trim(),
+        url: r.querySelector(".dl-url").value.trim()
+      })).filter(l => l.url);
+
+      const fields = [...document.querySelectorAll(".f-row")].map((r, i) => ({
+        id: "f_" + i + "_" + Date.now(),
+        type: r.querySelector(".f-type").value,
+        labelEn: r.querySelector(".f-en").value.trim() || "Field",
+        labelTa: r.querySelector(".f-ta").value.trim(),
+        required: r.querySelector(".f-req").value === "true",
+        maxKb: Number(r.querySelector(".f-kb").value) || 200,
+        widthPx: Number(r.querySelector(".f-w").value) || null,
+        heightPx: Number(r.querySelector(".f-h").value) || null,
+        options: r.querySelector(".f-opts").value.trim()
+      }));
+
+      const svc = {
+        id,
+        category: document.getElementById("bCat").value.trim() || "e-Sevai Services",
+        time: document.getElementById("bTime").value.trim() || "3-5 Days",
+        nameEn,
+        nameTa: document.getElementById("bNameTa").value.trim(),
+        fee: Number(document.getElementById("bFee").value) || 100,
+        notice: document.getElementById("bNotice").value.trim(),
+        downloadLinks,
+        fields
+      };
+      await db.collection("services").doc(id).set(svc);
+      const idx = allServices.findIndex(x => x.id === id);
+      if (idx >= 0) allServices[idx] = svc; else allServices.push(svc);
+      renderServices(); renderCategories(); renderAdminServices(); resetBuilder();
+      alert("Service & Form saved live to Firestore!");
+    }
+
     function renderAdminServices() {
       document.getElementById("adminServicesList").innerHTML = allServices.map(s => `
-        <div class="order-item flex-between" style="padding:10px 14px;">
-          <span><b>${s.nameEn}</b> (${s.nameTa || ""}) — ₹${s.fee}</span>
-          <button onclick="deleteService('${s.id}')" class="btn-danger">Delete</button>
+        <div class="order-item flex-between" style="padding:12px 14px;">
+          <div>
+            <b>${s.nameEn}</b> (${s.nameTa || ""}) — <span style="color:#60a5fa;">₹${s.fee}</span>
+            <div style="font-size:11px;color:#93c5fd;">${s.category} • ${(s.fields||[]).length} form fields</div>
+          </div>
+          <div class="flex-row">
+            <button onclick="editService('${s.id}')" class="btn-outline" style="padding:5px 10px;font-size:11px;">Edit Form</button>
+            <button onclick="deleteService('${s.id}')" class="btn-danger">Delete</button>
+          </div>
         </div>
       `).join("");
     }
 
-    async function addNewService() {
-      const nameEn = document.getElementById("newSvcNameEn").value.trim();
-      const nameTa = document.getElementById("newSvcNameTa").value.trim();
-      const fee = Number(document.getElementById("newSvcFee").value) || 100;
-      if (!nameEn) return;
-      const id = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      const svc = { id, category: "e-Sevai Services", nameEn, nameTa, fee, time: "3-5 Days", notice: "", downloadLinks: [], fields: [{ id: "doc1", type: "file", labelEn: "Required Document", labelTa: "ஆவணம்", maxKb: 200 }] };
-      await db.collection("services").doc(id).set(svc);
-      allServices.push(svc); renderServices(); renderAdminServices(); renderCategories();
-    }
-
     async function deleteService(id) {
+      if (!confirm("Delete this service?")) return;
       await db.collection("services").doc(id).delete();
       allServices = allServices.filter(s => s.id !== id);
-      renderServices(); renderAdminServices();
+      renderServices(); renderAdminServices(); renderCategories();
     }
 
     function loadAdminSettings() {
