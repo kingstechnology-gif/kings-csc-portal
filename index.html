@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kings Technology — CSC & e-Sevai Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Firebase v10 Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #0f2557 0%, #061126 55%, #020813 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 35, 78, 0.45);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(30, 64, 175, 0.25), rgba(10, 25, 47, 0.65));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(147, 197, 253, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.55);
+      box-shadow: 0 16px 36px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      transform: translateY(-1px);
+    }
+    .uppercase-input { text-transform: uppercase; }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-text { display: inline-block; animation: marquee 24s linear infinite; }
+    @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- Top Scrolling Ticker -->
+  <div class="bg-blue-900/80 border-b border-blue-500/30 py-1.5 text-xs font-medium text-blue-100 ticker-wrap">
+    <div id="siteTicker" class="ticker-text">
+      Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Aadhaar Mobile Update, Certificates & PVC Print • Salem & Belukkurichi
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="glass sticky top-0 z-40 border-b border-blue-500/20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showTab('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center shadow-lg">
+          <i class="fa-solid fa-crown text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base md:text-lg tracking-tight leading-none text-white">KINGS TECHNOLOGY</h1>
+          <p class="text-[11px] text-blue-300 font-medium">CSC & e-Sevai Portal • Salem & Belukkurichi</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 text-xs md:text-sm font-semibold">
+        <button onclick="showTab('home')" id="nav-home" class="px-3 py-2 rounded-lg bg-blue-600/30 text-blue-100 hover:bg-blue-600/50 transition">
+          Home <span class="hidden sm:inline text-[11px] opacity-80">/ முகப்பு</span>
+        </button>
+        <button onclick="showTab('track')" id="nav-track" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-blue-600/30 transition">
+          Track <span class="hidden sm:inline text-[11px] opacity-80">/ நிலை</span>
+        </button>
+        <button onclick="showTab('admin')" id="nav-admin" class="px-3 py-2 rounded-lg bg-slate-800/80 border border-blue-400/30 text-blue-200 hover:bg-blue-700/40 transition">
+          <i class="fa-solid fa-lock mr-1"></i>Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ================= HOME TAB ================= -->
+    <section id="tab-home" class="space-y-6">
+      <!-- Hero Banner / 24h Override -->
+      <div id="heroSlider" class="relative overflow-hidden rounded-2xl glass border border-blue-400/30 p-6 md:p-10">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/40 text-blue-200 text-xs font-semibold">
+            <i class="fa-solid fa-bolt mr-1"></i>Fast Online Service / விரைவான ஆன்லைன் சேவை
+          </span>
+          <h2 id="heroTitle" class="text-2xl md:text-4xl font-extrabold leading-tight">
+            Apply PAN, Certificates & PVC Cards Online
+          </h2>
+          <p id="heroSub" class="text-sm md:text-base text-blue-100/85">
+            Auto-compressed document upload, instant UPI QR payment & real-time WhatsApp acknowledgement tracking.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#servicesSection" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold text-white">
+              Browse Services / சேவைகள்
+            </a>
+            <button onclick="showTab('track')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/70 border border-blue-400/40 hover:bg-blue-900/50 transition">
+              Track Status / நிலையை அறிய
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Categories -->
+      <div id="servicesSection" class="space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
+          <h3 class="text-lg font-bold">Available Services <span class="text-blue-300 text-sm font-normal">/ சேவைகள்</span></h3>
+          <div class="relative w-full md:w-80">
+            <i class="fa-solid fa-search absolute left-3.5 top-3 text-blue-300 text-sm"></i>
+            <input id="serviceSearch" oninput="renderServices()" type="text" placeholder="Search PAN, Community, Voter..."
+              class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm focus:outline-none focus:border-blue-400" />
+          </div>
+        </div>
+
+        <div id="categoryChips" class="flex flex-wrap gap-2"></div>
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= APPLY FORM TAB ================= -->
+    <section id="tab-apply" class="hidden max-w-3xl mx-auto space-y-5">
+      <button onclick="showTab('home')" class="text-xs font-semibold text-blue-300 hover:text-white flex items-center gap-1">
+        <i class="fa-solid fa-arrow-left"></i> Back to Services / பின் செல்ல
+      </button>
+
+      <div class="glass rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-blue-500/20 pb-4">
+          <div>
+            <h2 id="applyTitle" class="text-xl font-extrabold"></h2>
+            <p id="applyTitleTa" class="text-sm text-blue-300"></p>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-extrabold text-blue-400">₹<span id="applyFee">0</span></div>
+            <div id="applyTime" class="text-xs text-slate-300"></div>
+          </div>
+        </div>
+
+        <div id="applyNotice" class="hidden p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs"></div>
+        <div id="applyDownloadLinks" class="space-y-2"></div>
+
+        <form id="clientApplicationForm" onsubmit="submitOrder(event)" class="space-y-4">
+          <!-- Core Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Full Name / முழுப் பெயர் *</label>
+              <input id="cName" required type="text" placeholder="ENTER FULL NAME"
+                class="uppercase-input w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm focus:border-blue-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Mobile Number / மொபைல் எண் *</label>
+              <input id="cMobile" required type="tel" maxlength="10" placeholder="10-digit number"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm focus:border-blue-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Area / Village / ஊர் *</label>
+              <input id="cArea" required type="text" placeholder="E.G. BELUKKURICHI"
+                class="uppercase-input w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm focus:border-blue-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">OTP Call Preferred Time / அழைக்க வேண்டிய நேரம் *</label>
+              <select id="cOtpTime" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm focus:border-blue-400 outline-none">
+                <option value="Anytime (Working Hours)">Anytime (Working Hours / பணி நேரத்தில்)</option>
+                <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM / காலை)</option>
+                <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM / மதியம்)</option>
+                <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM / மாலை)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Fields -->
+          <div id="dynamicFormFields" class="space-y-4"></div>
+
+          <!-- UPI QR + Screenshot Upload Side-by-Side -->
+          <div class="border-t border-blue-500/20 pt-5 space-y-3">
+            <h3 class="text-sm font-bold text-blue-200"><i class="fa-solid fa-qrcode mr-1.5"></i>Payment Verification / கட்டணச் சரிபார்ப்பு</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div class="p-4 rounded-xl bg-white text-slate-900 flex flex-col items-center gap-2">
+                <div id="upiQrBox"></div>
+                <div class="text-xs font-bold" id="upiIdLabel"></div>
+                <a id="upiPayBtn" href="#" class="text-xs font-bold text-blue-700 underline">Open GPay / PhonePe</a>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">12-Digit UTR / Transaction ID *</label>
+                  <input id="cUtr" required type="text" placeholder="Enter 12-digit UTR number"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் *</label>
+                  <input id="cPayScreenshot" required type="file" accept="image/*"
+                    class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold" />
+                  <p class="text-[11px] text-blue-300 mt-1">Auto-compresses to ~45 KB before uploading.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="submitOrderBtn" type="submit" class="btn-primary w-full py-3 rounded-xl font-bold text-sm text-white">
+            Submit Application / விண்ணப்பத்தை சமர்ப்பிக்கவும்
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TRACK TAB ================= -->
+    <section id="tab-track" class="hidden max-w-2xl mx-auto space-y-5">
+      <div class="glass rounded-2xl p-6 space-y-4">
+        <h2 class="text-xl font-extrabold">Track Application <span class="text-sm font-normal text-blue-300">/ விண்ணப்ப நிலை</span></h2>
+        <div class="flex gap-2">
+          <input id="trackInput" type="text" placeholder="Order ID (KT-2026-...) or Mobile Number"
+            class="uppercase-input flex-1 px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm outline-none" />
+          <button onclick="trackOrder()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Track</button>
+        </div>
+        <div id="trackResult" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN TAB ================= -->
+    <section id="tab-admin" class="hidden space-y-5">
+      <!-- Login View -->
+      <div id="adminLoginBox" class="max-w-md mx-auto glass rounded-2xl p-6 space-y-4">
+        <h2 class="text-xl font-extrabold text-center">Admin Login</h2>
+        <p class="text-xs text-center text-blue-300">Firebase Authentication (`kings-csc-portal`)</p>
+        <input id="adminEmail" type="email" placeholder="Admin Email" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm" />
+        <input id="adminPass" type="password" placeholder="Password" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-blue-500/30 text-sm" />
+        <button onclick="adminSignIn()" class="btn-primary w-full py-2.5 rounded-xl font-bold text-sm">Sign In</button>
+        <p id="loginErr" class="text-xs text-rose-400 text-center"></p>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="adminDashBox" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 glass rounded-2xl p-4">
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <button onclick="showAdminSub('orders')" class="px-3 py-2 rounded-lg bg-blue-600">Orders</button>
+            <button onclick="showAdminSub('services')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-blue-700">Services & Form Rules</button>
+            <button onclick="showAdminSub('settings')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-blue-700">UPI / WhatsApp / Slider</button>
+          </div>
+          <button onclick="adminSignOut()" class="px-3 py-2 rounded-lg bg-rose-600/80 text-xs font-bold">Logout</button>
+        </div>
+
+        <!-- Orders Sub -->
+        <div id="admin-orders" class="glass rounded-2xl p-5 space-y-3 overflow-x-auto">
+          <h3 class="font-bold text-sm">Client Orders (Live Firestore)</h3>
+          <div id="adminOrdersList" class="space-y-3"></div>
+        </div>
+
+        <!-- Services Sub -->
+        <div id="admin-services" class="hidden glass rounded-2xl p-5 space-y-4">
+          <h3 class="font-bold text-sm">Add Quick Service</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <input id="newSvcNameEn" placeholder="Service Name (EN)" class="px-3 py-2 rounded-lg bg-slate-900 border border-blue-500/30" />
+            <input id="newSvcNameTa" placeholder="Service Name (TA)" class="px-3 py-2 rounded-lg bg-slate-900 border border-blue-500/30" />
+            <input id="newSvcFee" type="number" placeholder="Fee (₹)" class="px-3 py-2 rounded-lg bg-slate-900 border border-blue-500/30" />
+            <button onclick="addNewService()" class="btn-primary rounded-lg font-bold">+ Add Service</button>
+          </div>
+          <div id="adminServicesList" class="space-y-2 pt-2"></div>
+        </div>
+
+        <!-- Settings Sub -->
+        <div id="admin-settings" class="hidden glass rounded-2xl p-5 space-y-4 max-w-xl">
+          <h3 class="font-bold text-sm">Global Site Settings (Live Firestore)</h3>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs text-blue-300">UPI ID (Dynamic QR)</label>
+              <input id="setUpiId" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-blue-500/30" />
+            </div>
+            <div>
+              <label class="text-xs text-blue-300">WhatsApp Number (with 91)</label>
+              <input id="setWhatsapp" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-blue-500/30" />
+            </div>
+            <div>
+              <label class="text-xs text-blue-300">Scrolling Ticker Notice</label>
+              <input id="setTicker" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-blue-500/30" />
+            </div>
+            <button onclick="saveGlobalSettings()" class="btn-primary px-5 py-2 rounded-lg font-bold">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="glass border-t border-blue-500/20 mt-10 py-6 text-center text-xs text-blue-200/80 space-y-1">
+    <p class="font-bold text-white">KINGS TECHNOLOGY — CSC & e-Sevai Portal</p>
+    <p>Salem (Near Sona College) • Belukkurichi (Sandhai Road, Near Govt School), Namakkal — 637402</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWaBtn" href="https://wa.me/917845573455" target="_blank"
+    class="fixed bottom-5 right-5 w-13 h-13 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl flex items-center justify-center z-50 transition">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+  </a>
+
+  <script>
+    // ================= 1. FIREBASE & CLOUDINARY CONFIG =================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBnWuydXB1FBHx6aQqwKbbBh1ALgzzjCOw",
+      authDomain: "kings-csc-portal.firebaseapp.com",
+      projectId: "kings-csc-portal",
+      storageBucket: "kings-csc-portal.firebasestorage.app",
+      messagingSenderId: "42961717995",
+      appId: "1:42961717995:web:45f65fbed398f02f590cae",
+      measurementId: "G-X7LBK3LEX6"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const CLOUDINARY_CLOUD = "myg0e0qc";
+    const CLOUDINARY_PRESET = "kings_csc_upload";
+
+    let globalSettings = {
+      upiId: "kingstechnology@okaxis",
+      whatsappNumber: "917845573455",
+      tickerText: "Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Certificates & PVC Print"
+    };
+    let allServices = [];
+    let activeCategory = "ALL";
+    let selectedService = null;
+
+    // ================= 2. SEED & LOAD DATA =================
+    const defaultServices = [
+      {
+        id: "pan-card", category: "Identity", nameEn: "PAN Card (New / Correction)", nameTa: "பான் கார்டு",
+        fee: 200, time: "3-7 Days", notice: "Keep Aadhaar linked mobile number ready for OTP.",
+        downloadLinks: [],
+        fields: [
+          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar Front & Back", labelTa: "ஆதார் நகல்", maxKb: 200 },
+          { id: "photo_doc", type: "file", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, widthPx: 213, heightPx: 213 }
+        ]
+      },
+      {
+        id: "community-cert", category: "e-Sevai Certificates", nameEn: "Community Certificate", nameTa: "சாதிச் சான்றிதழ்",
+        fee: 150, time: "5-10 Days", notice: "If parent community certificate is not available, download and upload signed VAO Form.",
+        downloadLinks: [{ labelEn: "Download VAO Form", labelTa: "VAO படிவம் பதிவிறக்க", url: "https://tnesevai.tn.gov.in/" }],
+        fields: [
+          { id: "photo_doc", type: "file", labelEn: "Applicant Photo", labelTa: "விண்ணப்பதாரர் புகைப்படம்", maxKb: 45 },
+          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar & Smart Card", labelTa: "ஆதார் & ரேஷன் கார்டு", maxKb: 200 }
+        ]
+      },
+      {
+        id: "pvc-card", category: "PVC Print", nameEn: "PVC Smart Card Printing", nameTa: "பிளாஸ்டிக் அடையாள அட்டைகள்",
+        fee: 100, time: "Same Day", notice: "Upload clear original PDF or Front/Back photo.",
+        downloadLinks: [],
+        fields: [
+          { id: "card_doc", type: "file", labelEn: "Card PDF / Image", labelTa: "அட்டை PDF / படம்", maxKb: 300 }
+        ]
+      }
+    ];
+
+    async function initPortal() {
+      const sDoc = await db.collection("settings").doc("global").get();
+      if (sDoc.exists) {
+        globalSettings = { ...globalSettings, ...sDoc.data() };
+      } else {
+        await db.collection("settings").doc("global").set(globalSettings);
+      }
+      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+
+      const svcSnap = await db.collection("services").get();
+      if (svcSnap.empty) {
+        for (const s of defaultServices) {
+          await db.collection("services").doc(s.id).set(s);
+        }
+        allServices = defaultServices;
+      } else {
+        allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }
+      renderCategories();
+      renderServices();
+    }
+
+    function renderCategories() {
+      const cats = ["ALL", ...new Set(allServices.map(s => s.category || "General"))];
+      document.getElementById("categoryChips").innerHTML = cats.map(c => `
+        <button onclick="activeCategory='${c}';renderCategories();renderServices();"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${activeCategory === c ? 'bg-blue-600 border-blue-400 text-white' : 'bg-slate-900/60 border-blue-500/30 text-blue-200 hover:bg-blue-800/40'}">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function renderServices() {
+      const q = (document.getElementById("serviceSearch").value || "").toLowerCase();
+      const filtered = allServices.filter(s => {
+        const matchCat = activeCategory === "ALL" || s.category === activeCategory;
+        const matchQ = s.nameEn.toLowerCase().includes(q) || (s.nameTa || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById("servicesGrid").innerHTML = filtered.map(s => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300">${s.category || "Service"}</span>
+            <h4 class="font-bold text-base mt-2">${s.nameEn}</h4>
+            <p class="text-xs text-blue-300">${s.nameTa || ""}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-blue-500/20">
+            <div>
+              <div class="text-lg font-extrabold text-blue-400">₹${s.fee}</div>
+              <div class="text-[10px] text-slate-300">${s.time || "Fast"}</div>
+            </div>
+            <button onclick="openApply('${s.id}')" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Apply Now</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ================= 3. CLOUDINARY UPLOAD + COMPRESSION =================
+    async function compressAndUpload(file, maxKb = 200, targetW = null, targetH = null) {
+      let uploadBlob = file;
+      if (file.type.startsWith("image/")) {
+        uploadBlob = await new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const w = targetW || Math.min(img.width, 1280);
+            const h = targetH || Math.round(img.height * (w / img.width));
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            let q = 0.85;
+            canvas.toBlob(b => resolve(b || file), "image/jpeg", q);
+          };
+          img.src = URL.createObjectURL(file);
+        });
+      }
+      const fd = new FormData();
+      fd.append("file", uploadBlob);
+      fd.append("upload_preset", CLOUDINARY_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, {
+        method: "POST", body: fd
+      });
+      const data = await res.json();
+      if (!data.secure_url) throw new Error("Upload failed");
+      return data.secure_url;
+    }
+
+    // ================= 4. APPLY FLOW & QR =================
+    function openApply(serviceId) {
+      selectedService = allServices.find(s => s.id === serviceId);
+      if (!selectedService) return;
+      document.getElementById("applyTitle").textContent = selectedService.nameEn;
+      document.getElementById("applyTitleTa").textContent = selectedService.nameTa || "";
+      document.getElementById("applyFee").textContent = selectedService.fee;
+      document.getElementById("applyTime").textContent = selectedService.time || "";
+
+      const noticeEl = document.getElementById("applyNotice");
+      if (selectedService.notice) {
+        noticeEl.textContent = selectedService.notice;
+        noticeEl.classList.remove("hidden");
+      } else noticeEl.classList.add("hidden");
+
+      document.getElementById("applyDownloadLinks").innerHTML = (selectedService.downloadLinks || []).map(l => `
+        <a href="${l.url}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">
+          <i class="fa-solid fa-download"></i> ${l.labelEn} / ${l.labelTa || ""}
+        </a>
+      `).join("");
+
+      document.getElementById("dynamicFormFields").innerHTML = (selectedService.fields || []).map(f => `
+        <div>
+          <label class="block text-xs font-semibold mb-1">${f.labelEn} / ${f.labelTa || ""} <span class="text-blue-400">(Max ${f.maxKb || 200} KB)</span></label>
+          <input data-field-id="${f.id}" data-maxkb="${f.maxKb || 200}" data-w="${f.widthPx || ''}" data-h="${f.heightPx || ''}" type="file" required
+            class="dyn-file w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-blue-700 file:text-white file:font-semibold" />
+        </div>
+      `).join("");
+
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(globalSettings.upiId)}&pn=${encodeURIComponent("Kings Technology")}&am=${selectedService.fee}&cu=INR`;
+      document.getElementById("upiQrBox").innerHTML = "";
+      new QRCode(document.getElementById("upiQrBox"), { text: upiUrl, width: 130, height: 130 });
+      document.getElementById("upiIdLabel").textContent = globalSettings.upiId;
+      document.getElementById("upiPayBtn").href = upiUrl;
+
+      showTab("apply");
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading Documents & Saving...";
+
+      try {
+        const orderId = "KT-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random() * 899);
+        const cName = document.getElementById("cName").value.trim().toUpperCase();
+        const cMobile = document.getElementById("cMobile").value.trim();
+        const cArea = document.getElementById("cArea").value.trim().toUpperCase();
+        const cOtpTime = document.getElementById("cOtpTime").value;
+        const cUtr = document.getElementById("cUtr").value.trim();
+
+        const uploadedFiles = [];
+        for (const inp of document.querySelectorAll(".dyn-file")) {
+          if (inp.files[0]) {
+            const url = await compressAndUpload(
+              inp.files[0],
+              Number(inp.dataset.maxkb) || 200,
+              inp.dataset.w ? Number(inp.dataset.w) : null,
+              inp.dataset.h ? Number(inp.dataset.h) : null
+            );
+            uploadedFiles.push({ label: inp.dataset.fieldId, url });
+          }
+        }
+        const payFile = document.getElementById("cPayScreenshot").files[0];
+        const paymentScreenshotUrl = payFile ? await compressAndUpload(payFile, 45) : "";
+
+        await db.collection("orders").doc(orderId).set({
+          orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
+          clientName: cName, mobile: cMobile, area: cArea, otpCallTime: cOtpTime,
+          paymentUtr: cUtr, paymentScreenshotUrl, files: uploadedFiles,
+          status: "Pending", ackNumber: "", adminRemarks: "", createdAt: new Date().toISOString()
+        });
+
+        alert(`Application Submitted! Your Order ID: ${orderId}`);
+        document.getElementById("clientApplicationForm").reset();
+        document.getElementById("trackInput").value = orderId;
+        showTab("track");
+        trackOrder();
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Application / விண்ணப்பத்தை சமர்ப்பிக்கவும்";
+      }
+    }
+
+    // ================= 5. TRACK ORDER =================
+    async function trackOrder() {
+      const q = document.getElementById("trackInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackResult");
+      if (!q) return;
+      box.innerHTML = `<p class="text-xs text-blue-300">Searching...</p>`;
+
+      let order = null;
+      const doc = await db.collection("orders").doc(q).get();
+      if (doc.exists) order = doc.data();
+      else {
+        const snap = await db.collection("orders").where("mobile", "==", q).limit(1).get();
+        if (!snap.empty) order = snap.docs[0].data();
+      }
+
+      if (!order) {
+        box.innerHTML = `<p class="text-sm text-rose-400">No application found for "${q}".</p>`;
+        return;
+      }
+
+      const waMsg = encodeURIComponent(
+        `Hi Kings Technology,\nI want to track my application status.\n\nName: ${order.clientName}\nService: ${order.serviceName}\nACK Number: ${order.ackNumber || order.orderId}\n\nPlease update me.`
+      );
+      box.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-blue-500/30 space-y-3 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-blue-300">${order.orderId}</span>
+            <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-blue-600">${order.status}</span>
+          </div>
+          <div><b>Name:</b> ${order.clientName} | <b>Service:</b> ${order.serviceName}</div>
+          ${order.ackNumber ? `<div><b>ACK Number:</b> <span class="text-emerald-400 font-mono">${order.ackNumber}</span></div>` : ""}
+          ${order.adminRemarks ? `<div class="p-2.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs"><b>Remarks:</b> ${order.adminRemarks}</div>` : ""}
+          <div class="flex flex-wrap gap-2 pt-2">
+            ${order.ackFileUrl ? `<a href="${order.ackFileUrl}" target="_blank" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold">Download ACK</a>` : ""}
+            <a href="https://wa.me/${globalSettings.whatsappNumber}?text=${waMsg}" target="_blank"
+              class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold inline-flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp"></i> Track with WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= 6. ADMIN AUTH & PANEL =================
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashBox").classList.remove("hidden");
+        loadAdminOrders();
+        loadAdminSettings();
+        renderAdminServices();
+      } else {
+        document.getElementById("adminLoginBox").classList.remove("hidden");
+        document.getElementById("adminDashBox").classList.add("hidden");
+      }
+    });
+
+    async function adminSignIn() {
+      try {
+        await auth.signInWithEmailAndPassword(
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPass").value
+        );
+      } catch (e) {
+        document.getElementById("loginErr").textContent = e.message;
+      }
+    }
+    function adminSignOut() { auth.signOut(); }
+
+    function showAdminSub(id) {
+      ["orders", "services", "settings"].forEach(s => document.getElementById(`admin-${s}`).classList.add("hidden"));
+      document.getElementById(`admin-${id}`).classList.remove("hidden");
+    }
+
+    async function loadAdminOrders() {
+      const snap = await db.collection("orders").orderBy("createdAt", "desc").get();
+      const box = document.getElementById("adminOrdersList");
+      if (snap.empty) { box.innerHTML = `<p class="text-xs text-slate-400">No orders yet.</p>`; return; }
+      box.innerHTML = snap.docs.map(d => {
+        const o = d.data();
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/70 border border-blue-500/20 space-y-2 text-xs">
+            <div class="flex flex-wrap justify-between gap-2">
+              <b class="text-blue-300 text-sm">${o.orderId} — ${o.clientName} (${o.serviceName})</b>
+              <span class="px-2 py-0.5 rounded bg-blue-600 font-bold">${o.status}</span>
+            </div>
+            <div>Mobile: ${o.mobile} | Area: ${o.area} | OTP Time: ${o.otpCallTime} | UTR: <b>${o.paymentUtr}</b></div>
+            <div class="flex flex-wrap gap-2">
+              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" target="_blank" class="text-emerald-400 underline">View Payment Screenshot</a>` : ""}
+              ${(o.files || []).map(f => `<a href="${f.url}" target="_blank" class="text-blue-400 underline">File: ${f.label}</a>`).join("")}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2">
+              <select id="st-${o.orderId}" class="bg-slate-800 px-2 py-1.5 rounded">
+                ${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}
+              </select>
+              <input id="ack-${o.orderId}" value="${o.ackNumber || ''}" placeholder="ACK Number" class="bg-slate-800 px-2 py-1.5 rounded" />
+              <input id="rem-${o.orderId}" value="${o.adminRemarks || ''}" placeholder="Admin Remarks" class="bg-slate-800 px-2 py-1.5 rounded" />
+              <button onclick="updateOrder('${o.orderId}')" class="btn-primary rounded font-bold py-1.5">Save Update</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateOrder(id) {
+      await db.collection("orders").doc(id).update({
+        status: document.getElementById(`st-${id}`).value,
+        ackNumber: document.getElementById(`ack-${id}`).value.trim(),
+        adminRemarks: document.getElementById(`rem-${id}`).value.trim()
+      });
+      alert("Order updated!");
+      loadAdminOrders();
+    }
+
+    function renderAdminServices() {
+      document.getElementById("adminServicesList").innerHTML = allServices.map(s => `
+        <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-900/60 text-xs">
+          <span><b>${s.nameEn}</b> (${s.nameTa || ""}) — ₹${s.fee}</span>
+          <button onclick="deleteService('${s.id}')" class="text-rose-400 hover:underline">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    async function addNewService() {
+      const nameEn = document.getElementById("newSvcNameEn").value.trim();
+      const nameTa = document.getElementById("newSvcNameTa").value.trim();
+      const fee = Number(document.getElementById("newSvcFee").value) || 100;
+      if (!nameEn) return;
+      const id = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const svc = { id, category: "e-Sevai Services", nameEn, nameTa, fee, time: "3-5 Days", notice: "", downloadLinks: [], fields: [{ id: "doc1", type: "file", labelEn: "Required Document", labelTa: "ஆவணம்", maxKb: 200 }] };
+      await db.collection("services").doc(id).set(svc);
+      allServices.push(svc);
+      renderServices();
+      renderAdminServices();
+      renderCategories();
+    }
+
+    async function deleteService(id) {
+      await db.collection("services").doc(id).delete();
+      allServices = allServices.filter(s => s.id !== id);
+      renderServices();
+      renderAdminServices();
+    }
+
+    function loadAdminSettings() {
+      document.getElementById("setUpiId").value = globalSettings.upiId;
+      document.getElementById("setWhatsapp").value = globalSettings.whatsappNumber;
+      document.getElementById("setTicker").value = globalSettings.tickerText;
+    }
+
+    async function saveGlobalSettings() {
+      globalSettings = {
+        upiId: document.getElementById("setUpiId").value.trim(),
+        whatsappNumber: document.getElementById("setWhatsapp").value.trim(),
+        tickerText: document.getElementById("setTicker").value.trim()
+      };
+      await db.collection("settings").doc("global").set(globalSettings);
+      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+      alert("Settings saved!");
+    }
+
+    // ================= 7. NAVIGATION =================
+    function showTab(tab) {
+      ["home", "apply", "track", "admin"].forEach(t => document.getElementById(`tab-${t}`).classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    initPortal();
+  </script>
+</body>
+</html>
