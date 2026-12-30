@@ -257,4 +257,527 @@
         <span class="hero-badge"><i class="fa-solid fa-bolt"></i> Fast Online Service / விரைவான ஆன்லைன் சேவை</span>
         <h2>Apply PAN, Certificates & PVC Cards Online</h2>
         <p>Auto-compressed document upload, instant UPI QR payment & real-time WhatsApp acknowledgement tracking.</p>
-        
+        <div class="hero-actions">
+          <a href="#servicesSection" class="btn-primary">Browse Services / சேவைகள்</a>
+          <button onclick="showTab('track')" class="btn-outline">Track Status / நிலையை அறிய</button>
+        </div>
+      </div>
+
+      <div id="servicesSection" class="space-y">
+        <div class="section-head">
+          <h3>Available Services <span style="color:#93c5fd;font-weight:400;font-size:14px;">/ சேவைகள்</span></h3>
+          <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input id="serviceSearch" oninput="renderServices()" type="text" placeholder="Search PAN, Community, Voter..." />
+          </div>
+        </div>
+        <div id="categoryChips" class="chips"></div>
+        <div id="servicesGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= APPLY FORM TAB ================= -->
+    <section id="tab-apply" class="hidden space-y">
+      <div class="panel glass space-y">
+        <button onclick="showTab('home')" class="btn-link" style="background:none;border:none;font-weight:700;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Services / பின் செல்ல
+        </button>
+
+        <div class="flex-between" style="border-bottom:1px solid rgba(96,165,250,0.2);padding-bottom:14px;">
+          <div>
+            <h2 id="applyTitle" style="font-size:21px;font-weight:800;"></h2>
+            <p id="applyTitleTa" style="font-size:13px;color:#93c5fd;"></p>
+          </div>
+          <div style="text-align:right;">
+            <div class="price" style="font-size:26px;">₹<span id="applyFee">0</span></div>
+            <div id="applyTime" class="time"></div>
+          </div>
+        </div>
+
+        <div id="applyNotice" class="hidden notice-box"></div>
+        <div id="applyDownloadLinks" class="flex-row"></div>
+
+        <form id="clientApplicationForm" onsubmit="submitOrder(event)" class="space-y">
+          <div class="grid-2">
+            <div>
+              <label>Full Name / முழுப் பெயர் *</label>
+              <input id="cName" required type="text" placeholder="ENTER FULL NAME" class="uppercase-input" />
+            </div>
+            <div>
+              <label>Mobile Number / மொபைல் எண் *</label>
+              <input id="cMobile" required type="tel" maxlength="10" placeholder="10-digit number" />
+            </div>
+            <div>
+              <label>Area / Village / ஊர் *</label>
+              <input id="cArea" required type="text" placeholder="E.G. BELUKKURICHI" class="uppercase-input" />
+            </div>
+            <div>
+              <label>OTP Call Preferred Time / அழைக்க வேண்டிய நேரம் *</label>
+              <select id="cOtpTime">
+                <option value="Anytime (Working Hours)">Anytime (Working Hours / பணி நேரத்தில்)</option>
+                <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM / காலை)</option>
+                <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM / மதியம்)</option>
+                <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM / மாலை)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="dynamicFormFields" class="space-y"></div>
+
+          <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:18px;" class="space-y">
+            <h3 style="font-size:15px;color:#bfdbfe;"><i class="fa-solid fa-qrcode"></i> Payment Verification / கட்டணச் சரிபார்ப்பு</h3>
+            <div class="grid-2" style="align-items:center;">
+              <div class="qr-box">
+                <div id="upiQrBox"></div>
+                <div id="upiIdLabel" style="font-size:12px;font-weight:700;"></div>
+                <a id="upiPayBtn" href="#" style="font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:underline;">Open GPay / PhonePe</a>
+              </div>
+              <div class="space-y">
+                <div>
+                  <label>12-Digit UTR / Transaction ID *</label>
+                  <input id="cUtr" required type="text" placeholder="Enter 12-digit UTR number" />
+                </div>
+                <div>
+                  <label>Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் *</label>
+                  <input id="cPayScreenshot" required type="file" accept="image/*" />
+                  <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Auto-compresses to ~45 KB before uploading.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="submitOrderBtn" type="submit" class="btn-primary" style="width:100%;padding:13px;">
+            Submit Application / விண்ணப்பத்தை சமர்ப்பிக்கவும்
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= TRACK TAB ================= -->
+    <section id="tab-track" class="hidden">
+      <div class="panel-sm glass space-y">
+        <h2 style="font-size:20px;font-weight:800;">Track Application <span style="font-size:13px;font-weight:400;color:#93c5fd;">/ விண்ணப்ப நிலை</span></h2>
+        <div style="display:flex;gap:8px;">
+          <input id="trackInput" type="text" placeholder="Order ID (KT-2026-...) or Mobile Number" class="uppercase-input" />
+          <button onclick="trackOrder()" class="btn-primary">Track</button>
+        </div>
+        <div id="trackResult" class="space-y"></div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN TAB ================= -->
+    <section id="tab-admin" class="hidden space-y">
+      <div id="adminLoginBox" class="panel-xs glass space-y">
+        <h2 style="font-size:20px;font-weight:800;text-align:center;">Admin Login</h2>
+        <p style="font-size:12px;color:#93c5fd;text-align:center;">Firebase Authentication (kings-csc-portal)</p>
+        <input id="adminEmail" type="email" placeholder="Admin Email" />
+        <input id="adminPass" type="password" placeholder="Password" />
+        <button onclick="adminSignIn()" class="btn-primary" style="width:100%;">Sign In</button>
+        <p id="loginErr" style="font-size:12px;color:#fb7185;text-align:center;"></p>
+      </div>
+
+      <div id="adminDashBox" class="hidden space-y">
+        <div class="glass flex-between" style="padding:14px 18px;">
+          <div class="flex-row">
+            <button onclick="showAdminSub('orders')" class="btn-primary">Orders</button>
+            <button onclick="showAdminSub('services')" class="btn-outline">Services</button>
+            <button onclick="showAdminSub('settings')" class="btn-outline">UPI / WhatsApp / Ticker</button>
+          </div>
+          <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
+        </div>
+
+        <div id="admin-orders" class="glass space-y" style="padding:20px;">
+          <h3 style="font-size:15px;">Client Orders (Live Firestore)</h3>
+          <div id="adminOrdersList" class="space-y"></div>
+        </div>
+
+        <div id="admin-services" class="hidden glass space-y" style="padding:20px;">
+          <h3 style="font-size:15px;">Add Quick Service</h3>
+          <div class="grid-4">
+            <input id="newSvcNameEn" placeholder="Service Name (EN)" />
+            <input id="newSvcNameTa" placeholder="Service Name (TA)" />
+            <input id="newSvcFee" type="number" placeholder="Fee (₹)" />
+            <button onclick="addNewService()" class="btn-primary">+ Add Service</button>
+          </div>
+          <div id="adminServicesList" class="space-y"></div>
+        </div>
+
+        <div id="admin-settings" class="hidden glass space-y" style="padding:20px;max-width:560px;">
+          <h3 style="font-size:15px;">Global Site Settings</h3>
+          <div>
+            <label>UPI ID (Dynamic QR)</label>
+            <input id="setUpiId" />
+          </div>
+          <div>
+            <label>WhatsApp Number (with 91)</label>
+            <input id="setWhatsapp" />
+          </div>
+          <div>
+            <label>Scrolling Ticker Notice</label>
+            <input id="setTicker" />
+          </div>
+          <button onclick="saveGlobalSettings()" class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="font-weight:700;color:#fff;margin-bottom:4px;">KINGS TECHNOLOGY — CSC & e-Sevai Portal</p>
+    <p>Salem (Near Sona College) • Belukkurichi (Sandhai Road, Near Govt School), Namakkal — 637402</p>
+  </footer>
+
+  <a id="floatingWaBtn" href="https://wa.me/917845573455" target="_blank" class="wa-float">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBnWuydXB1FBHx6aQqwKbbBh1ALgzzjCOw",
+      authDomain: "kings-csc-portal.firebaseapp.com",
+      projectId: "kings-csc-portal",
+      storageBucket: "kings-csc-portal.firebasestorage.app",
+      messagingSenderId: "42961717995",
+      appId: "1:42961717995:web:45f65fbed398f02f590cae",
+      measurementId: "G-X7LBK3LEX6"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const CLOUDINARY_CLOUD = "myg0e0qc";
+    const CLOUDINARY_PRESET = "kings_csc_upload";
+
+    let globalSettings = {
+      upiId: "kingstechnology@okaxis",
+      whatsappNumber: "917845573455",
+      tickerText: "Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Certificates & PVC Print"
+    };
+    let allServices = [];
+    let activeCategory = "ALL";
+    let selectedService = null;
+
+    const defaultServices = [
+      {
+        id: "pan-card", category: "Identity", nameEn: "PAN Card (New / Correction)", nameTa: "பான் கார்டு",
+        fee: 200, time: "3-7 Days", notice: "Keep Aadhaar linked mobile number ready for OTP.",
+        downloadLinks: [],
+        fields: [
+          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar Front & Back", labelTa: "ஆதார் நகல்", maxKb: 200 },
+          { id: "photo_doc", type: "file", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, widthPx: 213, heightPx: 213 }
+        ]
+      },
+      {
+        id: "community-cert", category: "e-Sevai Certificates", nameEn: "Community Certificate", nameTa: "சாதிச் சான்றிதழ்",
+        fee: 150, time: "5-10 Days", notice: "If parent community certificate is not available, download and upload signed VAO Form.",
+        downloadLinks: [{ labelEn: "Download VAO Form", labelTa: "VAO படிவம் பதிவிறக்க", url: "https://tnesevai.tn.gov.in/" }],
+        fields: [
+          { id: "photo_doc", type: "file", labelEn: "Applicant Photo", labelTa: "விண்ணப்பதாரர் புகைப்படம்", maxKb: 45 },
+          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar & Smart Card", labelTa: "ஆதார் & ரேஷன் கார்டு", maxKb: 200 }
+        ]
+      },
+      {
+        id: "pvc-card", category: "PVC Print", nameEn: "PVC Smart Card Printing", nameTa: "பிளாஸ்டிக் அடையாள அட்டைகள்",
+        fee: 100, time: "Same Day", notice: "Upload clear original PDF or Front/Back photo.",
+        downloadLinks: [],
+        fields: [{ id: "card_doc", type: "file", labelEn: "Card PDF / Image", labelTa: "அட்டை PDF / படம்", maxKb: 300 }]
+      }
+    ];
+
+    async function initPortal() {
+      const sDoc = await db.collection("settings").doc("global").get();
+      if (sDoc.exists) globalSettings = { ...globalSettings, ...sDoc.data() };
+      else await db.collection("settings").doc("global").set(globalSettings);
+
+      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+
+      const svcSnap = await db.collection("services").get();
+      if (svcSnap.empty) {
+        for (const s of defaultServices) await db.collection("services").doc(s.id).set(s);
+        allServices = defaultServices;
+      } else {
+        allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }
+      renderCategories();
+      renderServices();
+    }
+
+    function renderCategories() {
+      const cats = ["ALL", ...new Set(allServices.map(s => s.category || "General"))];
+      document.getElementById("categoryChips").innerHTML = cats.map(c => `
+        <button onclick="activeCategory='${c}';renderCategories();renderServices();" class="chip ${activeCategory === c ? 'active' : ''}">${c}</button>
+      `).join("");
+    }
+
+    function renderServices() {
+      const q = (document.getElementById("serviceSearch").value || "").toLowerCase();
+      const filtered = allServices.filter(s => {
+        const matchCat = activeCategory === "ALL" || s.category === activeCategory;
+        const matchQ = s.nameEn.toLowerCase().includes(q) || (s.nameTa || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById("servicesGrid").innerHTML = filtered.map(s => `
+        <div class="service-card">
+          <div>
+            <span class="cat-pill">${s.category || "Service"}</span>
+            <h4>${s.nameEn}</h4>
+            <p class="ta">${s.nameTa || ""}</p>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">₹${s.fee}</div>
+              <div class="time">${s.time || "Fast"}</div>
+            </div>
+            <button onclick="openApply('${s.id}')" class="btn-primary">Apply Now</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function compressAndUpload(file, maxKb = 200, targetW = null, targetH = null) {
+      let uploadBlob = file;
+      if (file.type.startsWith("image/")) {
+        uploadBlob = await new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const w = targetW || Math.min(img.width, 1280);
+            const h = targetH || Math.round(img.height * (w / img.width));
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            canvas.toBlob(b => resolve(b || file), "image/jpeg", 0.85);
+          };
+          img.src = URL.createObjectURL(file);
+        });
+      }
+      const fd = new FormData();
+      fd.append("file", uploadBlob);
+      fd.append("upload_preset", CLOUDINARY_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, { method: "POST", body: fd });
+      const data = await res.json();
+      if (!data.secure_url) throw new Error("Upload failed");
+      return data.secure_url;
+    }
+
+    function openApply(serviceId) {
+      selectedService = allServices.find(s => s.id === serviceId);
+      if (!selectedService) return;
+      document.getElementById("applyTitle").textContent = selectedService.nameEn;
+      document.getElementById("applyTitleTa").textContent = selectedService.nameTa || "";
+      document.getElementById("applyFee").textContent = selectedService.fee;
+      document.getElementById("applyTime").textContent = selectedService.time || "";
+
+      const noticeEl = document.getElementById("applyNotice");
+      if (selectedService.notice) { noticeEl.textContent = selectedService.notice; noticeEl.classList.remove("hidden"); }
+      else noticeEl.classList.add("hidden");
+
+      document.getElementById("applyDownloadLinks").innerHTML = (selectedService.downloadLinks || []).map(l => `
+        <a href="${l.url}" target="_blank" class="btn-outline" style="border-color:#fbbf24;color:#fde68a;font-size:12px;">
+          <i class="fa-solid fa-download"></i> ${l.labelEn} / ${l.labelTa || ""}
+        </a>
+      `).join("");
+
+      document.getElementById("dynamicFormFields").innerHTML = (selectedService.fields || []).map(f => `
+        <div>
+          <label>${f.labelEn} / ${f.labelTa || ""} <span style="color:#60a5fa;">(Max ${f.maxKb || 200} KB)</span></label>
+          <input data-field-id="${f.id}" data-maxkb="${f.maxKb || 200}" data-w="${f.widthPx || ''}" data-h="${f.heightPx || ''}" type="file" required class="dyn-file" />
+        </div>
+      `).join("");
+
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(globalSettings.upiId)}&pn=${encodeURIComponent("Kings Technology")}&am=${selectedService.fee}&cu=INR`;
+      document.getElementById("upiQrBox").innerHTML = "";
+      new QRCode(document.getElementById("upiQrBox"), { text: upiUrl, width: 130, height: 130 });
+      document.getElementById("upiIdLabel").textContent = globalSettings.upiId;
+      document.getElementById("upiPayBtn").href = upiUrl;
+
+      showTab("apply");
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true; btn.textContent = "Uploading Documents & Saving...";
+      try {
+        const orderId = "KT-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random() * 899);
+        const cName = document.getElementById("cName").value.trim().toUpperCase();
+        const cMobile = document.getElementById("cMobile").value.trim();
+        const cArea = document.getElementById("cArea").value.trim().toUpperCase();
+        const cOtpTime = document.getElementById("cOtpTime").value;
+        const cUtr = document.getElementById("cUtr").value.trim();
+
+        const uploadedFiles = [];
+        for (const inp of document.querySelectorAll(".dyn-file")) {
+          if (inp.files[0]) {
+            const url = await compressAndUpload(inp.files[0], Number(inp.dataset.maxkb) || 200, inp.dataset.w ? Number(inp.dataset.w) : null, inp.dataset.h ? Number(inp.dataset.h) : null);
+            uploadedFiles.push({ label: inp.dataset.fieldId, url });
+          }
+        }
+        const payFile = document.getElementById("cPayScreenshot").files[0];
+        const paymentScreenshotUrl = payFile ? await compressAndUpload(payFile, 45) : "";
+
+        await db.collection("orders").doc(orderId).set({
+          orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
+          clientName: cName, mobile: cMobile, area: cArea, otpCallTime: cOtpTime,
+          paymentUtr: cUtr, paymentScreenshotUrl, files: uploadedFiles,
+          status: "Pending", ackNumber: "", adminRemarks: "", createdAt: new Date().toISOString()
+        });
+
+        alert(`Application Submitted! Your Order ID: ${orderId}`);
+        document.getElementById("clientApplicationForm").reset();
+        document.getElementById("trackInput").value = orderId;
+        showTab("track"); trackOrder();
+      } catch (err) { alert("Error: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "Submit Application / விண்ணப்பத்தை சமர்ப்பிக்கவும்"; }
+    }
+
+    async function trackOrder() {
+      const q = document.getElementById("trackInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackResult");
+      if (!q) return;
+      box.innerHTML = `<p style="font-size:12px;color:#93c5fd;">Searching...</p>`;
+
+      let order = null;
+      const doc = await db.collection("orders").doc(q).get();
+      if (doc.exists) order = doc.data();
+      else {
+        const snap = await db.collection("orders").where("mobile", "==", q).limit(1).get();
+        if (!snap.empty) order = snap.docs[0].data();
+      }
+      if (!order) { box.innerHTML = `<p style="font-size:13px;color:#fb7185;">No application found for "${q}".</p>`; return; }
+
+      const waMsg = encodeURIComponent(`Hi Kings Technology,\nI want to track my application status.\n\nName: ${order.clientName}\nService: ${order.serviceName}\nACK Number: ${order.ackNumber || order.orderId}\n\nPlease update me.`);
+      box.innerHTML = `
+        <div class="order-item space-y">
+          <div class="flex-between">
+            <strong style="color:#93c5fd;">${order.orderId}</strong>
+            <span class="badge">${order.status}</span>
+          </div>
+          <div><b>Name:</b> ${order.clientName} | <b>Service:</b> ${order.serviceName}</div>
+          ${order.ackNumber ? `<div><b>ACK Number:</b> <span style="color:#34d399;font-family:monospace;">${order.ackNumber}</span></div>` : ""}
+          ${order.adminRemarks ? `<div class="notice-box"><b>Remarks:</b> ${order.adminRemarks}</div>` : ""}
+          <div class="flex-row">
+            ${order.ackFileUrl ? `<a href="${order.ackFileUrl}" target="_blank" class="btn-primary">Download ACK</a>` : ""}
+            <a href="https://wa.me/${globalSettings.whatsappNumber}?text=${waMsg}" target="_blank" class="btn-wa">
+              <i class="fa-brands fa-whatsapp"></i> Track with WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashBox").classList.remove("hidden");
+        loadAdminOrders(); loadAdminSettings(); renderAdminServices();
+      } else {
+        document.getElementById("adminLoginBox").classList.remove("hidden");
+        document.getElementById("adminDashBox").classList.add("hidden");
+      }
+    });
+
+    async function adminSignIn() {
+      try {
+        await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
+      } catch (e) { document.getElementById("loginErr").textContent = e.message; }
+    }
+    function adminSignOut() { auth.signOut(); }
+    function showAdminSub(id) {
+      ["orders", "services", "settings"].forEach(s => document.getElementById(`admin-${s}`).classList.add("hidden"));
+      document.getElementById(`admin-${id}`).classList.remove("hidden");
+    }
+
+    async function loadAdminOrders() {
+      const snap = await db.collection("orders").orderBy("createdAt", "desc").get();
+      const box = document.getElementById("adminOrdersList");
+      if (snap.empty) { box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No orders yet.</p>`; return; }
+      box.innerHTML = snap.docs.map(d => {
+        const o = d.data();
+        return `
+          <div class="order-item space-y">
+            <div class="flex-between">
+              <strong style="color:#93c5fd;">${o.orderId} — ${o.clientName} (${o.serviceName})</strong>
+              <span class="badge">${o.status}</span>
+            </div>
+            <div>Mobile: ${o.mobile} | Area: ${o.area} | OTP Time: ${o.otpCallTime} | UTR: <b>${o.paymentUtr}</b></div>
+            <div class="flex-row">
+              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" target="_blank" class="btn-link" style="color:#34d399;">View Payment Screenshot</a>` : ""}
+              ${(o.files || []).map(f => `<a href="${f.url}" target="_blank" class="btn-link">File: ${f.label}</a>`).join("")}
+            </div>
+            <div class="grid-4">
+              <select id="st-${o.orderId}">
+                ${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}
+              </select>
+              <input id="ack-${o.orderId}" value="${o.ackNumber || ''}" placeholder="ACK Number" />
+              <input id="rem-${o.orderId}" value="${o.adminRemarks || ''}" placeholder="Admin Remarks" />
+              <button onclick="updateOrder('${o.orderId}')" class="btn-primary">Save Update</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateOrder(id) {
+      await db.collection("orders").doc(id).update({
+        status: document.getElementById(`st-${id}`).value,
+        ackNumber: document.getElementById(`ack-${id}`).value.trim(),
+        adminRemarks: document.getElementById(`rem-${id}`).value.trim()
+      });
+      alert("Order updated!"); loadAdminOrders();
+    }
+
+    function renderAdminServices() {
+      document.getElementById("adminServicesList").innerHTML = allServices.map(s => `
+        <div class="order-item flex-between" style="padding:10px 14px;">
+          <span><b>${s.nameEn}</b> (${s.nameTa || ""}) — ₹${s.fee}</span>
+          <button onclick="deleteService('${s.id}')" class="btn-danger">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    async function addNewService() {
+      const nameEn = document.getElementById("newSvcNameEn").value.trim();
+      const nameTa = document.getElementById("newSvcNameTa").value.trim();
+      const fee = Number(document.getElementById("newSvcFee").value) || 100;
+      if (!nameEn) return;
+      const id = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const svc = { id, category: "e-Sevai Services", nameEn, nameTa, fee, time: "3-5 Days", notice: "", downloadLinks: [], fields: [{ id: "doc1", type: "file", labelEn: "Required Document", labelTa: "ஆவணம்", maxKb: 200 }] };
+      await db.collection("services").doc(id).set(svc);
+      allServices.push(svc); renderServices(); renderAdminServices(); renderCategories();
+    }
+
+    async function deleteService(id) {
+      await db.collection("services").doc(id).delete();
+      allServices = allServices.filter(s => s.id !== id);
+      renderServices(); renderAdminServices();
+    }
+
+    function loadAdminSettings() {
+      document.getElementById("setUpiId").value = globalSettings.upiId;
+      document.getElementById("setWhatsapp").value = globalSettings.whatsappNumber;
+      document.getElementById("setTicker").value = globalSettings.tickerText;
+    }
+
+    async function saveGlobalSettings() {
+      globalSettings = {
+        upiId: document.getElementById("setUpiId").value.trim(),
+        whatsappNumber: document.getElementById("setWhatsapp").value.trim(),
+        tickerText: document.getElementById("setTicker").value.trim()
+      };
+      await db.collection("settings").doc("global").set(globalSettings);
+      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+      alert("Settings saved!");
+    }
+
+    function showTab(tab) {
+      ["home", "apply", "track", "admin"].forEach(t => document.getElementById(`tab-${t}`).classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    initPortal();
+  </script>
+</body>
+</html>
