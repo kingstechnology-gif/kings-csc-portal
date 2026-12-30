@@ -69,15 +69,11 @@
       border-radius: 12px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .btn-outline:hover { background: rgba(30, 58, 138, 0.55); }
-    .btn-wa {
+    .btn-wa, .btn-success {
       display: inline-flex; align-items: center; gap: 6px; background: #059669; color: #fff;
       border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .btn-wa:hover { background: #10b981; }
-    .btn-success {
-      display: inline-flex; align-items: center; gap: 6px; background: #059669; color: #fff;
-      border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .btn-wa:hover, .btn-success:hover { background: #10b981; }
 
     main { flex: 1; padding: 24px 16px; }
     .space-y > * + * { margin-top: 18px; }
@@ -136,15 +132,58 @@
     .notice-box { padding: 12px 14px; border-radius: 12px; font-size: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
     .qr-box { background: #fff; color: #0f172a; padding: 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .order-item { padding: 15px; border-radius: 14px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(59, 130, 246, 0.25); font-size: 13px; }
-    .builder-row {
-      padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8);
-      border: 1px solid rgba(96, 165, 250, 0.28); space-y: 10px;
-    }
+    .builder-row { padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8); border: 1px solid rgba(96, 165, 250, 0.28); }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #2563eb; color: #fff; }
     .btn-link { color: #60a5fa; text-decoration: underline; font-size: 12px; cursor: pointer; }
     .btn-danger { color: #fb7185; background: none; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* ===== 3D COMPRESS & UPLOAD ANIMATIONS ===== */
+    .comp-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(2, 8, 19, 0.82); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .comp-modal {
+      width: 100%; max-width: 380px; padding: 28px 24px; text-align: center;
+      background: linear-gradient(145deg, rgba(15, 35, 78, 0.92), rgba(6, 17, 38, 0.95));
+      border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(37, 99, 235, 0.35);
+    }
+    .cube-scene { width: 54px; height: 54px; margin: 0 auto 18px; perspective: 200px; }
+    .cube-3d {
+      width: 100%; height: 100%; border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 2px solid #93c5fd;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #fff;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.7);
+      animation: flip3d 1.4s ease-in-out infinite;
+    }
+    @keyframes flip3d {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(0.86); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    .prog-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(96, 165, 250, 0.3);
+      overflow: hidden; margin-top: 14px;
+    }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #34d399);
+      transition: width 0.35s ease;
+    }
+    .comp-badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7;
+    }
+    .comp-badge.working {
+      background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.4); color: #93c5fd;
+    }
 
     footer { margin-top: 40px; padding: 22px 16px; text-align: center; font-size: 12px; color: #bfdbfe; border-top: 1px solid rgba(96, 165, 250, 0.2); background: rgba(8, 20, 48, 0.75); }
     .wa-float {
@@ -155,6 +194,17 @@
   </style>
 </head>
 <body>
+
+  <!-- 3D Compression & Upload Overlay -->
+  <div id="compOverlay" class="comp-overlay hidden">
+    <div class="comp-modal">
+      <div class="cube-scene"><div class="cube-3d"><i id="compIcon" class="fa-solid fa-compress"></i></div></div>
+      <h3 id="compTitle" style="font-size:16px;font-weight:800;">Optimizing & Uploading...</h3>
+      <p id="compSub" style="font-size:12px;color:#93c5fd;margin-top:6px;">Compressing documents to exact KB & px rules</p>
+      <div class="prog-track"><div id="compFill" class="prog-fill"></div></div>
+      <p id="compPct" style="font-size:11px;color:#cbd5e1;margin-top:8px;font-weight:700;">0%</p>
+    </div>
+  </div>
 
   <div class="ticker-bar">
     <div id="siteTicker" class="ticker-text">
@@ -269,7 +319,8 @@
                 </div>
                 <div>
                   <label>Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் *</label>
-                  <input id="cPayScreenshot" required type="file" accept="image/*" />
+                  <input id="cPayScreenshot" required type="file" accept="image/*" onchange="previewCompress(this, 45, null, null)" />
+                  <div class="comp-status"></div>
                   <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Auto-compresses to ~45 KB before uploading.</p>
                 </div>
               </div>
@@ -316,13 +367,11 @@
           <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
         </div>
 
-        <!-- ORDERS SUB -->
         <div id="admin-orders" class="glass space-y" style="padding:20px;">
           <h3 style="font-size:16px;">Client Orders (Live Firestore)</h3>
           <div id="adminOrdersList" class="space-y"></div>
         </div>
 
-        <!-- SERVICES & ADVANCED FORM BUILDER SUB -->
         <div id="admin-services" class="hidden space-y">
           <div class="glass space-y" style="padding:22px;">
             <div class="flex-between">
@@ -333,45 +382,27 @@
             </div>
 
             <div class="grid-2">
-              <div>
-                <label>Category / பிரிவு *</label>
-                <input id="bCat" placeholder="e.g. e-Sevai Certificates, Identity, PVC Print" />
-              </div>
-              <div>
-                <label>Processing Time</label>
-                <input id="bTime" placeholder="e.g. 3-7 Days / Same Day" />
-              </div>
-              <div>
-                <label>Service Name (English) *</label>
-                <input id="bNameEn" placeholder="e.g. Income Certificate" />
-              </div>
-              <div>
-                <label>Service Name (Tamil)</label>
-                <input id="bNameTa" placeholder="e.g. வருமானச் சான்றிதழ்" />
-              </div>
-              <div>
-                <label>Service Fee (₹) *</label>
-                <input id="bFee" type="number" placeholder="150" />
-              </div>
-              <div>
-                <label>Admin Notice / Hint (Optional)</label>
-                <input id="bNotice" placeholder="e.g. Upload signed VAO form if needed" />
-              </div>
+              <div><label>Category / பிரிவு *</label><input id="bCat" placeholder="e.g. e-Sevai Certificates, Identity, PVC Print" /></div>
+              <div><label>Processing Time</label><input id="bTime" placeholder="e.g. 3-7 Days / Same Day" /></div>
+              <div><label>Service Name (English) *</label><input id="bNameEn" placeholder="e.g. Income Certificate" /></div>
+              <div><label>Service Name (Tamil)</label><input id="bNameTa" placeholder="e.g. வருமானச் சான்றிதழ்" /></div>
+              <div><label>Service Fee (₹) *</label><input id="bFee" type="number" placeholder="150" /></div>
+              <div><label>Admin Notice / Hint (Optional)</label><input id="bNotice" placeholder="e.g. Upload signed form if needed" /></div>
             </div>
 
-            <!-- Downloadable Links -->
+            <!-- Editable Downloadable Form Links -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <div class="flex-between">
-                <label style="margin:0;font-size:13px;color:#fde68a;"><i class="fa-solid fa-file-arrow-down"></i> Downloadable Blank Form Links (e.g. VAO Form)</label>
-                <button type="button" onclick="addDownloadLinkRow()" class="btn-outline" style="font-size:11px;padding:5px 10px;">+ Add Link</button>
+                <label style="margin:0;font-size:13px;color:#fde68a;"><i class="fa-solid fa-file-arrow-down"></i> Editable Downloadable Form Buttons (e.g. VAO Form / Consent Form)</label>
+                <button type="button" onclick="addDownloadLinkRow()" class="btn-outline" style="font-size:11px;padding:5px 10px;">+ Add Button</button>
               </div>
               <div id="builderLinksBox" class="space-y"></div>
             </div>
 
-            <!-- Dynamic Fields -->
+            <!-- Dynamic Form Fields -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <div class="flex-between">
-                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Custom Form Fields (Inputs, Polls & File Rules)</label>
+                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Custom Form Fields (Inputs, Polls & File KB/px Rules)</label>
                 <button type="button" onclick="addFieldRow()" class="btn-primary" style="font-size:11px;padding:6px 12px;">+ Add Form Field</button>
               </div>
               <div id="builderFieldsBox" class="space-y"></div>
@@ -388,21 +419,11 @@
           </div>
         </div>
 
-        <!-- SETTINGS SUB -->
         <div id="admin-settings" class="hidden glass space-y" style="padding:20px;max-width:560px;">
           <h3 style="font-size:15px;">Global Site Settings</h3>
-          <div>
-            <label>UPI ID (Dynamic QR)</label>
-            <input id="setUpiId" />
-          </div>
-          <div>
-            <label>WhatsApp Number (with 91)</label>
-            <input id="setWhatsapp" />
-          </div>
-          <div>
-            <label>Scrolling Ticker Notice</label>
-            <input id="setTicker" />
-          </div>
+          <div><label>UPI ID (Dynamic QR)</label><input id="setUpiId" /></div>
+          <div><label>WhatsApp Number (with 91)</label><input id="setWhatsapp" /></div>
+          <div><label>Scrolling Ticker Notice</label><input id="setTicker" /></div>
           <button onclick="saveGlobalSettings()" class="btn-primary">Save Settings</button>
         </div>
       </div>
@@ -520,28 +541,72 @@
       `).join("");
     }
 
-    async function compressAndUpload(file, maxKb = 200, targetW = null, targetH = null) {
-      let uploadBlob = file;
+    // ===== SMART COMPRESS + RESIZE + 3D ANIMATION HELPERS =====
+    function showOverlay(title, sub, pct, iconClass = "fa-compress") {
+      document.getElementById("compOverlay").classList.remove("hidden");
+      document.getElementById("compTitle").textContent = title;
+      document.getElementById("compSub").textContent = sub;
+      document.getElementById("compFill").style.width = pct + "%";
+      document.getElementById("compPct").textContent = Math.round(pct) + "%";
+      document.getElementById("compIcon").className = "fa-solid " + iconClass;
+    }
+    function hideOverlay() {
+      document.getElementById("compOverlay").classList.add("hidden");
+    }
+
+    async function compressImageSmart(file, maxKb = 200, targetW = null, targetH = null) {
+      if (!file.type.startsWith("image/")) return { blob: file, w: null, h: null };
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement("canvas");
+          const w = targetW || Math.min(img.width, 1280);
+          const h = targetH || Math.round(img.height * (w / img.width));
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let quality = 0.90;
+          let blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
+          while (blob && (blob.size / 1024) > maxKb && quality > 0.25) {
+            quality -= 0.08;
+            blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
+          }
+          resolve({ blob: blob || file, w, h });
+        };
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    // Live instant preview badge when user picks a file
+    async function previewCompress(input, maxKb = 200, targetW = null, targetH = null) {
+      const file = input.files[0];
+      const statusBox = input.nextElementSibling;
+      if (!file || !statusBox) return;
+
+      const origKb = (file.size / 1024).toFixed(0);
       if (file.type.startsWith("image/")) {
-        uploadBlob = await new Promise(resolve => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const w = targetW || Math.min(img.width, 1280);
-            const h = targetH || Math.round(img.height * (w / img.width));
-            canvas.width = w; canvas.height = h;
-            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-            canvas.toBlob(b => resolve(b || file), "image/jpeg", 0.85);
-          };
-          img.src = URL.createObjectURL(file);
-        });
+        statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-spinner fa-spin"></i> Compressing & resizing...</span>`;
+        const { blob, w, h } = await compressImageSmart(file, maxKb, targetW, targetH);
+        const compKb = (blob.size / 1024).toFixed(0);
+        input._compressedBlob = blob;
+        statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> Ready: ${origKb} KB → ${compKb} KB (${w}×${h} px)</span>`;
+      } else {
+        input._compressedBlob = file;
+        const ok = Number(origKb) <= maxKb;
+        statusBox.innerHTML = `<span class="comp-badge ${ok ? '' : 'working'}"><i class="fa-solid fa-file-pdf"></i> PDF Attached: ${origKb} KB ${ok ? '(Within limit)' : '(Max ' + maxKb + ' KB recommended)'}</span>`;
       }
+    }
+
+    async function uploadToCloudinary(blob) {
       const fd = new FormData();
-      fd.append("file", uploadBlob);
+      fd.append("file", blob);
       fd.append("upload_preset", CLOUDINARY_PRESET);
       const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, { method: "POST", body: fd });
       const data = await res.json();
-      if (!data.secure_url) throw new Error("Upload failed");
+      if (!data.secure_url) throw new Error("Cloudinary upload failed");
       return data.secure_url;
     }
 
@@ -567,9 +632,16 @@
         const req = f.required !== false ? "required" : "";
         const label = `${f.labelEn} ${f.labelTa ? '/ ' + f.labelTa : ''} ${f.required !== false ? '*' : ''}`;
         if (f.type === "file") {
-          const rule = `Max ${f.maxKb || 200} KB${f.widthPx && f.heightPx ? `, ${f.widthPx}×${f.heightPx} px` : ''}`;
-          return `<div><label>${label} <span style="color:#60a5fa;">(${rule})</span></label>
-            <input data-label="${f.labelEn}" data-maxkb="${f.maxKb || 200}" data-w="${f.widthPx || ''}" data-h="${f.heightPx || ''}" type="file" ${req} class="dyn-file" /></div>`;
+          const maxKb = f.maxKb || 200;
+          const w = f.widthPx || null;
+          const h = f.heightPx || null;
+          const rule = `Max ${maxKb} KB${w && h ? `, ${w}×${h} px` : ''}`;
+          return `<div>
+            <label>${label} <span style="color:#60a5fa;">(${rule})</span></label>
+            <input data-label="${f.labelEn}" data-maxkb="${maxKb}" data-w="${w || ''}" data-h="${h || ''}" type="file" ${req}
+              onchange="previewCompress(this, ${maxKb}, ${w || 'null'}, ${h || 'null'})" class="dyn-file" />
+            <div class="comp-status"></div>
+          </div>`;
         }
         if (f.type === "textarea") {
           return `<div><label>${label}</label><textarea data-label="${f.labelEn}" class="dyn-input" rows="2" ${req}></textarea></div>`;
@@ -598,7 +670,8 @@
     async function submitOrder(e) {
       e.preventDefault();
       const btn = document.getElementById("submitOrderBtn");
-      btn.disabled = true; btn.textContent = "Uploading Documents & Saving...";
+      btn.disabled = true;
+
       try {
         const orderId = "KT-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random() * 899);
         const cName = document.getElementById("cName").value.trim().toUpperCase();
@@ -613,16 +686,29 @@
         });
         document.querySelectorAll(".dyn-radio:checked").forEach(el => { extraInputs[el.dataset.label] = el.value; });
 
-        const uploadedFiles = [];
-        for (const inp of document.querySelectorAll(".dyn-file")) {
-          if (inp.files[0]) {
-            const url = await compressAndUpload(inp.files[0], Number(inp.dataset.maxkb) || 200, inp.dataset.w ? Number(inp.dataset.w) : null, inp.dataset.h ? Number(inp.dataset.h) : null);
-            uploadedFiles.push({ label: inp.dataset.label, url });
-          }
-        }
-        const payFile = document.getElementById("cPayScreenshot").files[0];
-        const paymentScreenshotUrl = payFile ? await compressAndUpload(payFile, 45) : "";
+        const fileInputs = [...document.querySelectorAll(".dyn-file")].filter(i => i.files[0]);
+        const payInput = document.getElementById("cPayScreenshot");
+        const totalSteps = fileInputs.length + (payInput.files[0] ? 1 : 0) + 1;
+        let done = 0;
 
+        const uploadedFiles = [];
+        for (const inp of fileInputs) {
+          showOverlay("Uploading Document...", inp.dataset.label, (done / totalSteps) * 100, "fa-cloud-arrow-up");
+          const blob = inp._compressedBlob || (await compressImageSmart(inp.files[0], Number(inp.dataset.maxkb) || 200, inp.dataset.w ? Number(inp.dataset.w) : null, inp.dataset.h ? Number(inp.dataset.h) : null)).blob;
+          const url = await uploadToCloudinary(blob);
+          uploadedFiles.push({ label: inp.dataset.label, url });
+          done++;
+        }
+
+        let paymentScreenshotUrl = "";
+        if (payInput.files[0]) {
+          showOverlay("Uploading Payment Proof...", "Compressing screenshot to ~45 KB", (done / totalSteps) * 100, "fa-cloud-arrow-up");
+          const pBlob = payInput._compressedBlob || (await compressImageSmart(payInput.files[0], 45)).blob;
+          paymentScreenshotUrl = await uploadToCloudinary(pBlob);
+          done++;
+        }
+
+        showOverlay("Saving Application...", "Registering Order " + orderId, 92, "fa-database");
         await db.collection("orders").doc(orderId).set({
           orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
           clientName: cName, mobile: cMobile, area: cArea, otpCallTime: cOtpTime,
@@ -630,12 +716,19 @@
           status: "Pending", ackNumber: "", adminRemarks: "", createdAt: new Date().toISOString()
         });
 
-        alert(`Application Submitted! Your Order ID: ${orderId}`);
+        showOverlay("Success!", "Application Submitted: " + orderId, 100, "fa-circle-check");
+        await new Promise(r => setTimeout(r, 800));
+        hideOverlay();
+
         document.getElementById("clientApplicationForm").reset();
         document.getElementById("trackInput").value = orderId;
         showTab("track"); trackOrder();
-      } catch (err) { alert("Error: " + err.message); }
-      finally { btn.disabled = false; btn.textContent = "Submit Application / விண்ணப்பத்தை சமர்ப்பிக்கவும்"; }
+      } catch (err) {
+        hideOverlay();
+        alert("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function trackOrder() {
@@ -667,7 +760,6 @@
         </div>`;
     }
 
-    // ================= ADMIN AUTH & BUILDER =================
     auth.onAuthStateChanged(user => {
       if (user) {
         document.getElementById("adminLoginBox").classList.add("hidden");
@@ -724,7 +816,6 @@
       alert("Order updated!"); loadAdminOrders();
     }
 
-    // ---- FORM BUILDER FUNCTIONS ----
     function resetBuilder() {
       editingServiceId = null;
       document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form`;
@@ -741,7 +832,7 @@
         <input class="dl-en" placeholder="Button Label (EN)" value="${l.labelEn || ''}" />
         <input class="dl-ta" placeholder="Button Label (TA)" value="${l.labelTa || ''}" />
         <input class="dl-url" placeholder="PDF / Link URL" value="${l.url || ''}" />
-        <button type="button" onclick="this.parentElement.remove()" class="btn-danger">Remove Link</button>
+        <button type="button" onclick="this.parentElement.remove()" class="btn-danger">Remove Button</button>
       `;
       document.getElementById("builderLinksBox").appendChild(div);
     }
@@ -752,9 +843,7 @@
       const t = f.type || "file";
       div.innerHTML = `
         <div class="grid-4">
-          <select class="f-type">
-            ${["file","text","mobile","date","dropdown","radio","textarea"].map(opt => `<option value="${opt}" ${t===opt?'selected':''}>${opt.toUpperCase()}</option>`).join("")}
-          </select>
+          <select class="f-type">${["file","text","mobile","date","dropdown","radio","textarea"].map(opt => `<option value="${opt}" ${t===opt?'selected':''}>${opt.toUpperCase()}</option>`).join("")}</select>
           <input class="f-en" placeholder="Label (English)" value="${f.labelEn || ''}" />
           <input class="f-ta" placeholder="Label (Tamil)" value="${f.labelTa || ''}" />
           <select class="f-req">
@@ -768,9 +857,7 @@
           <input class="f-h" type="number" placeholder="Height px (Optional)" value="${f.heightPx || ''}" />
           <input class="f-opts" placeholder="Options (comma separated)" value="${f.options || ''}" />
         </div>
-        <div style="text-align:right;">
-          <button type="button" onclick="this.closest('.f-row').remove()" class="btn-danger"><i class="fa-solid fa-trash"></i> Remove Field</button>
-        </div>
+        <div style="text-align:right;"><button type="button" onclick="this.closest('.f-row').remove()" class="btn-danger"><i class="fa-solid fa-trash"></i> Remove Field</button></div>
       `;
       document.getElementById("builderFieldsBox").appendChild(div);
     }
@@ -789,7 +876,6 @@
 
       document.getElementById("builderLinksBox").innerHTML = "";
       (s.downloadLinks || []).forEach(l => addDownloadLinkRow(l));
-
       document.getElementById("builderFieldsBox").innerHTML = "";
       (s.fields || []).forEach(f => addFieldRow(f));
       window.scrollTo({ top: 0, behavior: "smooth" });
