@@ -74,6 +74,12 @@
       border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-wa:hover, .btn-success:hover { background: #10b981; }
+    .btn-preview {
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.55); color: #bfdbfe; border-radius: 8px;
+      padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 6px;
+    }
+    .btn-preview:hover { background: #2563eb; color: #fff; }
 
     main { flex: 1; padding: 24px 16px; }
     .space-y > * + * { margin-top: 18px; }
@@ -132,17 +138,27 @@
     .notice-box { padding: 12px 14px; border-radius: 12px; font-size: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
     .qr-box { background: #fff; color: #0f172a; padding: 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .order-item { padding: 15px; border-radius: 14px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(59, 130, 246, 0.25); font-size: 13px; }
-    .builder-row { padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8); border: 1px solid rgba(96, 165, 250, 0.28); }
+    .builder-row {
+      padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8);
+      border: 1px solid rgba(96, 165, 250, 0.28); transition: transform 0.15s, border-color 0.15s;
+    }
+    .builder-row.dragging { opacity: 0.45; border-color: #34d399; transform: scale(0.98); }
+    .builder-row.drag-over { border: 2px dashed #60a5fa; }
+    .drag-handle {
+      cursor: grab; color: #93c5fd; padding: 4px 8px; border-radius: 6px;
+      background: rgba(30, 64, 175, 0.3); font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .drag-handle:active { cursor: grabbing; }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #2563eb; color: #fff; }
     .btn-link { color: #60a5fa; text-decoration: underline; font-size: 12px; cursor: pointer; }
     .btn-danger { color: #fb7185; background: none; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* ===== 3D COMPRESS & UPLOAD ANIMATIONS ===== */
+    /* ===== 3D COMPRESS & UPLOAD OVERLAY + PREVIEW MODAL ===== */
     .comp-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 8, 19, 0.82); backdrop-filter: blur(8px);
+      background: rgba(2, 8, 19, 0.84); backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .comp-modal {
@@ -151,15 +167,24 @@
       border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 22px;
       box-shadow: 0 24px 60px rgba(37, 99, 235, 0.35);
     }
+    .preview-modal {
+      width: 100%; max-width: 720px; max-height: 90vh; padding: 20px;
+      background: linear-gradient(145deg, rgba(15, 35, 78, 0.96), rgba(6, 17, 38, 0.98));
+      border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .preview-body {
+      flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
+      background: rgba(2, 8, 19, 0.7); border-radius: 12px; padding: 10px; min-height: 260px;
+    }
+    .preview-body img { max-width: 100%; max-height: 65vh; border-radius: 8px; }
+    .preview-body iframe { width: 100%; height: 65vh; border: none; border-radius: 8px; background: #fff; }
     .cube-scene { width: 54px; height: 54px; margin: 0 auto 18px; perspective: 200px; }
     .cube-3d {
       width: 100%; height: 100%; border-radius: 14px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      border: 2px solid #93c5fd;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; color: #fff;
-      box-shadow: 0 0 24px rgba(59, 130, 246, 0.7);
-      animation: flip3d 1.4s ease-in-out infinite;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8); border: 2px solid #93c5fd;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.7); animation: flip3d 1.4s ease-in-out infinite;
     }
     @keyframes flip3d {
       0% { transform: rotateY(0deg) scale(1); }
@@ -168,22 +193,15 @@
     }
     .prog-track {
       width: 100%; height: 8px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(96, 165, 250, 0.3);
-      overflow: hidden; margin-top: 14px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(96, 165, 250, 0.3); overflow: hidden; margin-top: 14px;
     }
-    .prog-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #34d399);
-      transition: width 0.35s ease;
-    }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #34d399); transition: width 0.35s ease; }
     .comp-badge {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap;
       padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
       background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7;
     }
-    .comp-badge.working {
-      background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.4); color: #93c5fd;
-    }
+    .comp-badge.working { background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.4); color: #93c5fd; }
 
     footer { margin-top: 40px; padding: 22px 16px; text-align: center; font-size: 12px; color: #bfdbfe; border-top: 1px solid rgba(96, 165, 250, 0.2); background: rgba(8, 20, 48, 0.75); }
     .wa-float {
@@ -203,6 +221,17 @@
       <p id="compSub" style="font-size:12px;color:#93c5fd;margin-top:6px;">Compressing documents to exact KB & px rules</p>
       <div class="prog-track"><div id="compFill" class="prog-fill"></div></div>
       <p id="compPct" style="font-size:11px;color:#cbd5e1;margin-top:8px;font-weight:700;">0%</p>
+    </div>
+  </div>
+
+  <!-- Client Photo / PDF Preview Modal -->
+  <div id="previewModal" class="comp-overlay hidden" onclick="if(event.target===this) closePreviewModal()">
+    <div class="preview-modal">
+      <div class="flex-between">
+        <h3 id="previewTitle" style="font-size:15px;font-weight:800;color:#bfdbfe;"><i class="fa-solid fa-eye"></i> File Preview</h3>
+        <button onclick="closePreviewModal()" class="btn-outline" style="padding:5px 12px;font-size:12px;">Close ✕</button>
+      </div>
+      <div id="previewBody" class="preview-body"></div>
     </div>
   </div>
 
@@ -248,7 +277,7 @@
           <h3>Available Services <span style="color:#93c5fd;font-weight:400;font-size:14px;">/ சேவைகள்</span></h3>
           <div class="search-box">
             <i class="fa-solid fa-search"></i>
-            <input id="serviceSearch" oninput="renderServices()" type="text" placeholder="Search PAN, Community, Voter..." />
+            <input id="serviceSearch" oninput="renderServices()" type="text" placeholder="Search services..." />
           </div>
         </div>
         <div id="categoryChips" class="chips"></div>
@@ -319,7 +348,7 @@
                 </div>
                 <div>
                   <label>Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் *</label>
-                  <input id="cPayScreenshot" required type="file" accept="image/*" onchange="previewCompress(this, 45, null, null)" />
+                  <input id="cPayScreenshot" required type="file" accept="image/*" data-label="Payment Screenshot" onchange="previewCompress(this, 45, null, null, 'photo')" />
                   <div class="comp-status"></div>
                   <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Auto-compresses to ~45 KB before uploading.</p>
                 </div>
@@ -376,7 +405,7 @@
           <div class="glass space-y" style="padding:22px;">
             <div class="flex-between">
               <h3 id="builderHeading" style="font-size:16px;font-weight:800;">
-                <i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Service & Advanced Form Builder
+                <i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form
               </h3>
               <button onclick="resetBuilder()" class="btn-outline" style="font-size:12px;">+ New Service</button>
             </div>
@@ -399,10 +428,10 @@
               <div id="builderLinksBox" class="space-y"></div>
             </div>
 
-            <!-- Dynamic Form Fields -->
+            <!-- Dynamic Form Fields (Drag & Drop Reorder) -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <div class="flex-between">
-                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Custom Form Fields (Inputs, Polls & File KB/px Rules)</label>
+                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Form Fields — Drag <span style="color:#fff;">⋮⋮</span> to Reorder (Photo / PDF / Inputs / Polls)</label>
                 <button type="button" onclick="addFieldRow()" class="btn-primary" style="font-size:11px;padding:6px 12px;">+ Add Form Field</button>
               </div>
               <div id="builderFieldsBox" class="space-y"></div>
@@ -465,34 +494,7 @@
     let activeCategory = "ALL";
     let selectedService = null;
     let editingServiceId = null;
-
-    const defaultServices = [
-      {
-        id: "pan-card", category: "Identity", nameEn: "PAN Card (New / Correction)", nameTa: "பான் கார்டு",
-        fee: 200, time: "3-7 Days", notice: "Keep Aadhaar linked mobile number ready for OTP.",
-        downloadLinks: [],
-        fields: [
-          { id: "father_name", type: "text", labelEn: "Father Name", labelTa: "தந்தை பெயர்", required: true },
-          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar Front & Back", labelTa: "ஆதார் நகல்", maxKb: 200, required: true },
-          { id: "photo_doc", type: "file", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, widthPx: 213, heightPx: 213, required: true }
-        ]
-      },
-      {
-        id: "community-cert", category: "e-Sevai Certificates", nameEn: "Community Certificate", nameTa: "சாதிச் சான்றிதழ்",
-        fee: 150, time: "5-10 Days", notice: "If parent community certificate is not available, download and upload signed VAO Form.",
-        downloadLinks: [{ labelEn: "Download VAO Form", labelTa: "VAO படிவம் பதிவிறக்க", url: "https://tnesevai.tn.gov.in/" }],
-        fields: [
-          { id: "photo_doc", type: "file", labelEn: "Applicant Photo", labelTa: "விண்ணப்பதாரர் புகைப்படம்", maxKb: 45, required: true },
-          { id: "aadhaar_doc", type: "file", labelEn: "Aadhaar & Smart Card", labelTa: "ஆதார் & ரேஷன் கார்டு", maxKb: 200, required: true }
-        ]
-      },
-      {
-        id: "pvc-card", category: "PVC Print", nameEn: "PVC Smart Card Printing", nameTa: "பிளாஸ்டிக் அடையாள அட்டைகள்",
-        fee: 100, time: "Same Day", notice: "Upload clear original PDF or Front/Back photo.",
-        downloadLinks: [],
-        fields: [{ id: "card_doc", type: "file", labelEn: "Card PDF / Image", labelTa: "அட்டை PDF / படம்", maxKb: 300, required: true }]
-      }
-    ];
+    let draggedRow = null;
 
     async function initPortal() {
       const sDoc = await db.collection("settings").doc("global").get();
@@ -502,14 +504,11 @@
       document.getElementById("siteTicker").textContent = globalSettings.tickerText;
       document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
 
+      // Load ONLY services stored in Firestore (no auto-seeded demo services)
       const svcSnap = await db.collection("services").get();
-      if (svcSnap.empty) {
-        for (const s of defaultServices) await db.collection("services").doc(s.id).set(s);
-        allServices = defaultServices;
-      } else {
-        allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      }
-      renderCategories(); renderServices();
+      allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCategories();
+      renderServices();
     }
 
     function renderCategories() {
@@ -523,9 +522,13 @@
       const q = (document.getElementById("serviceSearch").value || "").toLowerCase();
       const filtered = allServices.filter(s => {
         const matchCat = activeCategory === "ALL" || s.category === activeCategory;
-        const matchQ = s.nameEn.toLowerCase().includes(q) || (s.nameTa || "").toLowerCase().includes(q);
+        const matchQ = (s.nameEn || "").toLowerCase().includes(q) || (s.nameTa || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
+      if (filtered.length === 0) {
+        document.getElementById("servicesGrid").innerHTML = `<div class="glass" style="padding:28px;text-align:center;color:#93c5fd;grid-column:1/-1;">No services added yet. Login to <b>Admin → Services & Form Builder</b> to create your services.</div>`;
+        return;
+      }
       document.getElementById("servicesGrid").innerHTML = filtered.map(s => `
         <div class="service-card">
           <div>
@@ -541,7 +544,7 @@
       `).join("");
     }
 
-    // ===== SMART COMPRESS + RESIZE + 3D ANIMATION HELPERS =====
+    // ===== SMART COMPRESS + RESIZE + PREVIEW MODAL + 3D ANIMATION =====
     function showOverlay(title, sub, pct, iconClass = "fa-compress") {
       document.getElementById("compOverlay").classList.remove("hidden");
       document.getElementById("compTitle").textContent = title;
@@ -550,8 +553,22 @@
       document.getElementById("compPct").textContent = Math.round(pct) + "%";
       document.getElementById("compIcon").className = "fa-solid " + iconClass;
     }
-    function hideOverlay() {
-      document.getElementById("compOverlay").classList.add("hidden");
+    function hideOverlay() { document.getElementById("compOverlay").classList.add("hidden"); }
+
+    function openPreviewModal(inputEl) {
+      const url = inputEl._previewUrl;
+      const isPdf = inputEl._isPdf;
+      const title = inputEl.dataset.label || "File Preview";
+      if (!url) return;
+      document.getElementById("previewTitle").innerHTML = `<i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'}"></i> ${title}`;
+      document.getElementById("previewBody").innerHTML = isPdf
+        ? `<iframe src="${url}"></iframe>`
+        : `<img src="${url}" alt="Preview" />`;
+      document.getElementById("previewModal").classList.remove("hidden");
+    }
+    function closePreviewModal() {
+      document.getElementById("previewModal").classList.add("hidden");
+      document.getElementById("previewBody").innerHTML = "";
     }
 
     async function compressImageSmart(file, maxKb = 200, targetW = null, targetH = null) {
@@ -580,23 +597,31 @@
       });
     }
 
-    // Live instant preview badge when user picks a file
-    async function previewCompress(input, maxKb = 200, targetW = null, targetH = null) {
+    async function previewCompress(input, maxKb = 200, targetW = null, targetH = null, expectedType = "photo") {
       const file = input.files[0];
       const statusBox = input.nextElementSibling;
       if (!file || !statusBox) return;
 
+      if (input._previewUrl) URL.revokeObjectURL(input._previewUrl);
       const origKb = (file.size / 1024).toFixed(0);
-      if (file.type.startsWith("image/")) {
+      const isPdf = expectedType === "pdf" || file.type === "application/pdf";
+
+      if (!isPdf && file.type.startsWith("image/")) {
         statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-spinner fa-spin"></i> Compressing & resizing...</span>`;
         const { blob, w, h } = await compressImageSmart(file, maxKb, targetW, targetH);
         const compKb = (blob.size / 1024).toFixed(0);
         input._compressedBlob = blob;
-        statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> Ready: ${origKb} KB → ${compKb} KB (${w}×${h} px)</span>`;
+        input._previewUrl = URL.createObjectURL(blob);
+        input._isPdf = false;
+        statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> Ready: ${origKb} KB → ${compKb} KB (${w}×${h} px)
+          <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
       } else {
         input._compressedBlob = file;
+        input._previewUrl = URL.createObjectURL(file);
+        input._isPdf = true;
         const ok = Number(origKb) <= maxKb;
-        statusBox.innerHTML = `<span class="comp-badge ${ok ? '' : 'working'}"><i class="fa-solid fa-file-pdf"></i> PDF Attached: ${origKb} KB ${ok ? '(Within limit)' : '(Max ' + maxKb + ' KB recommended)'}</span>`;
+        statusBox.innerHTML = `<span class="comp-badge ${ok ? '' : 'working'}"><i class="fa-solid fa-file-pdf"></i> PDF: ${origKb} KB ${ok ? '(Within limit)' : '(Max ' + maxKb + ' KB)'}
+          <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
       }
     }
 
@@ -631,15 +656,24 @@
       document.getElementById("dynamicFormFields").innerHTML = (selectedService.fields || []).map(f => {
         const req = f.required !== false ? "required" : "";
         const label = `${f.labelEn} ${f.labelTa ? '/ ' + f.labelTa : ''} ${f.required !== false ? '*' : ''}`;
-        if (f.type === "file") {
-          const maxKb = f.maxKb || 200;
+        if (f.type === "photo" || f.type === "file") {
+          const maxKb = f.maxKb || 45;
           const w = f.widthPx || null;
           const h = f.heightPx || null;
-          const rule = `Max ${maxKb} KB${w && h ? `, ${w}×${h} px` : ''}`;
+          const rule = `Photo • Max ${maxKb} KB${w && h ? `, ${w}×${h} px` : ''}`;
           return `<div>
             <label>${label} <span style="color:#60a5fa;">(${rule})</span></label>
-            <input data-label="${f.labelEn}" data-maxkb="${maxKb}" data-w="${w || ''}" data-h="${h || ''}" type="file" ${req}
-              onchange="previewCompress(this, ${maxKb}, ${w || 'null'}, ${h || 'null'})" class="dyn-file" />
+            <input data-label="${f.labelEn}" data-type="photo" data-maxkb="${maxKb}" data-w="${w || ''}" data-h="${h || ''}" type="file" accept="image/*" ${req}
+              onchange="previewCompress(this, ${maxKb}, ${w || 'null'}, ${h || 'null'}, 'photo')" class="dyn-file" />
+            <div class="comp-status"></div>
+          </div>`;
+        }
+        if (f.type === "pdf") {
+          const maxKb = f.maxKb || 250;
+          return `<div>
+            <label>${label} <span style="color:#fbbf24;">(PDF • Max ${maxKb} KB)</span></label>
+            <input data-label="${f.labelEn}" data-type="pdf" data-maxkb="${maxKb}" type="file" accept="application/pdf" ${req}
+              onchange="previewCompress(this, ${maxKb}, null, null, 'pdf')" class="dyn-file" />
             <div class="comp-status"></div>
           </div>`;
         }
@@ -816,13 +850,14 @@
       alert("Order updated!"); loadAdminOrders();
     }
 
+    // ===== FORM BUILDER (PHOTO / PDF + DRAG & DROP REORDER) =====
     function resetBuilder() {
       editingServiceId = null;
       document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form`;
       ["bCat","bTime","bNameEn","bNameTa","bFee","bNotice"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("builderLinksBox").innerHTML = "";
       document.getElementById("builderFieldsBox").innerHTML = "";
-      addFieldRow({ type: "file", labelEn: "Aadhaar Card", labelTa: "ஆதார் நகல்", maxKb: 200, required: true });
+      addFieldRow({ type: "photo", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, required: true });
     }
 
     function addDownloadLinkRow(l = {}) {
@@ -837,13 +872,70 @@
       document.getElementById("builderLinksBox").appendChild(div);
     }
 
+    function toggleFieldOptions(selectEl) {
+      const row = selectEl.closest(".f-row");
+      const val = selectEl.value;
+      const kbInput = row.querySelector(".f-kb");
+      const wInput = row.querySelector(".f-w");
+      const hInput = row.querySelector(".f-h");
+      const optsInput = row.querySelector(".f-opts");
+      kbInput.style.display = (val === "photo" || val === "pdf") ? "" : "none";
+      wInput.style.display = val === "photo" ? "" : "none";
+      hInput.style.display = val === "photo" ? "" : "none";
+      optsInput.style.display = (val === "dropdown" || val === "radio") ? "" : "none";
+    }
+
+    function attachDragEvents(el) {
+      el.setAttribute("draggable", "true");
+      el.addEventListener("dragstart", () => {
+        draggedRow = el;
+        el.classList.add("dragging");
+      });
+      el.addEventListener("dragend", () => {
+        el.classList.remove("dragging");
+        document.querySelectorAll(".f-row").forEach(r => r.classList.remove("drag-over"));
+        draggedRow = null;
+      });
+      el.addEventListener("dragover", e => {
+        e.preventDefault();
+        if (el !== draggedRow) el.classList.add("drag-over");
+      });
+      el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
+      el.addEventListener("drop", e => {
+        e.preventDefault();
+        el.classList.remove("drag-over");
+        if (draggedRow && el !== draggedRow) {
+          const box = document.getElementById("builderFieldsBox");
+          const rows = [...box.querySelectorAll(".f-row")];
+          if (rows.indexOf(draggedRow) < rows.indexOf(el)) {
+            box.insertBefore(draggedRow, el.nextSibling);
+          } else {
+            box.insertBefore(draggedRow, el);
+          }
+        }
+      });
+    }
+
     function addFieldRow(f = {}) {
       const div = document.createElement("div");
       div.className = "builder-row f-row space-y";
-      const t = f.type || "file";
+      const t = (f.type === "file" ? "photo" : f.type) || "photo";
       div.innerHTML = `
+        <div class="flex-between">
+          <span class="drag-handle" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i> Drag to Reorder</span>
+          <button type="button" onclick="this.closest('.f-row').remove()" class="btn-danger"><i class="fa-solid fa-trash"></i> Remove</button>
+        </div>
         <div class="grid-4">
-          <select class="f-type">${["file","text","mobile","date","dropdown","radio","textarea"].map(opt => `<option value="${opt}" ${t===opt?'selected':''}>${opt.toUpperCase()}</option>`).join("")}</select>
+          <select class="f-type" onchange="toggleFieldOptions(this)">
+            <option value="photo" ${t==='photo'?'selected':''}>PHOTO (Image Compress)</option>
+            <option value="pdf" ${t==='pdf'?'selected':''}>PDF (Document)</option>
+            <option value="text" ${t==='text'?'selected':''}>TEXT (UPPERCASE)</option>
+            <option value="mobile" ${t==='mobile'?'selected':''}>MOBILE NUMBER</option>
+            <option value="date" ${t==='date'?'selected':''}>DATE</option>
+            <option value="dropdown" ${t==='dropdown'?'selected':''}>DROPDOWN</option>
+            <option value="radio" ${t==='radio'?'selected':''}>RADIO POLL</option>
+            <option value="textarea" ${t==='textarea'?'selected':''}>TEXTAREA</option>
+          </select>
           <input class="f-en" placeholder="Label (English)" value="${f.labelEn || ''}" />
           <input class="f-ta" placeholder="Label (Tamil)" value="${f.labelTa || ''}" />
           <select class="f-req">
@@ -852,14 +944,15 @@
           </select>
         </div>
         <div class="grid-4">
-          <input class="f-kb" type="number" placeholder="Max KB (e.g. 45 / 200)" value="${f.maxKb || ''}" />
+          <input class="f-kb" type="number" placeholder="Max KB (e.g. 45 / 250)" value="${f.maxKb || ''}" />
           <input class="f-w" type="number" placeholder="Width px (Optional)" value="${f.widthPx || ''}" />
           <input class="f-h" type="number" placeholder="Height px (Optional)" value="${f.heightPx || ''}" />
           <input class="f-opts" placeholder="Options (comma separated)" value="${f.options || ''}" />
         </div>
-        <div style="text-align:right;"><button type="button" onclick="this.closest('.f-row').remove()" class="btn-danger"><i class="fa-solid fa-trash"></i> Remove Field</button></div>
       `;
       document.getElementById("builderFieldsBox").appendChild(div);
+      toggleFieldOptions(div.querySelector(".f-type"));
+      attachDragEvents(div);
     }
 
     function editService(id) {
@@ -878,6 +971,7 @@
       (s.downloadLinks || []).forEach(l => addDownloadLinkRow(l));
       document.getElementById("builderFieldsBox").innerHTML = "";
       (s.fields || []).forEach(f => addFieldRow(f));
+      showAdminSub("services");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -897,7 +991,7 @@
         labelEn: r.querySelector(".f-en").value.trim() || "Field",
         labelTa: r.querySelector(".f-ta").value.trim(),
         required: r.querySelector(".f-req").value === "true",
-        maxKb: Number(r.querySelector(".f-kb").value) || 200,
+        maxKb: Number(r.querySelector(".f-kb").value) || (r.querySelector(".f-type").value === "pdf" ? 250 : 45),
         widthPx: Number(r.querySelector(".f-w").value) || null,
         heightPx: Number(r.querySelector(".f-h").value) || null,
         options: r.querySelector(".f-opts").value.trim()
@@ -922,7 +1016,12 @@
     }
 
     function renderAdminServices() {
-      document.getElementById("adminServicesList").innerHTML = allServices.map(s => `
+      const box = document.getElementById("adminServicesList");
+      if (allServices.length === 0) {
+        box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No services yet. Use the form builder above to create your first service.</p>`;
+        return;
+      }
+      box.innerHTML = allServices.map(s => `
         <div class="order-item flex-between" style="padding:12px 14px;">
           <div>
             <b>${s.nameEn}</b> (${s.nameTa || ""}) — <span style="color:#60a5fa;">₹${s.fee}</span>
