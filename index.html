@@ -11,6 +11,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <!-- QR Code Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- PDF.js & jsPDF for Client-Side Smart PDF Compression -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -347,10 +350,10 @@
                   <input id="cUtr" required type="text" placeholder="Enter 12-digit UTR number" />
                 </div>
                 <div>
-                  <label>Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் *</label>
-                  <input id="cPayScreenshot" required type="file" accept="image/*" data-label="Payment Screenshot" onchange="previewCompress(this, 45, null, null, 'photo')" />
+                  <label>Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் * <span style="color:#60a5fa;">(Fixed ≤ 50 KB)</span></label>
+                  <input id="cPayScreenshot" required type="file" accept="image/*" data-label="Payment Screenshot" onchange="previewCompress(this, 50, null, null, 'photo')" />
                   <div class="comp-status"></div>
-                  <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Auto-compresses to ~45 KB before uploading.</p>
+                  <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Auto-compresses to max 50 KB and auto-renames with Name & Mobile.</p>
                 </div>
               </div>
             </div>
@@ -431,7 +434,7 @@
             <!-- Dynamic Form Fields (Drag & Drop Reorder) -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <div class="flex-between">
-                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Form Fields — Drag <span style="color:#fff;">⋮⋮</span> to Reorder (Photo / PDF / Inputs / Polls)</label>
+                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Form Fields — Drag <span style="color:#fff;">⋮⋮</span> to Reorder (Custom Photo px/KB & Any PDF KB)</label>
                 <button type="button" onclick="addFieldRow()" class="btn-primary" style="font-size:11px;padding:6px 12px;">+ Add Form Field</button>
               </div>
               <div id="builderFieldsBox" class="space-y"></div>
@@ -469,6 +472,10 @@
   </a>
 
   <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyBnWuydXB1FBHx6aQqwKbbBh1ALgzzjCOw",
       authDomain: "kings-csc-portal.firebaseapp.com",
@@ -484,6 +491,7 @@
 
     const CLOUDINARY_CLOUD = "myg0e0qc";
     const CLOUDINARY_PRESET = "kings_csc_upload";
+    const PAYMENT_SCREENSHOT_MAX_KB = 50;
 
     let globalSettings = {
       upiId: "kingstechnology@okaxis",
@@ -496,6 +504,17 @@
     let editingServiceId = null;
     let draggedRow = null;
 
+    function sanitizePart(str) {
+      return (str || "").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    }
+
+    function buildClientFileName(name, mobile, label, ext) {
+      const safeName = sanitizePart(name) || "CLIENT";
+      const safeMobile = (mobile || "").replace(/\D/g, "") || "NA";
+      const safeLabel = sanitizePart(label) || "FILE";
+      return `${safeName}_${safeMobile}_${safeLabel}.${ext}`;
+    }
+
     async function initPortal() {
       const sDoc = await db.collection("settings").doc("global").get();
       if (sDoc.exists) globalSettings = { ...globalSettings, ...sDoc.data() };
@@ -504,7 +523,6 @@
       document.getElementById("siteTicker").textContent = globalSettings.tickerText;
       document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
 
-      // Load ONLY services stored in Firestore (no auto-seeded demo services)
       const svcSnap = await db.collection("services").get();
       allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderCategories();
@@ -544,7 +562,7 @@
       `).join("");
     }
 
-    // ===== SMART COMPRESS + RESIZE + PREVIEW MODAL + 3D ANIMATION =====
+    // ===== SMART PHOTO & PDF COMPRESSION + PREVIEW MODAL + 3D ANIMATION =====
     function showOverlay(title, sub, pct, iconClass = "fa-compress") {
       document.getElementById("compOverlay").classList.remove("hidden");
       document.getElementById("compTitle").textContent = title;
@@ -571,7 +589,7 @@
       document.getElementById("previewBody").innerHTML = "";
     }
 
-    async function compressImageSmart(file, maxKb = 200, targetW = null, targetH = null) {
+    async function compressImageSmart(file, maxKb = 50, targetW = null, targetH = null) {
       if (!file.type.startsWith("image/")) return { blob: file, w: null, h: null };
       return new Promise(resolve => {
         const img = new Image();
@@ -587,7 +605,7 @@
 
           let quality = 0.90;
           let blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
-          while (blob && (blob.size / 1024) > maxKb && quality > 0.25) {
+          while (blob && (blob.size / 1024) > maxKb && quality > 0.20) {
             quality -= 0.08;
             blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
           }
@@ -595,6 +613,55 @@
         };
         img.src = URL.createObjectURL(file);
       });
+    }
+
+    async function compressPdfSmart(file, maxKb = 195, onProgress = () => {}) {
+      if ((file.size / 1024) <= maxKb) return file;
+
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const { jsPDF } = window.jspdf;
+
+      const attempts = [
+        { scale: 1.6, quality: 0.78 },
+        { scale: 1.4, quality: 0.68 },
+        { scale: 1.25, quality: 0.58 },
+        { scale: 1.1, quality: 0.50 },
+        { scale: 0.95, quality: 0.42 },
+        { scale: 0.85, quality: 0.35 }
+      ];
+
+      let bestBlob = file;
+      for (let a = 0; a < attempts.length; a++) {
+        const { scale, quality } = attempts[a];
+        onProgress(`Optimizing PDF clarity (Step ${a + 1}/${attempts.length})...`, 15 + a * 14);
+
+        let doc = null;
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+
+          const imgData = canvas.toDataURL("image/jpeg", quality);
+          const orient = viewport.width > viewport.height ? "l" : "p";
+          if (!doc) {
+            doc = new jsPDF({ orientation: orient, unit: "pt", format: [viewport.width, viewport.height] });
+          } else {
+            doc.addPage([viewport.width, viewport.height], orient);
+          }
+          doc.addImage(imgData, "JPEG", 0, 0, viewport.width, viewport.height, undefined, "FAST");
+        }
+        const candidateBlob = doc.output("blob");
+        bestBlob = candidateBlob;
+        if ((candidateBlob.size / 1024) <= maxKb) break;
+      }
+      return bestBlob;
     }
 
     async function previewCompress(input, maxKb = 200, targetW = null, targetH = null, expectedType = "photo") {
@@ -616,18 +683,40 @@
         statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> Ready: ${origKb} KB → ${compKb} KB (${w}×${h} px)
           <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
       } else {
-        input._compressedBlob = file;
-        input._previewUrl = URL.createObjectURL(file);
-        input._isPdf = true;
-        const ok = Number(origKb) <= maxKb;
-        statusBox.innerHTML = `<span class="comp-badge ${ok ? '' : 'working'}"><i class="fa-solid fa-file-pdf"></i> PDF: ${origKb} KB ${ok ? '(Within limit)' : '(Max ' + maxKb + ' KB)'}
-          <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
+        if ((file.size / 1024) > maxKb) {
+          statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-spinner fa-spin"></i> Compressing PDF to ≤ ${maxKb} KB...</span>`;
+          showOverlay("Compressing PDF...", `Target: ${maxKb} KB (preserving clarity)`, 20, "fa-file-pdf");
+          try {
+            const pdfBlob = await compressPdfSmart(file, maxKb, (msg, pct) => showOverlay("Compressing PDF...", msg, pct, "fa-file-pdf"));
+            hideOverlay();
+            const compKb = (pdfBlob.size / 1024).toFixed(0);
+            input._compressedBlob = pdfBlob;
+            input._previewUrl = URL.createObjectURL(pdfBlob);
+            input._isPdf = true;
+            statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> PDF Ready: ${origKb} KB → ${compKb} KB (Limit ${maxKb} KB)
+              <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
+          } catch (err) {
+            hideOverlay();
+            input._compressedBlob = file;
+            input._previewUrl = URL.createObjectURL(file);
+            input._isPdf = true;
+            statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-triangle-exclamation"></i> PDF: ${origKb} KB (Could not compress: ${err.message})
+              <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
+          }
+        } else {
+          input._compressedBlob = file;
+          input._previewUrl = URL.createObjectURL(file);
+          input._isPdf = true;
+          statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> PDF Original Kept: ${origKb} KB (Limit ${maxKb} KB)
+            <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
+        }
       }
     }
 
-    async function uploadToCloudinary(blob) {
+    async function uploadToCloudinary(blob, customFileName) {
+      const namedFile = new File([blob], customFileName, { type: blob.type || "application/octet-stream" });
       const fd = new FormData();
-      fd.append("file", blob);
+      fd.append("file", namedFile);
       fd.append("upload_preset", CLOUDINARY_PRESET);
       const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, { method: "POST", body: fd });
       const data = await res.json();
@@ -657,7 +746,7 @@
         const req = f.required !== false ? "required" : "";
         const label = `${f.labelEn} ${f.labelTa ? '/ ' + f.labelTa : ''} ${f.required !== false ? '*' : ''}`;
         if (f.type === "photo" || f.type === "file") {
-          const maxKb = f.maxKb || 45;
+          const maxKb = f.maxKb || 50;
           const w = f.widthPx || null;
           const h = f.heightPx || null;
           const rule = `Photo • Max ${maxKb} KB${w && h ? `, ${w}×${h} px` : ''}`;
@@ -669,9 +758,9 @@
           </div>`;
         }
         if (f.type === "pdf") {
-          const maxKb = f.maxKb || 250;
+          const maxKb = f.maxKb || 195;
           return `<div>
-            <label>${label} <span style="color:#fbbf24;">(PDF • Max ${maxKb} KB)</span></label>
+            <label>${label} <span style="color:#fbbf24;">(PDF • Auto-Compress ≤ ${maxKb} KB)</span></label>
             <input data-label="${f.labelEn}" data-type="pdf" data-maxkb="${maxKb}" type="file" accept="application/pdf" ${req}
               onchange="previewCompress(this, ${maxKb}, null, null, 'pdf')" class="dyn-file" />
             <div class="comp-status"></div>
@@ -727,18 +816,23 @@
 
         const uploadedFiles = [];
         for (const inp of fileInputs) {
-          showOverlay("Uploading Document...", inp.dataset.label, (done / totalSteps) * 100, "fa-cloud-arrow-up");
-          const blob = inp._compressedBlob || (await compressImageSmart(inp.files[0], Number(inp.dataset.maxkb) || 200, inp.dataset.w ? Number(inp.dataset.w) : null, inp.dataset.h ? Number(inp.dataset.h) : null)).blob;
-          const url = await uploadToCloudinary(blob);
-          uploadedFiles.push({ label: inp.dataset.label, url });
+          const isPdf = inp.dataset.type === "pdf" || inp.files[0].type === "application/pdf";
+          const ext = isPdf ? "pdf" : "jpg";
+          const fileName = buildClientFileName(cName, cMobile, inp.dataset.label, ext);
+          showOverlay("Uploading Document...", fileName, (done / totalSteps) * 100, "fa-cloud-arrow-up");
+          const blob = inp._compressedBlob || inp.files[0];
+          const url = await uploadToCloudinary(blob, fileName);
+          uploadedFiles.push({ label: inp.dataset.label, fileName, url });
           done++;
         }
 
         let paymentScreenshotUrl = "";
+        let paymentFileName = "";
         if (payInput.files[0]) {
-          showOverlay("Uploading Payment Proof...", "Compressing screenshot to ~45 KB", (done / totalSteps) * 100, "fa-cloud-arrow-up");
-          const pBlob = payInput._compressedBlob || (await compressImageSmart(payInput.files[0], 45)).blob;
-          paymentScreenshotUrl = await uploadToCloudinary(pBlob);
+          paymentFileName = buildClientFileName(cName, cMobile, "PAYMENT_SCREENSHOT", "jpg");
+          showOverlay("Uploading Payment Proof...", `${paymentFileName} (≤ 50 KB)`, (done / totalSteps) * 100, "fa-cloud-arrow-up");
+          const pBlob = payInput._compressedBlob || (await compressImageSmart(payInput.files[0], PAYMENT_SCREENSHOT_MAX_KB)).blob;
+          paymentScreenshotUrl = await uploadToCloudinary(pBlob, paymentFileName);
           done++;
         }
 
@@ -746,7 +840,7 @@
         await db.collection("orders").doc(orderId).set({
           orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
           clientName: cName, mobile: cMobile, area: cArea, otpCallTime: cOtpTime,
-          extraInputs, paymentUtr: cUtr, paymentScreenshotUrl, files: uploadedFiles,
+          extraInputs, paymentUtr: cUtr, paymentScreenshotUrl, paymentFileName, files: uploadedFiles,
           status: "Pending", ackNumber: "", adminRemarks: "", createdAt: new Date().toISOString()
         });
 
@@ -828,8 +922,8 @@
             <div>Mobile: ${o.mobile} | Area: ${o.area} | OTP Time: ${o.otpCallTime} | UTR: <b>${o.paymentUtr}</b></div>
             ${extras ? `<div style="font-size:12px;color:#bfdbfe;">${extras}</div>` : ""}
             <div class="flex-row">
-              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" target="_blank" class="btn-link" style="color:#34d399;">Payment Screenshot</a>` : ""}
-              ${(o.files || []).map(f => `<a href="${f.url}" target="_blank" class="btn-link">${f.label}</a>`).join("")}
+              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" download="${o.paymentFileName || 'Payment_Screenshot.jpg'}" target="_blank" class="btn-link" style="color:#34d399;"><i class="fa-solid fa-receipt"></i> ${o.paymentFileName || 'Payment Screenshot'}</a>` : ""}
+              ${(o.files || []).map(f => `<a href="${f.url}" download="${f.fileName || f.label}" target="_blank" class="btn-link"><i class="fa-solid fa-file"></i> ${f.fileName || f.label}</a>`).join("")}
             </div>
             <div class="grid-4">
               <select id="st-${o.orderId}">${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select>
@@ -850,7 +944,7 @@
       alert("Order updated!"); loadAdminOrders();
     }
 
-    // ===== FORM BUILDER (PHOTO / PDF + DRAG & DROP REORDER) =====
+    // ===== FORM BUILDER (CUSTOM PHOTO px/KB & ANY PDF KB + DRAG & DROP REORDER) =====
     function resetBuilder() {
       editingServiceId = null;
       document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form`;
@@ -883,23 +977,19 @@
       wInput.style.display = val === "photo" ? "" : "none";
       hInput.style.display = val === "photo" ? "" : "none";
       optsInput.style.display = (val === "dropdown" || val === "radio") ? "" : "none";
+      if (val === "pdf") kbInput.placeholder = "Any Max KB (e.g. 195, 295, 500, 1024)";
+      if (val === "photo") kbInput.placeholder = "Max KB (e.g. 45, 50, 100)";
     }
 
     function attachDragEvents(el) {
       el.setAttribute("draggable", "true");
-      el.addEventListener("dragstart", () => {
-        draggedRow = el;
-        el.classList.add("dragging");
-      });
+      el.addEventListener("dragstart", () => { draggedRow = el; el.classList.add("dragging"); });
       el.addEventListener("dragend", () => {
         el.classList.remove("dragging");
         document.querySelectorAll(".f-row").forEach(r => r.classList.remove("drag-over"));
         draggedRow = null;
       });
-      el.addEventListener("dragover", e => {
-        e.preventDefault();
-        if (el !== draggedRow) el.classList.add("drag-over");
-      });
+      el.addEventListener("dragover", e => { e.preventDefault(); if (el !== draggedRow) el.classList.add("drag-over"); });
       el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
       el.addEventListener("drop", e => {
         e.preventDefault();
@@ -907,11 +997,8 @@
         if (draggedRow && el !== draggedRow) {
           const box = document.getElementById("builderFieldsBox");
           const rows = [...box.querySelectorAll(".f-row")];
-          if (rows.indexOf(draggedRow) < rows.indexOf(el)) {
-            box.insertBefore(draggedRow, el.nextSibling);
-          } else {
-            box.insertBefore(draggedRow, el);
-          }
+          if (rows.indexOf(draggedRow) < rows.indexOf(el)) box.insertBefore(draggedRow, el.nextSibling);
+          else box.insertBefore(draggedRow, el);
         }
       });
     }
@@ -928,7 +1015,7 @@
         <div class="grid-4">
           <select class="f-type" onchange="toggleFieldOptions(this)">
             <option value="photo" ${t==='photo'?'selected':''}>PHOTO (Image Compress)</option>
-            <option value="pdf" ${t==='pdf'?'selected':''}>PDF (Document)</option>
+            <option value="pdf" ${t==='pdf'?'selected':''}>PDF (Custom Max KB)</option>
             <option value="text" ${t==='text'?'selected':''}>TEXT (UPPERCASE)</option>
             <option value="mobile" ${t==='mobile'?'selected':''}>MOBILE NUMBER</option>
             <option value="date" ${t==='date'?'selected':''}>DATE</option>
@@ -944,7 +1031,7 @@
           </select>
         </div>
         <div class="grid-4">
-          <input class="f-kb" type="number" placeholder="Max KB (e.g. 45 / 250)" value="${f.maxKb || ''}" />
+          <input class="f-kb" type="number" min="1" placeholder="Any Max KB (e.g. 50, 195, 295, 500)" value="${f.maxKb || ''}" />
           <input class="f-w" type="number" placeholder="Width px (Optional)" value="${f.widthPx || ''}" />
           <input class="f-h" type="number" placeholder="Height px (Optional)" value="${f.heightPx || ''}" />
           <input class="f-opts" placeholder="Options (comma separated)" value="${f.options || ''}" />
@@ -991,7 +1078,7 @@
         labelEn: r.querySelector(".f-en").value.trim() || "Field",
         labelTa: r.querySelector(".f-ta").value.trim(),
         required: r.querySelector(".f-req").value === "true",
-        maxKb: Number(r.querySelector(".f-kb").value) || (r.querySelector(".f-type").value === "pdf" ? 250 : 45),
+        maxKb: Number(r.querySelector(".f-kb").value) || (r.querySelector(".f-type").value === "pdf" ? 195 : 50),
         widthPx: Number(r.querySelector(".f-w").value) || null,
         heightPx: Number(r.querySelector(".f-h").value) || null,
         options: r.querySelector(".f-opts").value.trim()
