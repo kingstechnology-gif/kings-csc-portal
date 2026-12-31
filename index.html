@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kings Technology — CSC & e-Sevai Portal</title>
+  <link id="dynamicFavicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <!-- Firebase v10 Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -46,8 +47,9 @@
     .brand-icon {
       width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6, #4338ca);
       display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff;
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.45); overflow: hidden;
     }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
     .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
     .brand p { font-size: 11px; color: #93c5fd; font-weight: 500; }
 
@@ -77,12 +79,23 @@
       border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-wa:hover, .btn-success:hover { background: #10b981; }
+    .btn-warn {
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5); color: #fde68a; border-radius: 8px;
+      padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
     .btn-preview {
       display: inline-flex; align-items: center; gap: 5px; background: rgba(37, 99, 235, 0.28);
       border: 1px solid rgba(96, 165, 250, 0.55); color: #bfdbfe; border-radius: 8px;
       padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 6px;
     }
     .btn-preview:hover { background: #2563eb; color: #fff; }
+    .btn-danger-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #fda4af; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-danger-outline:hover { background: rgba(225, 29, 72, 0.45); color: #fff; }
 
     main { flex: 1; padding: 24px 16px; }
     .space-y > * + * { margin-top: 18px; }
@@ -98,6 +111,45 @@
     .hero h2 { font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.2; max-width: 680px; }
     .hero p { font-size: 15px; color: #dbeafe; opacity: 0.9; max-width: 640px; margin: 12px 0 20px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Bottom Image Slider */
+    .bottom-slider-wrap {
+      position: relative; overflow: hidden; border-radius: 18px;
+      border: 1px solid rgba(96, 165, 250, 0.3); background: rgba(8, 20, 48, 0.7);
+      margin-top: 26px;
+    }
+    .bottom-slider-track {
+      display: flex; transition: transform 0.6s ease-in-out;
+    }
+    .bottom-slide {
+      min-width: 100%; height: 230px; display: flex; align-items: center; justify-content: center;
+      position: relative; background: #061126;
+    }
+    @media (min-width: 768px) { .bottom-slide { height: 320px; } }
+    .bottom-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slider-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(15, 23, 42, 0.75); color: #fff; cursor: pointer; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slider-btn:hover { background: #2563eb; }
+    .slider-prev { left: 12px; }
+    .slider-next { right: 12px; }
+    .slider-dots {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 6px;
+    }
+    .slider-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; border: none;
+    }
+    .slider-dot.active { background: #60a5fa; width: 20px; border-radius: 99px; }
+
+    /* Form Banner Image */
+    .form-banner-img {
+      width: 100%; max-height: 260px; object-fit: contain; border-radius: 14px;
+      border: 1px solid rgba(96, 165, 250, 0.35); background: rgba(2, 8, 19, 0.65); padding: 6px;
+    }
 
     .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .search-box { position: relative; width: 100%; max-width: 320px; }
@@ -120,6 +172,7 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 
     .service-card {
       background: linear-gradient(145deg, rgba(30, 64, 175, 0.28), rgba(10, 25, 47, 0.72));
@@ -128,6 +181,7 @@
     }
     .service-card:hover { transform: translateY(-4px); border-color: rgba(96, 165, 250, 0.6); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.3); }
     .cat-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+    .hidden-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); margin-left: 6px; }
     .service-card h4 { font-size: 16px; font-weight: 700; margin-top: 8px; }
     .service-card .ta { font-size: 12px; color: #93c5fd; margin-top: 2px; }
     .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(96, 165, 250, 0.2); }
@@ -141,6 +195,7 @@
     .notice-box { padding: 12px 14px; border-radius: 12px; font-size: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
     .qr-box { background: #fff; color: #0f172a; padding: 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .order-item { padding: 15px; border-radius: 14px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(59, 130, 246, 0.25); font-size: 13px; }
+    .order-item.is-hidden-svc { opacity: 0.68; border-color: rgba(244, 63, 94, 0.35); }
     .builder-row {
       padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8);
       border: 1px solid rgba(96, 165, 250, 0.28); transition: transform 0.15s, border-color 0.15s;
@@ -151,12 +206,19 @@
       cursor: grab; color: #93c5fd; padding: 4px 8px; border-radius: 6px;
       background: rgba(30, 64, 175, 0.3); font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
     }
-    .drag-handle:active { cursor: grabbing; }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #2563eb; color: #fff; }
     .btn-link { color: #60a5fa; text-decoration: underline; font-size: 12px; cursor: pointer; }
     .btn-danger { color: #fb7185; background: none; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .thumb-img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(96,165,250,0.4); background: #0f172a; }
+    .banner-thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+    .banner-thumb { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid rgba(96,165,250,0.35); background: #061126; }
+    .banner-thumb img { width: 100%; height: 90px; object-fit: cover; display: block; }
+    .banner-thumb button {
+      position: absolute; top: 5px; right: 5px; background: rgba(225,29,72,0.9); color: #fff;
+      border: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
     /* ===== 3D COMPRESS & UPLOAD OVERLAY + PREVIEW MODAL ===== */
     .comp-overlay {
@@ -247,7 +309,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <div class="brand" onclick="showTab('home')">
-        <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+        <div id="headerLogoBox" class="brand-icon"><i class="fa-solid fa-crown"></i></div>
         <div>
           <h1>KINGS TECHNOLOGY</h1>
           <p>CSC & e-Sevai Portal • Salem & Belukkurichi</p>
@@ -286,6 +348,14 @@
         <div id="categoryChips" class="chips"></div>
         <div id="servicesGrid" class="grid-3"></div>
       </div>
+
+      <!-- Home Page Bottom Image Slider (Admin Managed) -->
+      <div id="bottomSliderWrap" class="bottom-slider-wrap hidden">
+        <div id="bottomSliderTrack" class="bottom-slider-track"></div>
+        <button type="button" class="slider-btn slider-prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="slider-btn slider-next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        <div id="bottomSliderDots" class="slider-dots"></div>
+      </div>
     </section>
 
     <!-- ================= APPLY FORM TAB ================= -->
@@ -304,6 +374,11 @@
             <div class="price" style="font-size:26px;">₹<span id="applyFee">0</span></div>
             <div id="applyTime" class="time"></div>
           </div>
+        </div>
+
+        <!-- Form Notice / Banner Image (Live from Admin) -->
+        <div id="applyBannerBox" class="hidden">
+          <img id="applyBannerImg" src="" alt="Form Banner / Notice" class="form-banner-img" />
         </div>
 
         <div id="applyNotice" class="hidden notice-box"></div>
@@ -353,7 +428,7 @@
                   <label>Payment Screenshot / கட்டண ஸ்கிரீன்ஷாட் * <span style="color:#60a5fa;">(Fixed ≤ 50 KB)</span></label>
                   <input id="cPayScreenshot" required type="file" accept="image/*" data-label="Payment Screenshot" onchange="previewCompress(this, 50, null, null, 'photo')" />
                   <div class="comp-status"></div>
-                  <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Auto-compresses to max 50 KB and auto-renames with Name & Mobile.</p>
+                  <p style="font-size:11px;color:#93c5fd;margin-top:4px;">Instant pre-compress to max 50 KB for fast submit.</p>
                 </div>
               </div>
             </div>
@@ -394,23 +469,36 @@
           <div class="flex-row">
             <button onclick="showAdminSub('orders')" class="btn-primary">Orders</button>
             <button onclick="showAdminSub('services')" class="btn-outline">Services & Form Builder</button>
-            <button onclick="showAdminSub('settings')" class="btn-outline">UPI / WhatsApp / Ticker</button>
+            <button onclick="showAdminSub('settings')" class="btn-outline">Branding / Slider / Settings</button>
           </div>
           <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
         </div>
 
+        <!-- ORDERS SUB -->
         <div id="admin-orders" class="glass space-y" style="padding:20px;">
-          <h3 style="font-size:16px;">Client Orders (Live Firestore)</h3>
+          <div class="flex-between">
+            <h3 style="font-size:16px;">Client Orders (Live Firestore)</h3>
+            <button onclick="loadAdminOrders()" class="btn-outline" style="font-size:11px;padding:6px 12px;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
           <div id="adminOrdersList" class="space-y"></div>
         </div>
 
+        <!-- SERVICES & FORM BUILDER SUB -->
         <div id="admin-services" class="hidden space-y">
+          <div id="existingServicesCard" class="glass space-y" style="padding:20px;">
+            <div class="flex-between">
+              <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-layer-group" style="color:#60a5fa;"></i> Existing Forms / Services</h3>
+              <button onclick="refreshServicesFromCloud()" class="btn-outline" style="font-size:11px;padding:6px 12px;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div id="adminServicesList" class="space-y"></div>
+          </div>
+
           <div class="glass space-y" style="padding:22px;">
             <div class="flex-between">
               <h3 id="builderHeading" style="font-size:16px;font-weight:800;">
                 <i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form
               </h3>
-              <button onclick="resetBuilder()" class="btn-outline" style="font-size:12px;">+ New Service</button>
+              <button onclick="resetBuilder()" class="btn-outline" style="font-size:12px;">+ New Form</button>
             </div>
 
             <div class="grid-2">
@@ -420,6 +508,19 @@
               <div><label>Service Name (Tamil)</label><input id="bNameTa" placeholder="e.g. வருமானச் சான்றிதழ்" /></div>
               <div><label>Service Fee (₹) *</label><input id="bFee" type="number" placeholder="150" /></div>
               <div><label>Admin Notice / Hint (Optional)</label><input id="bNotice" placeholder="e.g. Upload signed form if needed" /></div>
+            </div>
+
+            <!-- Form Notice / Banner Image Upload -->
+            <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
+              <label style="margin:0;font-size:13px;color:#6ee7b7;"><i class="fa-solid fa-image"></i> Form Notice / Banner Image (Visible Live Inside This Form)</label>
+              <div class="flex-row" style="align-items:center;">
+                <input id="bBannerFile" type="file" accept="image/*" style="max-width:300px;" onchange="uploadFormBanner(this)" />
+                <input id="bBannerUrl" type="hidden" />
+                <button type="button" onclick="clearFormBanner()" class="btn-danger-outline" style="padding:6px 10px;">Remove Banner</button>
+              </div>
+              <div id="bBannerPreviewBox" class="hidden">
+                <img id="bBannerPreviewImg" src="" alt="Banner Preview" style="max-height:130px;border-radius:10px;border:1px solid rgba(96,165,250,0.35);" />
+              </div>
             </div>
 
             <!-- Editable Downloadable Form Links -->
@@ -444,19 +545,46 @@
               <i class="fa-solid fa-floppy-disk"></i> Save Service & Form to Live Site
             </button>
           </div>
-
-          <div class="glass space-y" style="padding:20px;">
-            <h3 style="font-size:15px;">Existing Services</h3>
-            <div id="adminServicesList" class="space-y"></div>
-          </div>
         </div>
 
-        <div id="admin-settings" class="hidden glass space-y" style="padding:20px;max-width:560px;">
-          <h3 style="font-size:15px;">Global Site Settings</h3>
-          <div><label>UPI ID (Dynamic QR)</label><input id="setUpiId" /></div>
-          <div><label>WhatsApp Number (with 91)</label><input id="setWhatsapp" /></div>
-          <div><label>Scrolling Ticker Notice</label><input id="setTicker" /></div>
-          <button onclick="saveGlobalSettings()" class="btn-primary">Save Settings</button>
+        <!-- SETTINGS: LOGO, FAVICON, BOTTOM SLIDER, UPI, WHATSAPP -->
+        <div id="admin-settings" class="hidden space-y">
+          <div class="glass space-y" style="padding:22px;max-width:680px;">
+            <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-palette" style="color:#60a5fa;"></i> Branding: Logo & Favicon</h3>
+            <div class="grid-2">
+              <div class="builder-row space-y">
+                <label>Website Logo (Header)</label>
+                <div class="flex-row">
+                  <img id="setLogoPrev" src="" class="thumb-img hidden" alt="Logo" />
+                  <input type="file" accept="image/*" onchange="uploadBrandImage(this, 'logo')" />
+                </div>
+                <button type="button" onclick="removeBrandImage('logo')" class="btn-danger">Reset to Default Icon</button>
+              </div>
+              <div class="builder-row space-y">
+                <label>Favicon (Browser Tab Icon)</label>
+                <div class="flex-row">
+                  <img id="setFaviconPrev" src="" class="thumb-img hidden" alt="Favicon" />
+                  <input type="file" accept="image/*" onchange="uploadBrandImage(this, 'favicon')" />
+                </div>
+                <button type="button" onclick="removeBrandImage('favicon')" class="btn-danger">Reset to Default</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass space-y" style="padding:22px;max-width:680px;">
+            <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-images" style="color:#34d399;"></i> Home Page Bottom Image Slider</h3>
+            <p style="font-size:12px;color:#93c5fd;">Upload promotional banners (auto-slides at bottom of Home page).</p>
+            <input type="file" accept="image/*" onchange="uploadBottomSliderImage(this)" />
+            <div id="adminSliderList" class="banner-thumb-grid"></div>
+          </div>
+
+          <div class="glass space-y" style="padding:22px;max-width:680px;">
+            <h3 style="font-size:15px;">Global Payment & Contact Settings</h3>
+            <div><label>UPI ID (Dynamic QR)</label><input id="setUpiId" /></div>
+            <div><label>WhatsApp Number (with 91)</label><input id="setWhatsapp" /></div>
+            <div><label>Scrolling Ticker Notice</label><input id="setTicker" /></div>
+            <button onclick="saveGlobalSettings()" class="btn-primary">Save Settings</button>
+          </div>
         </div>
       </div>
     </section>
@@ -496,23 +624,166 @@
     let globalSettings = {
       upiId: "kingstechnology@okaxis",
       whatsappNumber: "917845573455",
-      tickerText: "Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Certificates & PVC Print"
+      tickerText: "Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Certificates & PVC Print",
+      logoUrl: "",
+      faviconUrl: "",
+      bottomSlides: []
     };
     let allServices = [];
     let activeCategory = "ALL";
     let selectedService = null;
     let editingServiceId = null;
     let draggedRow = null;
+    let sliderIdx = 0;
+    let sliderTimer = null;
 
     function sanitizePart(str) {
       return (str || "").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_+|_+$/g, "");
     }
-
     function buildClientFileName(name, mobile, label, ext) {
-      const safeName = sanitizePart(name) || "CLIENT";
-      const safeMobile = (mobile || "").replace(/\D/g, "") || "NA";
-      const safeLabel = sanitizePart(label) || "FILE";
-      return `${safeName}_${safeMobile}_${safeLabel}.${ext}`;
+      return `${sanitizePart(name) || "CLIENT"}_${(mobile || "").replace(/\D/g, "") || "NA"}_${sanitizePart(label) || "FILE"}.${ext}`;
+    }
+
+    function applyBranding() {
+      const logoBox = document.getElementById("headerLogoBox");
+      if (globalSettings.logoUrl) {
+        logoBox.innerHTML = `<img src="${globalSettings.logoUrl}" alt="Logo" />`;
+        document.getElementById("setLogoPrev").src = globalSettings.logoUrl;
+        document.getElementById("setLogoPrev").classList.remove("hidden");
+      } else {
+        logoBox.innerHTML = `<i class="fa-solid fa-crown"></i>`;
+        document.getElementById("setLogoPrev").classList.add("hidden");
+      }
+      if (globalSettings.faviconUrl) {
+        document.getElementById("dynamicFavicon").href = globalSettings.faviconUrl;
+        document.getElementById("setFaviconPrev").src = globalSettings.faviconUrl;
+        document.getElementById("setFaviconPrev").classList.remove("hidden");
+      } else {
+        document.getElementById("setFaviconPrev").classList.add("hidden");
+      }
+      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+    }
+
+    function renderBottomSlider() {
+      const slides = globalSettings.bottomSlides || [];
+      const wrap = document.getElementById("bottomSliderWrap");
+      const track = document.getElementById("bottomSliderTrack");
+      const dots = document.getElementById("bottomSliderDots");
+
+      if (slides.length === 0) {
+        wrap.classList.add("hidden");
+        if (sliderTimer) clearInterval(sliderTimer);
+        return;
+      }
+      wrap.classList.remove("hidden");
+      track.innerHTML = slides.map(url => `<div class="bottom-slide"><img src="${url}" alt="Banner Slide" /></div>`).join("");
+      dots.innerHTML = slides.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></button>`).join("");
+      sliderIdx = 0;
+      updateSlidePos();
+
+      if (sliderTimer) clearInterval(sliderTimer);
+      if (slides.length > 1) {
+        sliderTimer = setInterval(() => moveSlide(1), 4000);
+      }
+    }
+    function updateSlidePos() {
+      document.getElementById("bottomSliderTrack").style.transform = `translateX(-${sliderIdx * 100}%)`;
+      document.querySelectorAll(".slider-dot").forEach((d, i) => d.classList.toggle("active", i === sliderIdx));
+    }
+    function moveSlide(dir) {
+      const total = (globalSettings.bottomSlides || []).length;
+      if (total <= 1) return;
+      sliderIdx = (sliderIdx + dir + total) % total;
+      updateSlidePos();
+    }
+    function goToSlide(i) { sliderIdx = i; updateSlidePos(); }
+
+    function renderAdminSliderList() {
+      const slides = globalSettings.bottomSlides || [];
+      document.getElementById("adminSliderList").innerHTML = slides.map((url, idx) => `
+        <div class="banner-thumb">
+          <img src="${url}" alt="Slide ${idx + 1}" />
+          <button type="button" onclick="deleteBottomSlide(${idx})">Delete</button>
+        </div>
+      `).join("") || `<p style="font-size:12px;color:#94a3b8;">No slider banners uploaded yet.</p>`;
+    }
+
+    async function uploadBrandImage(input, type) {
+      const file = input.files[0];
+      if (!file) return;
+      showOverlay("Uploading " + type.toUpperCase() + "...", "Saving to Cloudinary...", 50, "fa-image");
+      try {
+        const { blob } = await compressImageSmart(file, 150, type === "favicon" ? 128 : 400, type === "favicon" ? 128 : 400);
+        const url = await uploadToCloudinary(blob, `BRAND_${type.toUpperCase()}_${Date.now()}.jpg`);
+        if (type === "logo") globalSettings.logoUrl = url;
+        else globalSettings.faviconUrl = url;
+        await db.collection("settings").doc("global").set(globalSettings, { merge: true });
+        applyBranding();
+        hideOverlay();
+        alert(type.toUpperCase() + " updated live!");
+      } catch (e) { hideOverlay(); alert("Upload failed: " + e.message); }
+      input.value = "";
+    }
+
+    async function removeBrandImage(type) {
+      if (type === "logo") globalSettings.logoUrl = "";
+      else globalSettings.faviconUrl = "";
+      await db.collection("settings").doc("global").set(globalSettings, { merge: true });
+      applyBranding();
+    }
+
+    async function uploadBottomSliderImage(input) {
+      const file = input.files[0];
+      if (!file) return;
+      showOverlay("Uploading Slider Banner...", "Optimizing banner image...", 50, "fa-images");
+      try {
+        const { blob } = await compressImageSmart(file, 350, 1280, null);
+        const url = await uploadToCloudinary(blob, `SLIDER_${Date.now()}.jpg`);
+        globalSettings.bottomSlides = [...(globalSettings.bottomSlides || []), url];
+        await db.collection("settings").doc("global").set(globalSettings, { merge: true });
+        renderBottomSlider();
+        renderAdminSliderList();
+        hideOverlay();
+        alert("Banner added to Home Page bottom slider!");
+      } catch (e) { hideOverlay(); alert("Upload failed: " + e.message); }
+      input.value = "";
+    }
+
+    async function deleteBottomSlide(idx) {
+      if (!confirm("Delete this slider banner?")) return;
+      globalSettings.bottomSlides.splice(idx, 1);
+      await db.collection("settings").doc("global").set(globalSettings, { merge: true });
+      renderBottomSlider();
+      renderAdminSliderList();
+    }
+
+    async function uploadFormBanner(input) {
+      const file = input.files[0];
+      if (!file) return;
+      showOverlay("Uploading Form Banner...", "Optimizing notice image...", 50, "fa-image");
+      try {
+        const { blob } = await compressImageSmart(file, 300, 1080, null);
+        const url = await uploadToCloudinary(blob, `FORM_BANNER_${Date.now()}.jpg`);
+        document.getElementById("bBannerUrl").value = url;
+        document.getElementById("bBannerPreviewImg").src = url;
+        document.getElementById("bBannerPreviewBox").classList.remove("hidden");
+        hideOverlay();
+      } catch (e) { hideOverlay(); alert("Banner upload failed: " + e.message); }
+      input.value = "";
+    }
+    function clearFormBanner() {
+      document.getElementById("bBannerUrl").value = "";
+      document.getElementById("bBannerPreviewImg").src = "";
+      document.getElementById("bBannerPreviewBox").classList.add("hidden");
+    }
+
+    async function refreshServicesFromCloud() {
+      const svcSnap = await db.collection("services").get();
+      allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderCategories();
+      renderServices();
+      renderAdminServices();
     }
 
     async function initPortal() {
@@ -520,17 +791,14 @@
       if (sDoc.exists) globalSettings = { ...globalSettings, ...sDoc.data() };
       else await db.collection("settings").doc("global").set(globalSettings);
 
-      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
-      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
-
-      const svcSnap = await db.collection("services").get();
-      allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderCategories();
-      renderServices();
+      applyBranding();
+      renderBottomSlider();
+      await refreshServicesFromCloud();
     }
 
     function renderCategories() {
-      const cats = ["ALL", ...new Set(allServices.map(s => s.category || "General"))];
+      const visibleServices = allServices.filter(s => !s.hidden);
+      const cats = ["ALL", ...new Set(visibleServices.map(s => s.category || "General"))];
       document.getElementById("categoryChips").innerHTML = cats.map(c => `
         <button onclick="activeCategory='${c}';renderCategories();renderServices();" class="chip ${activeCategory === c ? 'active' : ''}">${c}</button>
       `).join("");
@@ -539,12 +807,13 @@
     function renderServices() {
       const q = (document.getElementById("serviceSearch").value || "").toLowerCase();
       const filtered = allServices.filter(s => {
+        if (s.hidden) return false;
         const matchCat = activeCategory === "ALL" || s.category === activeCategory;
         const matchQ = (s.nameEn || "").toLowerCase().includes(q) || (s.nameTa || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
       if (filtered.length === 0) {
-        document.getElementById("servicesGrid").innerHTML = `<div class="glass" style="padding:28px;text-align:center;color:#93c5fd;grid-column:1/-1;">No services added yet. Login to <b>Admin → Services & Form Builder</b> to create your services.</div>`;
+        document.getElementById("servicesGrid").innerHTML = `<div class="glass" style="padding:28px;text-align:center;color:#93c5fd;grid-column:1/-1;">No active services available right now.</div>`;
         return;
       }
       document.getElementById("servicesGrid").innerHTML = filtered.map(s => `
@@ -562,7 +831,7 @@
       `).join("");
     }
 
-    // ===== SMART PHOTO & PDF COMPRESSION + PREVIEW MODAL + 3D ANIMATION =====
+    // ===== SMART PHOTO & PDF COMPRESSION + PREVIEW MODAL =====
     function showOverlay(title, sub, pct, iconClass = "fa-compress") {
       document.getElementById("compOverlay").classList.remove("hidden");
       document.getElementById("compTitle").textContent = title;
@@ -579,9 +848,7 @@
       const title = inputEl.dataset.label || "File Preview";
       if (!url) return;
       document.getElementById("previewTitle").innerHTML = `<i class="fa-solid ${isPdf ? 'fa-file-pdf' : 'fa-image'}"></i> ${title}`;
-      document.getElementById("previewBody").innerHTML = isPdf
-        ? `<iframe src="${url}"></iframe>`
-        : `<img src="${url}" alt="Preview" />`;
+      document.getElementById("previewBody").innerHTML = isPdf ? `<iframe src="${url}"></iframe>` : `<img src="${url}" alt="Preview" />`;
       document.getElementById("previewModal").classList.remove("hidden");
     }
     function closePreviewModal() {
@@ -605,7 +872,7 @@
 
           let quality = 0.90;
           let blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
-          while (blob && (blob.size / 1024) > maxKb && quality > 0.20) {
+          while (blob && (blob.size / 1024) > maxKb && quality > 0.22) {
             quality -= 0.08;
             blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
           }
@@ -617,44 +884,31 @@
 
     async function compressPdfSmart(file, maxKb = 195, onProgress = () => {}) {
       if ((file.size / 1024) <= maxKb) return file;
-
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const { jsPDF } = window.jspdf;
-
       const attempts = [
-        { scale: 1.6, quality: 0.78 },
-        { scale: 1.4, quality: 0.68 },
-        { scale: 1.25, quality: 0.58 },
-        { scale: 1.1, quality: 0.50 },
-        { scale: 0.95, quality: 0.42 },
-        { scale: 0.85, quality: 0.35 }
+        { scale: 1.6, quality: 0.78 }, { scale: 1.4, quality: 0.68 },
+        { scale: 1.25, quality: 0.58 }, { scale: 1.1, quality: 0.50 },
+        { scale: 0.95, quality: 0.42 }, { scale: 0.85, quality: 0.35 }
       ];
-
       let bestBlob = file;
       for (let a = 0; a < attempts.length; a++) {
         const { scale, quality } = attempts[a];
         onProgress(`Optimizing PDF clarity (Step ${a + 1}/${attempts.length})...`, 15 + a * 14);
-
         let doc = null;
         for (let p = 1; p <= pdf.numPages; p++) {
           const page = await pdf.getPage(p);
           const viewport = page.getViewport({ scale });
           const canvas = document.createElement("canvas");
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
+          canvas.width = viewport.width; canvas.height = viewport.height;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
-
           const imgData = canvas.toDataURL("image/jpeg", quality);
           const orient = viewport.width > viewport.height ? "l" : "p";
-          if (!doc) {
-            doc = new jsPDF({ orientation: orient, unit: "pt", format: [viewport.width, viewport.height] });
-          } else {
-            doc.addPage([viewport.width, viewport.height], orient);
-          }
+          if (!doc) doc = new jsPDF({ orientation: orient, unit: "pt", format: [viewport.width, viewport.height] });
+          else doc.addPage([viewport.width, viewport.height], orient);
           doc.addImage(imgData, "JPEG", 0, 0, viewport.width, viewport.height, undefined, "FAST");
         }
         const candidateBlob = doc.output("blob");
@@ -668,7 +922,6 @@
       const file = input.files[0];
       const statusBox = input.nextElementSibling;
       if (!file || !statusBox) return;
-
       if (input._previewUrl) URL.revokeObjectURL(input._previewUrl);
       const origKb = (file.size / 1024).toFixed(0);
       const isPdf = expectedType === "pdf" || file.type === "application/pdf";
@@ -677,37 +930,29 @@
         statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-spinner fa-spin"></i> Compressing & resizing...</span>`;
         const { blob, w, h } = await compressImageSmart(file, maxKb, targetW, targetH);
         const compKb = (blob.size / 1024).toFixed(0);
-        input._compressedBlob = blob;
-        input._previewUrl = URL.createObjectURL(blob);
-        input._isPdf = false;
+        input._compressedBlob = blob; input._previewUrl = URL.createObjectURL(blob); input._isPdf = false;
         statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> Ready: ${origKb} KB → ${compKb} KB (${w}×${h} px)
           <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
       } else {
         if ((file.size / 1024) > maxKb) {
           statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-spinner fa-spin"></i> Compressing PDF to ≤ ${maxKb} KB...</span>`;
-          showOverlay("Compressing PDF...", `Target: ${maxKb} KB (preserving clarity)`, 20, "fa-file-pdf");
+          showOverlay("Compressing PDF...", `Target: ${maxKb} KB`, 20, "fa-file-pdf");
           try {
             const pdfBlob = await compressPdfSmart(file, maxKb, (msg, pct) => showOverlay("Compressing PDF...", msg, pct, "fa-file-pdf"));
             hideOverlay();
             const compKb = (pdfBlob.size / 1024).toFixed(0);
-            input._compressedBlob = pdfBlob;
-            input._previewUrl = URL.createObjectURL(pdfBlob);
-            input._isPdf = true;
+            input._compressedBlob = pdfBlob; input._previewUrl = URL.createObjectURL(pdfBlob); input._isPdf = true;
             statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> PDF Ready: ${origKb} KB → ${compKb} KB (Limit ${maxKb} KB)
               <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
           } catch (err) {
             hideOverlay();
-            input._compressedBlob = file;
-            input._previewUrl = URL.createObjectURL(file);
-            input._isPdf = true;
-            statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-triangle-exclamation"></i> PDF: ${origKb} KB (Could not compress: ${err.message})
+            input._compressedBlob = file; input._previewUrl = URL.createObjectURL(file); input._isPdf = true;
+            statusBox.innerHTML = `<span class="comp-badge working"><i class="fa-solid fa-triangle-exclamation"></i> PDF: ${origKb} KB
               <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
           }
         } else {
-          input._compressedBlob = file;
-          input._previewUrl = URL.createObjectURL(file);
-          input._isPdf = true;
-          statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> PDF Original Kept: ${origKb} KB (Limit ${maxKb} KB)
+          input._compressedBlob = file; input._previewUrl = URL.createObjectURL(file); input._isPdf = true;
+          statusBox.innerHTML = `<span class="comp-badge"><i class="fa-solid fa-circle-check"></i> PDF Ready: ${origKb} KB (Limit ${maxKb} KB)
             <button type="button" class="btn-preview" onclick="openPreviewModal(this.closest('div').previousElementSibling)"><i class="fa-solid fa-eye"></i> Preview</button></span>`;
         }
       }
@@ -732,6 +977,15 @@
       document.getElementById("applyFee").textContent = selectedService.fee;
       document.getElementById("applyTime").textContent = selectedService.time || "";
 
+      // Live Form Banner / Notice Image
+      const bannerBox = document.getElementById("applyBannerBox");
+      if (selectedService.bannerUrl) {
+        document.getElementById("applyBannerImg").src = selectedService.bannerUrl;
+        bannerBox.classList.remove("hidden");
+      } else {
+        bannerBox.classList.add("hidden");
+      }
+
       const noticeEl = document.getElementById("applyNotice");
       if (selectedService.notice) { noticeEl.textContent = selectedService.notice; noticeEl.classList.remove("hidden"); }
       else noticeEl.classList.add("hidden");
@@ -749,9 +1003,8 @@
           const maxKb = f.maxKb || 50;
           const w = f.widthPx || null;
           const h = f.heightPx || null;
-          const rule = `Photo • Max ${maxKb} KB${w && h ? `, ${w}×${h} px` : ''}`;
           return `<div>
-            <label>${label} <span style="color:#60a5fa;">(${rule})</span></label>
+            <label>${label} <span style="color:#60a5fa;">(Photo • Max ${maxKb} KB${w && h ? `, ${w}×${h} px` : ''})</span></label>
             <input data-label="${f.labelEn}" data-type="photo" data-maxkb="${maxKb}" data-w="${w || ''}" data-h="${h || ''}" type="file" accept="image/*" ${req}
               onchange="previewCompress(this, ${maxKb}, ${w || 'null'}, ${h || 'null'}, 'photo')" class="dyn-file" />
             <div class="comp-status"></div>
@@ -766,9 +1019,7 @@
             <div class="comp-status"></div>
           </div>`;
         }
-        if (f.type === "textarea") {
-          return `<div><label>${label}</label><textarea data-label="${f.labelEn}" class="dyn-input" rows="2" ${req}></textarea></div>`;
-        }
+        if (f.type === "textarea") return `<div><label>${label}</label><textarea data-label="${f.labelEn}" class="dyn-input" rows="2" ${req}></textarea></div>`;
         if (f.type === "dropdown") {
           const opts = (f.options || "").split(",").map(o => o.trim()).filter(Boolean);
           return `<div><label>${label}</label><select data-label="${f.labelEn}" class="dyn-input" ${req}>${opts.map(o => `<option>${o}</option>`).join("")}</select></div>`;
@@ -777,8 +1028,7 @@
           const opts = (f.options || "Yes,No").split(",").map(o => o.trim()).filter(Boolean);
           return `<div><label>${label}</label><div class="flex-row">${opts.map(o => `<label style="display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;"><input style="width:auto;" type="radio" name="rad-${f.id}" value="${o}" data-label="${f.labelEn}" class="dyn-radio" ${req} /> ${o}</label>`).join("")}</div></div>`;
         }
-        const cls = f.type === "text" ? "dyn-input uppercase-input" : "dyn-input";
-        return `<div><label>${label}</label><input data-label="${f.labelEn}" type="${f.type === 'date' ? 'date' : f.type === 'mobile' ? 'tel' : 'text'}" class="${cls}" ${req} /></div>`;
+        return `<div><label>${label}</label><input data-label="${f.labelEn}" type="${f.type === 'date' ? 'date' : f.type === 'mobile' ? 'tel' : 'text'}" class="dyn-input ${f.type === 'text' ? 'uppercase-input' : ''}" ${req} /></div>`;
       }).join("");
 
       const upiUrl = `upi://pay?pa=${encodeURIComponent(globalSettings.upiId)}&pn=${encodeURIComponent("Kings Technology")}&am=${selectedService.fee}&cu=INR`;
@@ -786,7 +1036,6 @@
       new QRCode(document.getElementById("upiQrBox"), { text: upiUrl, width: 130, height: 130 });
       document.getElementById("upiIdLabel").textContent = globalSettings.upiId;
       document.getElementById("upiPayBtn").href = upiUrl;
-
       showTab("apply");
     }
 
@@ -794,7 +1043,6 @@
       e.preventDefault();
       const btn = document.getElementById("submitOrderBtn");
       btn.disabled = true;
-
       try {
         const orderId = "KT-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random() * 899);
         const cName = document.getElementById("cName").value.trim().toUpperCase();
@@ -804,59 +1052,48 @@
         const cUtr = document.getElementById("cUtr").value.trim();
 
         const extraInputs = {};
-        document.querySelectorAll(".dyn-input").forEach(el => {
-          extraInputs[el.dataset.label] = el.type === "text" ? el.value.trim().toUpperCase() : el.value.trim();
-        });
-        document.querySelectorAll(".dyn-radio:checked").forEach(el => { extraInputs[el.dataset.label] = el.value; });
+        document.querySelectorAll(".dyn-input").forEach(el => extraInputs[el.dataset.label] = el.type === "text" ? el.value.trim().toUpperCase() : el.value.trim());
+        document.querySelectorAll(".dyn-radio:checked").forEach(el => extraInputs[el.dataset.label] = el.value);
 
         const fileInputs = [...document.querySelectorAll(".dyn-file")].filter(i => i.files[0]);
         const payInput = document.getElementById("cPayScreenshot");
-        const totalSteps = fileInputs.length + (payInput.files[0] ? 1 : 0) + 1;
-        let done = 0;
+        showOverlay("Uploading Files...", "Parallel upload for fast submit...", 45, "fa-cloud-arrow-up");
 
-        const uploadedFiles = [];
-        for (const inp of fileInputs) {
+        const filePromises = fileInputs.map(async inp => {
           const isPdf = inp.dataset.type === "pdf" || inp.files[0].type === "application/pdf";
-          const ext = isPdf ? "pdf" : "jpg";
-          const fileName = buildClientFileName(cName, cMobile, inp.dataset.label, ext);
-          showOverlay("Uploading Document...", fileName, (done / totalSteps) * 100, "fa-cloud-arrow-up");
-          const blob = inp._compressedBlob || inp.files[0];
-          const url = await uploadToCloudinary(blob, fileName);
-          uploadedFiles.push({ label: inp.dataset.label, fileName, url });
-          done++;
-        }
+          const fileName = buildClientFileName(cName, cMobile, inp.dataset.label, isPdf ? "pdf" : "jpg");
+          const url = await uploadToCloudinary(inp._compressedBlob || inp.files[0], fileName);
+          return { label: inp.dataset.label, fileName, url };
+        });
 
-        let paymentScreenshotUrl = "";
-        let paymentFileName = "";
+        let payPromise = Promise.resolve({ url: "", fileName: "" });
         if (payInput.files[0]) {
-          paymentFileName = buildClientFileName(cName, cMobile, "PAYMENT_SCREENSHOT", "jpg");
-          showOverlay("Uploading Payment Proof...", `${paymentFileName} (≤ 50 KB)`, (done / totalSteps) * 100, "fa-cloud-arrow-up");
+          const paymentFileName = buildClientFileName(cName, cMobile, "PAYMENT_SCREENSHOT", "jpg");
           const pBlob = payInput._compressedBlob || (await compressImageSmart(payInput.files[0], PAYMENT_SCREENSHOT_MAX_KB)).blob;
-          paymentScreenshotUrl = await uploadToCloudinary(pBlob, paymentFileName);
-          done++;
+          payPromise = uploadToCloudinary(pBlob, paymentFileName).then(url => ({ url, fileName: paymentFileName }));
         }
 
-        showOverlay("Saving Application...", "Registering Order " + orderId, 92, "fa-database");
+        const [uploadedFiles, payResult] = await Promise.all([Promise.all(filePromises), payPromise]);
+        showOverlay("Saving Application...", "Registering Order " + orderId, 90, "fa-database");
+
         await db.collection("orders").doc(orderId).set({
           orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
           clientName: cName, mobile: cMobile, area: cArea, otpCallTime: cOtpTime,
-          extraInputs, paymentUtr: cUtr, paymentScreenshotUrl, paymentFileName, files: uploadedFiles,
-          status: "Pending", ackNumber: "", adminRemarks: "", createdAt: new Date().toISOString()
+          extraInputs, paymentUtr: cUtr,
+          paymentScreenshotUrl: payResult.url, paymentFileName: payResult.fileName,
+          files: uploadedFiles, status: "Pending", ackNumber: "", adminRemarks: "",
+          createdAt: new Date().toISOString()
         });
 
         showOverlay("Success!", "Application Submitted: " + orderId, 100, "fa-circle-check");
-        await new Promise(r => setTimeout(r, 800));
+        await new Promise(r => setTimeout(r, 700));
         hideOverlay();
 
         document.getElementById("clientApplicationForm").reset();
         document.getElementById("trackInput").value = orderId;
         showTab("track"); trackOrder();
-      } catch (err) {
-        hideOverlay();
-        alert("Error: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (err) { hideOverlay(); alert("Error: " + err.message); }
+      finally { btn.disabled = false; }
     }
 
     async function trackOrder() {
@@ -892,7 +1129,7 @@
       if (user) {
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminDashBox").classList.remove("hidden");
-        loadAdminOrders(); loadAdminSettings(); renderAdminServices();
+        loadAdminOrders(); loadAdminSettings(); refreshServicesFromCloud();
       } else {
         document.getElementById("adminLoginBox").classList.remove("hidden");
         document.getElementById("adminDashBox").classList.add("hidden");
@@ -925,11 +1162,12 @@
               ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" download="${o.paymentFileName || 'Payment_Screenshot.jpg'}" target="_blank" class="btn-link" style="color:#34d399;"><i class="fa-solid fa-receipt"></i> ${o.paymentFileName || 'Payment Screenshot'}</a>` : ""}
               ${(o.files || []).map(f => `<a href="${f.url}" download="${f.fileName || f.label}" target="_blank" class="btn-link"><i class="fa-solid fa-file"></i> ${f.fileName || f.label}</a>`).join("")}
             </div>
-            <div class="grid-4">
+            <div class="grid-5">
               <select id="st-${o.orderId}">${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select>
               <input id="ack-${o.orderId}" value="${o.ackNumber || ''}" placeholder="ACK Number" />
               <input id="rem-${o.orderId}" value="${o.adminRemarks || ''}" placeholder="Admin Remarks" />
               <button onclick="updateOrder('${o.orderId}')" class="btn-primary">Save Update</button>
+              <button onclick="deleteOrder('${o.orderId}')" class="btn-danger-outline"><i class="fa-solid fa-trash"></i> Delete</button>
             </div>
           </div>`;
       }).join("");
@@ -944,14 +1182,20 @@
       alert("Order updated!"); loadAdminOrders();
     }
 
-    // ===== FORM BUILDER (CUSTOM PHOTO px/KB & ANY PDF KB + DRAG & DROP REORDER) =====
+    async function deleteOrder(id) {
+      if (!confirm(`Delete order ${id} permanently?`)) return;
+      await db.collection("orders").doc(id).delete();
+      alert("Order deleted!"); loadAdminOrders();
+    }
+
     function resetBuilder() {
       editingServiceId = null;
       document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form`;
       ["bCat","bTime","bNameEn","bNameTa","bFee","bNotice"].forEach(id => document.getElementById(id).value = "");
+      clearFormBanner();
       document.getElementById("builderLinksBox").innerHTML = "";
       document.getElementById("builderFieldsBox").innerHTML = "";
-      addFieldRow({ type: "photo", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 45, required: true });
+      addFieldRow({ type: "photo", labelEn: "Passport Size Photo", labelTa: "புகைப்படம்", maxKb: 50, required: true });
     }
 
     function addDownloadLinkRow(l = {}) {
@@ -969,16 +1213,10 @@
     function toggleFieldOptions(selectEl) {
       const row = selectEl.closest(".f-row");
       const val = selectEl.value;
-      const kbInput = row.querySelector(".f-kb");
-      const wInput = row.querySelector(".f-w");
-      const hInput = row.querySelector(".f-h");
-      const optsInput = row.querySelector(".f-opts");
-      kbInput.style.display = (val === "photo" || val === "pdf") ? "" : "none";
-      wInput.style.display = val === "photo" ? "" : "none";
-      hInput.style.display = val === "photo" ? "" : "none";
-      optsInput.style.display = (val === "dropdown" || val === "radio") ? "" : "none";
-      if (val === "pdf") kbInput.placeholder = "Any Max KB (e.g. 195, 295, 500, 1024)";
-      if (val === "photo") kbInput.placeholder = "Max KB (e.g. 45, 50, 100)";
+      row.querySelector(".f-kb").style.display = (val === "photo" || val === "pdf") ? "" : "none";
+      row.querySelector(".f-w").style.display = val === "photo" ? "" : "none";
+      row.querySelector(".f-h").style.display = val === "photo" ? "" : "none";
+      row.querySelector(".f-opts").style.display = (val === "dropdown" || val === "radio") ? "" : "none";
     }
 
     function attachDragEvents(el) {
@@ -992,8 +1230,7 @@
       el.addEventListener("dragover", e => { e.preventDefault(); if (el !== draggedRow) el.classList.add("drag-over"); });
       el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
       el.addEventListener("drop", e => {
-        e.preventDefault();
-        el.classList.remove("drag-over");
+        e.preventDefault(); el.classList.remove("drag-over");
         if (draggedRow && el !== draggedRow) {
           const box = document.getElementById("builderFieldsBox");
           const rows = [...box.querySelectorAll(".f-row")];
@@ -1009,7 +1246,7 @@
       const t = (f.type === "file" ? "photo" : f.type) || "photo";
       div.innerHTML = `
         <div class="flex-between">
-          <span class="drag-handle" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i> Drag to Reorder</span>
+          <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i> Drag to Reorder</span>
           <button type="button" onclick="this.closest('.f-row').remove()" class="btn-danger"><i class="fa-solid fa-trash"></i> Remove</button>
         </div>
         <div class="grid-4">
@@ -1031,9 +1268,9 @@
           </select>
         </div>
         <div class="grid-4">
-          <input class="f-kb" type="number" min="1" placeholder="Any Max KB (e.g. 50, 195, 295, 500)" value="${f.maxKb || ''}" />
-          <input class="f-w" type="number" placeholder="Width px (Optional)" value="${f.widthPx || ''}" />
-          <input class="f-h" type="number" placeholder="Height px (Optional)" value="${f.heightPx || ''}" />
+          <input class="f-kb" type="number" min="1" placeholder="Any Max KB (e.g. 50, 195, 295)" value="${f.maxKb || ''}" />
+          <input class="f-w" type="number" placeholder="Width px (empty = auto)" value="${f.widthPx || ''}" />
+          <input class="f-h" type="number" placeholder="Height px (empty = auto)" value="${f.heightPx || ''}" />
           <input class="f-opts" placeholder="Options (comma separated)" value="${f.options || ''}" />
         </div>
       `;
@@ -1054,18 +1291,31 @@
       document.getElementById("bFee").value = s.fee || 0;
       document.getElementById("bNotice").value = s.notice || "";
 
+      if (s.bannerUrl) {
+        document.getElementById("bBannerUrl").value = s.bannerUrl;
+        document.getElementById("bBannerPreviewImg").src = s.bannerUrl;
+        document.getElementById("bBannerPreviewBox").classList.remove("hidden");
+      } else clearFormBanner();
+
       document.getElementById("builderLinksBox").innerHTML = "";
       (s.downloadLinks || []).forEach(l => addDownloadLinkRow(l));
       document.getElementById("builderFieldsBox").innerHTML = "";
       (s.fields || []).forEach(f => addFieldRow(f));
       showAdminSub("services");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("builderHeading").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function toggleHideService(id, currentHidden) {
+      await db.collection("services").doc(id).update({ hidden: !currentHidden });
+      await refreshServicesFromCloud();
     }
 
     async function saveFullService() {
       const nameEn = document.getElementById("bNameEn").value.trim();
       if (!nameEn) { alert("Enter Service Name (English)"); return; }
       const id = editingServiceId || nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const existing = allServices.find(x => x.id === id);
+
       const downloadLinks = [...document.querySelectorAll(".dl-row")].map(r => ({
         labelEn: r.querySelector(".dl-en").value.trim(),
         labelTa: r.querySelector(".dl-ta").value.trim(),
@@ -1092,30 +1342,35 @@
         nameTa: document.getElementById("bNameTa").value.trim(),
         fee: Number(document.getElementById("bFee").value) || 100,
         notice: document.getElementById("bNotice").value.trim(),
+        bannerUrl: document.getElementById("bBannerUrl").value.trim() || "",
+        hidden: existing ? !!existing.hidden : false,
         downloadLinks,
         fields
       };
       await db.collection("services").doc(id).set(svc);
-      const idx = allServices.findIndex(x => x.id === id);
-      if (idx >= 0) allServices[idx] = svc; else allServices.push(svc);
-      renderServices(); renderCategories(); renderAdminServices(); resetBuilder();
+      await refreshServicesFromCloud();
+      resetBuilder();
       alert("Service & Form saved live to Firestore!");
+      document.getElementById("existingServicesCard").scrollIntoView({ behavior: "smooth" });
     }
 
     function renderAdminServices() {
       const box = document.getElementById("adminServicesList");
       if (allServices.length === 0) {
-        box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No services yet. Use the form builder above to create your first service.</p>`;
+        box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No services yet. Use the form builder below to create your first service.</p>`;
         return;
       }
       box.innerHTML = allServices.map(s => `
-        <div class="order-item flex-between" style="padding:12px 14px;">
+        <div class="order-item flex-between ${s.hidden ? 'is-hidden-svc' : ''}" style="padding:12px 14px;">
           <div>
             <b>${s.nameEn}</b> (${s.nameTa || ""}) — <span style="color:#60a5fa;">₹${s.fee}</span>
+            ${s.hidden ? `<span class="hidden-pill">HIDDEN</span>` : ''}
+            ${s.bannerUrl ? `<span class="cat-pill" style="margin-left:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;">Banner Attached</span>` : ''}
             <div style="font-size:11px;color:#93c5fd;">${s.category} • ${(s.fields||[]).length} form fields</div>
           </div>
           <div class="flex-row">
             <button onclick="editService('${s.id}')" class="btn-outline" style="padding:5px 10px;font-size:11px;">Edit Form</button>
+            <button onclick="toggleHideService('${s.id}', ${!!s.hidden})" class="btn-warn">${s.hidden ? 'Show' : 'Hide'}</button>
             <button onclick="deleteService('${s.id}')" class="btn-danger">Delete</button>
           </div>
         </div>
@@ -1125,25 +1380,23 @@
     async function deleteService(id) {
       if (!confirm("Delete this service?")) return;
       await db.collection("services").doc(id).delete();
-      allServices = allServices.filter(s => s.id !== id);
-      renderServices(); renderAdminServices(); renderCategories();
+      await refreshServicesFromCloud();
     }
 
     function loadAdminSettings() {
       document.getElementById("setUpiId").value = globalSettings.upiId;
       document.getElementById("setWhatsapp").value = globalSettings.whatsappNumber;
       document.getElementById("setTicker").value = globalSettings.tickerText;
+      applyBranding();
+      renderAdminSliderList();
     }
 
     async function saveGlobalSettings() {
-      globalSettings = {
-        upiId: document.getElementById("setUpiId").value.trim(),
-        whatsappNumber: document.getElementById("setWhatsapp").value.trim(),
-        tickerText: document.getElementById("setTicker").value.trim()
-      };
-      await db.collection("settings").doc("global").set(globalSettings);
-      document.getElementById("siteTicker").textContent = globalSettings.tickerText;
-      document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+      globalSettings.upiId = document.getElementById("setUpiId").value.trim();
+      globalSettings.whatsappNumber = document.getElementById("setWhatsapp").value.trim();
+      globalSettings.tickerText = document.getElementById("setTicker").value.trim();
+      await db.collection("settings").doc("global").set(globalSettings, { merge: true });
+      applyBranding();
       alert("Settings saved!");
     }
 
