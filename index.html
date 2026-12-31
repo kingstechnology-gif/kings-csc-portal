@@ -584,7 +584,6 @@
 
         <!-- SETTINGS: HEADER LINKS, HERO CARD TEXT, BRANDING, SLIDER, UPI -->
         <div id="admin-settings" class="hidden space-y">
-          <!-- Custom Header Links -->
           <div class="glass space-y" style="padding:22px;max-width:740px;">
             <div class="flex-between">
               <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-link" style="color:#60a5fa;"></i> Custom Header Links</h3>
@@ -595,7 +594,6 @@
             <button onclick="saveGlobalSettings()" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Header Links</button>
           </div>
 
-          <!-- Home Page Hero Card Text Editor -->
           <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-heading" style="color:#fde68a;"></i> Home Page Card Heading & Text</h3>
             <div class="grid-2">
@@ -625,7 +623,6 @@
             <button onclick="saveGlobalSettings()" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Home Page Text</button>
           </div>
 
-          <!-- Branding: Logo & Favicon -->
           <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-palette" style="color:#60a5fa;"></i> Branding: Logo & Favicon</h3>
             <div class="grid-2">
@@ -648,7 +645,6 @@
             </div>
           </div>
 
-          <!-- Bottom Image Slider -->
           <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-images" style="color:#34d399;"></i> Home Page Bottom Image Slider</h3>
             <p style="font-size:12px;color:#93c5fd;">Upload promotional banners (auto-slides at bottom of Home page).</p>
@@ -656,7 +652,6 @@
             <div id="adminSliderList" class="banner-thumb-grid"></div>
           </div>
 
-          <!-- Global Payment & Contact Settings -->
           <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:15px;">Global Payment & Contact Settings</h3>
             <div><label>UPI ID (Dynamic QR)</label><input id="setUpiId" /></div>
@@ -762,7 +757,6 @@
       document.getElementById("siteTicker").textContent = globalSettings.tickerText;
       document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
 
-      // Custom Header Links
       const links = globalSettings.headerLinks || [];
       document.getElementById("customHeaderLinks").innerHTML = links.map(l => `
         <a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="nav-btn">
@@ -770,7 +764,6 @@
         </a>
       `).join("");
 
-      // Home Page Hero Card Text
       document.getElementById("heroBadge").innerHTML = `<i class="fa-solid fa-bolt"></i> ${escHtml(globalSettings.heroBadge)}`;
       document.getElementById("heroTitle").textContent = globalSettings.heroTitle;
       document.getElementById("heroSub").textContent = globalSettings.heroSub;
@@ -1076,15 +1069,33 @@
       }
     }
 
-    async function uploadToCloudinary(blob, customFileName) {
-      const namedFile = new File([blob], customFileName, { type: blob.type || "application/octet-stream" });
+    // ===== RELIABLE CLOUDINARY UPLOAD WITH AUTO-RETRY & EXACT ERROR REPORTING =====
+    async function uploadToCloudinary(blob, customFileName, retries = 2) {
+      const namedFile = new File([blob], customFileName, {
+        type: blob.type || "application/octet-stream"
+      });
       const fd = new FormData();
       fd.append("file", namedFile);
       fd.append("upload_preset", CLOUDINARY_PRESET);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, { method: "POST", body: fd });
-      const data = await res.json();
-      if (!data.secure_url) throw new Error("Cloudinary upload failed");
-      return data.secure_url;
+
+      let lastErr = "Cloudinary upload failed";
+      for (let attempt = 1; attempt <= retries + 1; attempt++) {
+        try {
+          const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, {
+            method: "POST",
+            body: fd
+          });
+          const data = await res.json();
+          if (data.secure_url) return data.secure_url;
+          lastErr = data.error?.message || `Upload rejected (HTTP ${res.status})`;
+        } catch (err) {
+          lastErr = err.message || "Network error or blocked request";
+        }
+        if (attempt <= retries) {
+          await new Promise(r => setTimeout(r, 1000 * attempt));
+        }
+      }
+      throw new Error(lastErr);
     }
 
     function openApply(serviceId) {
@@ -1173,24 +1184,33 @@
 
         const fileInputs = [...document.querySelectorAll(".dyn-file")].filter(i => i.files[0]);
         const payInput = document.getElementById("cPayScreenshot");
-        showOverlay("Uploading Files...", "Parallel upload for fast submit...", 45, "fa-cloud-arrow-up");
 
-        const filePromises = fileInputs.map(async inp => {
+        // Sequential one-by-one upload for maximum reliability across all browsers & Incognito
+        const uploadedFiles = [];
+        for (let i = 0; i < fileInputs.length; i++) {
+          const inp = fileInputs[i];
           const isPdf = inp.dataset.type === "pdf" || inp.files[0].type === "application/pdf";
           const fileName = buildClientFileName(cName, cMobile, inp.dataset.label, isPdf ? "pdf" : "jpg");
+          showOverlay(
+            "Uploading Files...",
+            `${fileName} (${i + 1}/${fileInputs.length})`,
+            25 + Math.round(((i + 1) / (fileInputs.length + 1)) * 55),
+            "fa-cloud-arrow-up"
+          );
           const url = await uploadToCloudinary(inp._compressedBlob || inp.files[0], fileName);
-          return { label: inp.dataset.label, fileName, url };
-        });
-
-        let payPromise = Promise.resolve({ url: "", fileName: "" });
-        if (payInput.files[0]) {
-          const paymentFileName = buildClientFileName(cName, cMobile, "PAYMENT_SCREENSHOT", "jpg");
-          const pBlob = payInput._compressedBlob || (await compressImageSmart(payInput.files[0], PAYMENT_SCREENSHOT_MAX_KB)).blob;
-          payPromise = uploadToCloudinary(pBlob, paymentFileName).then(url => ({ url, fileName: paymentFileName }));
+          uploadedFiles.push({ label: inp.dataset.label, fileName, url });
         }
 
-        const [uploadedFiles, payResult] = await Promise.all([Promise.all(filePromises), payPromise]);
-        showOverlay("Saving Application...", "Registering Order " + orderId, 90, "fa-database");
+        let payResult = { url: "", fileName: "" };
+        if (payInput.files[0]) {
+          const paymentFileName = buildClientFileName(cName, cMobile, "PAYMENT_SCREENSHOT", "jpg");
+          showOverlay("Uploading Payment Proof...", paymentFileName, 82, "fa-cloud-arrow-up");
+          const pBlob = payInput._compressedBlob || (await compressImageSmart(payInput.files[0], PAYMENT_SCREENSHOT_MAX_KB)).blob;
+          const pUrl = await uploadToCloudinary(pBlob, paymentFileName);
+          payResult = { url: pUrl, fileName: paymentFileName };
+        }
+
+        showOverlay("Saving Application...", "Registering Order " + orderId, 92, "fa-database");
 
         await db.collection("orders").doc(orderId).set({
           orderId, serviceName: selectedService.nameEn, fee: selectedService.fee,
