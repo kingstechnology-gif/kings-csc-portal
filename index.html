@@ -53,10 +53,11 @@
     .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
     .brand p { font-size: 11px; color: #93c5fd; font-weight: 500; }
 
-    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .nav-btn {
       padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.25);
       background: rgba(30, 64, 175, 0.25); color: #e2e8f0; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .nav-btn:hover { background: rgba(37, 99, 235, 0.5); color: #fff; }
     .nav-btn.admin { background: rgba(15, 23, 42, 0.85); color: #93c5fd; }
@@ -96,6 +97,22 @@
       color: #fda4af; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-danger-outline:hover { background: rgba(225, 29, 72, 0.45); color: #fff; }
+    .btn-copy {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd; border-radius: 7px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: all 0.15s;
+    }
+    .btn-copy:hover { background: #2563eb; color: #fff; }
+    .btn-copy.copied { background: #059669; border-color: #34d399; color: #fff; }
+
+    .btn-upi-pay {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+      border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35); transition: transform 0.15s;
+    }
+    .btn-upi-pay:hover { background: linear-gradient(135deg, #34d399, #10b981); transform: translateY(-1px); }
 
     main { flex: 1; padding: 24px 16px; }
     .space-y > * + * { margin-top: 18px; }
@@ -118,9 +135,7 @@
       border: 1px solid rgba(96, 165, 250, 0.3); background: rgba(8, 20, 48, 0.7);
       margin-top: 26px;
     }
-    .bottom-slider-track {
-      display: flex; transition: transform 0.6s ease-in-out;
-    }
+    .bottom-slider-track { display: flex; transition: transform 0.6s ease-in-out; }
     .bottom-slide {
       min-width: 100%; height: 230px; display: flex; align-items: center; justify-content: center;
       position: relative; background: #061126;
@@ -136,16 +151,10 @@
     .slider-btn:hover { background: #2563eb; }
     .slider-prev { left: 12px; }
     .slider-next { right: 12px; }
-    .slider-dots {
-      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 6px;
-    }
-    .slider-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; border: none;
-    }
+    .slider-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+    .slider-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; border: none; }
     .slider-dot.active { background: #60a5fa; width: 20px; border-radius: 99px; }
 
-    /* Form Banner Image */
     .form-banner-img {
       width: 100%; max-height: 260px; object-fit: contain; border-radius: 14px;
       border: 1px solid rgba(96, 165, 250, 0.35); background: rgba(2, 8, 19, 0.65); padding: 6px;
@@ -172,7 +181,6 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 
     .service-card {
       background: linear-gradient(145deg, rgba(30, 64, 175, 0.28), rgba(10, 25, 47, 0.72));
@@ -193,9 +201,17 @@
     .panel-xs { max-width: 420px; margin: 0 auto; padding: 24px; }
     label { display: block; font-size: 12px; font-weight: 600; color: #dbeafe; margin-bottom: 5px; }
     .notice-box { padding: 12px 14px; border-radius: 12px; font-size: 12px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
-    .qr-box { background: #fff; color: #0f172a; padding: 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .qr-box { background: #fff; color: #0f172a; padding: 16px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .order-item { padding: 15px; border-radius: 14px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(59, 130, 246, 0.25); font-size: 13px; }
     .order-item.is-hidden-svc { opacity: 0.68; border-color: rgba(244, 63, 94, 0.35); }
+    .detail-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: rgba(8, 20, 48, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+    }
+    .detail-label { font-size: 11px; color: #93c5fd; font-weight: 600; }
+    .detail-value { font-size: 13px; color: #fff; font-weight: 700; word-break: break-word; }
+
     .builder-row {
       padding: 14px; border-radius: 12px; background: rgba(8, 20, 48, 0.8);
       border: 1px solid rgba(96, 165, 250, 0.28); transition: transform 0.15s, border-color 0.15s;
@@ -207,6 +223,9 @@
       background: rgba(30, 64, 175, 0.3); font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
     }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #2563eb; color: #fff; }
+    .badge.completed { background: #059669; }
+    .badge.processing { background: #d97706; }
+    .badge.rejected { background: #e11d48; }
     .btn-link { color: #60a5fa; text-decoration: underline; font-size: 12px; cursor: pointer; }
     .btn-danger { color: #fb7185; background: none; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -220,7 +239,7 @@
       border: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
-    /* ===== 3D COMPRESS & UPLOAD OVERLAY + PREVIEW MODAL ===== */
+    /* ===== OVERLAYS & MODALS ===== */
     .comp-overlay {
       position: fixed; inset: 0; z-index: 999;
       background: rgba(2, 8, 19, 0.84); backdrop-filter: blur(8px);
@@ -238,6 +257,7 @@
       border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 20px;
       display: flex; flex-direction: column; gap: 12px;
     }
+    .order-detail-body { overflow-y: auto; max-height: 75vh; padding-right: 4px; }
     .preview-body {
       flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
       background: rgba(2, 8, 19, 0.7); border-radius: 12px; padding: 10px; min-height: 260px;
@@ -300,9 +320,20 @@
     </div>
   </div>
 
+  <!-- Admin Individual Order Details Modal (With Copy Buttons) -->
+  <div id="orderDetailModal" class="comp-overlay hidden" onclick="if(event.target===this) closeOrderModal()">
+    <div class="preview-modal" style="max-width:760px;">
+      <div class="flex-between" style="border-bottom:1px solid rgba(96,165,250,0.25);padding-bottom:10px;">
+        <h3 id="orderModalTitle" style="font-size:16px;font-weight:800;color:#93c5fd;">Order Details</h3>
+        <button onclick="closeOrderModal()" class="btn-outline" style="padding:5px 12px;font-size:12px;">Close ✕</button>
+      </div>
+      <div id="orderModalBody" class="order-detail-body space-y"></div>
+    </div>
+  </div>
+
   <div class="ticker-bar">
     <div id="siteTicker" class="ticker-text">
-      Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Aadhaar Mobile Update, Certificates & PVC Print • Salem & Belukkurichi
+      Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Mobile Update, Certificates & PVC Print • Salem & Belukkurichi
     </div>
   </div>
 
@@ -318,6 +349,7 @@
       <nav class="nav-links">
         <button onclick="showTab('home')" class="nav-btn">Home / முகப்பு</button>
         <button onclick="showTab('track')" class="nav-btn">Track / நிலை</button>
+        <span id="customHeaderLinks" class="flex-row"></span>
         <button onclick="showTab('admin')" class="nav-btn admin"><i class="fa-solid fa-lock"></i> Admin</button>
       </nav>
     </div>
@@ -328,12 +360,12 @@
     <!-- ================= HOME TAB ================= -->
     <section id="tab-home" class="space-y">
       <div class="hero">
-        <span class="hero-badge"><i class="fa-solid fa-bolt"></i> Fast Online Service / விரைவான ஆன்லைன் சேவை</span>
-        <h2>Apply PAN, Certificates & PVC Cards Online</h2>
-        <p>Auto-compressed document upload, instant UPI QR payment & real-time WhatsApp acknowledgement tracking.</p>
+        <span id="heroBadge" class="hero-badge"><i class="fa-solid fa-bolt"></i> Fast Online Service / விரைவான ஆன்லைன் சேவை</span>
+        <h2 id="heroTitle">Apply PAN, Certificates & PVC Cards Online</h2>
+        <p id="heroSub">Auto-compressed document upload, instant UPI QR payment & real-time WhatsApp acknowledgement tracking.</p>
         <div class="hero-actions">
-          <a href="#servicesSection" class="btn-primary">Browse Services / சேவைகள்</a>
-          <button onclick="showTab('track')" class="btn-outline">Track Status / நிலையை அறிய</button>
+          <a id="heroBtn1" href="#servicesSection" class="btn-primary">Browse Services / சேவைகள்</a>
+          <button id="heroBtn2" onclick="showTab('track')" class="btn-outline">Track Status / நிலையை அறிய</button>
         </div>
       </div>
 
@@ -376,7 +408,6 @@
           </div>
         </div>
 
-        <!-- Form Notice / Banner Image (Live from Admin) -->
         <div id="applyBannerBox" class="hidden">
           <img id="applyBannerImg" src="" alt="Form Banner / Notice" class="form-banner-img" />
         </div>
@@ -417,7 +448,10 @@
               <div class="qr-box">
                 <div id="upiQrBox"></div>
                 <div id="upiIdLabel" style="font-size:12px;font-weight:700;"></div>
-                <a id="upiPayBtn" href="#" style="font-size:12px;font-weight:700;color:#1d4ed8;text-decoration:underline;">Open GPay / PhonePe</a>
+                <a id="upiPayBtn" href="#" class="btn-upi-pay">
+                  <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App (₹<span id="upiPayAmt">0</span>)
+                </a>
+                <span style="font-size:10px;color:#475569;text-align:center;">Scan QR on Desktop • Tap button on Mobile (GPay / PhonePe / Paytm)</span>
               </div>
               <div class="space-y">
                 <div>
@@ -469,16 +503,20 @@
           <div class="flex-row">
             <button onclick="showAdminSub('orders')" class="btn-primary">Orders</button>
             <button onclick="showAdminSub('services')" class="btn-outline">Services & Form Builder</button>
-            <button onclick="showAdminSub('settings')" class="btn-outline">Branding / Slider / Settings</button>
+            <button onclick="showAdminSub('settings')" class="btn-outline">Branding / Header / Hero</button>
           </div>
           <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
         </div>
 
-        <!-- ORDERS SUB -->
+        <!-- ORDERS SUB WITH SEARCH & INDIVIDUAL VIEW -->
         <div id="admin-orders" class="glass space-y" style="padding:20px;">
           <div class="flex-between">
             <h3 style="font-size:16px;">Client Orders (Live Firestore)</h3>
             <button onclick="loadAdminOrders()" class="btn-outline" style="font-size:11px;padding:6px 12px;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
+          <div class="search-box" style="max-width:100%;">
+            <i class="fa-solid fa-search"></i>
+            <input id="adminOrderSearch" oninput="renderAdminOrders()" type="text" placeholder="Search by Order ID, Client Name, Mobile, Service, or UTR..." />
           </div>
           <div id="adminOrdersList" class="space-y"></div>
         </div>
@@ -510,7 +548,6 @@
               <div><label>Admin Notice / Hint (Optional)</label><input id="bNotice" placeholder="e.g. Upload signed form if needed" /></div>
             </div>
 
-            <!-- Form Notice / Banner Image Upload -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <label style="margin:0;font-size:13px;color:#6ee7b7;"><i class="fa-solid fa-image"></i> Form Notice / Banner Image (Visible Live Inside This Form)</label>
               <div class="flex-row" style="align-items:center;">
@@ -523,19 +560,17 @@
               </div>
             </div>
 
-            <!-- Editable Downloadable Form Links -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <div class="flex-between">
-                <label style="margin:0;font-size:13px;color:#fde68a;"><i class="fa-solid fa-file-arrow-down"></i> Editable Downloadable Form Buttons (e.g. VAO Form / Consent Form)</label>
+                <label style="margin:0;font-size:13px;color:#fde68a;"><i class="fa-solid fa-file-arrow-down"></i> Editable Downloadable Form Buttons</label>
                 <button type="button" onclick="addDownloadLinkRow()" class="btn-outline" style="font-size:11px;padding:5px 10px;">+ Add Button</button>
               </div>
               <div id="builderLinksBox" class="space-y"></div>
             </div>
 
-            <!-- Dynamic Form Fields (Drag & Drop Reorder) -->
             <div style="border-top:1px solid rgba(96,165,250,0.2);padding-top:14px;" class="space-y">
               <div class="flex-between">
-                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Form Fields — Drag <span style="color:#fff;">⋮⋮</span> to Reorder (Custom Photo px/KB & Any PDF KB)</label>
+                <label style="margin:0;font-size:13px;color:#93c5fd;"><i class="fa-solid fa-list-check"></i> Form Fields — Drag <span style="color:#fff;">⋮⋮</span> to Reorder</label>
                 <button type="button" onclick="addFieldRow()" class="btn-primary" style="font-size:11px;padding:6px 12px;">+ Add Form Field</button>
               </div>
               <div id="builderFieldsBox" class="space-y"></div>
@@ -547,9 +582,51 @@
           </div>
         </div>
 
-        <!-- SETTINGS: LOGO, FAVICON, BOTTOM SLIDER, UPI, WHATSAPP -->
+        <!-- SETTINGS: HEADER LINKS, HERO CARD TEXT, BRANDING, SLIDER, UPI -->
         <div id="admin-settings" class="hidden space-y">
-          <div class="glass space-y" style="padding:22px;max-width:680px;">
+          <!-- Custom Header Links -->
+          <div class="glass space-y" style="padding:22px;max-width:740px;">
+            <div class="flex-between">
+              <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-link" style="color:#60a5fa;"></i> Custom Header Links</h3>
+              <button type="button" onclick="addHeaderLinkRow()" class="btn-outline" style="font-size:11px;padding:6px 12px;">+ Add Link</button>
+            </div>
+            <p style="font-size:12px;color:#93c5fd;">Add extra navigation links to the top header bar (e.g., Instagram, YouTube, Main Website).</p>
+            <div id="adminHeaderLinksBox" class="space-y"></div>
+            <button onclick="saveGlobalSettings()" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Header Links</button>
+          </div>
+
+          <!-- Home Page Hero Card Text Editor -->
+          <div class="glass space-y" style="padding:22px;max-width:740px;">
+            <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-heading" style="color:#fde68a;"></i> Home Page Card Heading & Text</h3>
+            <div class="grid-2">
+              <div>
+                <label>Top Badge Text</label>
+                <input id="setHeroBadge" placeholder="Fast Online Service / விரைவான ஆன்லைன் சேவை" />
+              </div>
+              <div>
+                <label>Main Heading</label>
+                <input id="setHeroTitle" placeholder="Apply PAN, Certificates & PVC Cards Online" />
+              </div>
+            </div>
+            <div>
+              <label>Subtext / Description</label>
+              <textarea id="setHeroSub" rows="2" placeholder="Auto-compressed document upload, instant UPI QR payment..."></textarea>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>Primary Button Text</label>
+                <input id="setHeroBtn1" placeholder="Browse Services / சேவைகள்" />
+              </div>
+              <div>
+                <label>Secondary Button Text</label>
+                <input id="setHeroBtn2" placeholder="Track Status / நிலையை அறிய" />
+              </div>
+            </div>
+            <button onclick="saveGlobalSettings()" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Home Page Text</button>
+          </div>
+
+          <!-- Branding: Logo & Favicon -->
+          <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-palette" style="color:#60a5fa;"></i> Branding: Logo & Favicon</h3>
             <div class="grid-2">
               <div class="builder-row space-y">
@@ -571,14 +648,16 @@
             </div>
           </div>
 
-          <div class="glass space-y" style="padding:22px;max-width:680px;">
+          <!-- Bottom Image Slider -->
+          <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-images" style="color:#34d399;"></i> Home Page Bottom Image Slider</h3>
             <p style="font-size:12px;color:#93c5fd;">Upload promotional banners (auto-slides at bottom of Home page).</p>
             <input type="file" accept="image/*" onchange="uploadBottomSliderImage(this)" />
             <div id="adminSliderList" class="banner-thumb-grid"></div>
           </div>
 
-          <div class="glass space-y" style="padding:22px;max-width:680px;">
+          <!-- Global Payment & Contact Settings -->
+          <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:15px;">Global Payment & Contact Settings</h3>
             <div><label>UPI ID (Dynamic QR)</label><input id="setUpiId" /></div>
             <div><label>WhatsApp Number (with 91)</label><input id="setWhatsapp" /></div>
@@ -592,7 +671,7 @@
 
   <footer>
     <p style="font-weight:700;color:#fff;margin-bottom:4px;">KINGS TECHNOLOGY — CSC & e-Sevai Portal</p>
-    <p>Quality That Performs</p>
+    <p>Salem (Near Sona College) • Belukkurichi (Sandhai Road, Near Govt School), Namakkal — 637402</p>
   </footer>
 
   <a id="floatingWaBtn" href="https://wa.me/917845573455" target="_blank" class="wa-float">
@@ -627,9 +706,16 @@
       tickerText: "Welcome to Kings Technology CSC & e-Sevai Portal • Fast PAN, Certificates & PVC Print",
       logoUrl: "",
       faviconUrl: "",
-      bottomSlides: []
+      bottomSlides: [],
+      headerLinks: [],
+      heroBadge: "Fast Online Service / விரைவான ஆன்லைன் சேவை",
+      heroTitle: "Apply PAN, Certificates & PVC Cards Online",
+      heroSub: "Auto-compressed document upload, instant UPI QR payment & real-time WhatsApp acknowledgement tracking.",
+      heroBtn1: "Browse Services / சேவைகள்",
+      heroBtn2: "Track Status / நிலையை அறிய"
     };
     let allServices = [];
+    let allOrders = [];
     let activeCategory = "ALL";
     let selectedService = null;
     let editingServiceId = null;
@@ -642,6 +728,18 @@
     }
     function buildClientFileName(name, mobile, label, ext) {
       return `${sanitizePart(name) || "CLIENT"}_${(mobile || "").replace(/\D/g, "") || "NA"}_${sanitizePart(label) || "FILE"}.${ext}`;
+    }
+    function escHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function copyTextBtn(btnEl, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btnEl.innerHTML;
+        btnEl.classList.add("copied");
+        btnEl.innerHTML = `<i class="fa-solid fa-check"></i> Copied`;
+        setTimeout(() => { btnEl.classList.remove("copied"); btnEl.innerHTML = orig; }, 1400);
+      });
     }
 
     function applyBranding() {
@@ -663,6 +761,39 @@
       }
       document.getElementById("siteTicker").textContent = globalSettings.tickerText;
       document.getElementById("floatingWaBtn").href = `https://wa.me/${globalSettings.whatsappNumber}`;
+
+      // Custom Header Links
+      const links = globalSettings.headerLinks || [];
+      document.getElementById("customHeaderLinks").innerHTML = links.map(l => `
+        <a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="nav-btn">
+          ${escHtml(l.label)} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.75;"></i>
+        </a>
+      `).join("");
+
+      // Home Page Hero Card Text
+      document.getElementById("heroBadge").innerHTML = `<i class="fa-solid fa-bolt"></i> ${escHtml(globalSettings.heroBadge)}`;
+      document.getElementById("heroTitle").textContent = globalSettings.heroTitle;
+      document.getElementById("heroSub").textContent = globalSettings.heroSub;
+      document.getElementById("heroBtn1").textContent = globalSettings.heroBtn1;
+      document.getElementById("heroBtn2").textContent = globalSettings.heroBtn2;
+    }
+
+    function addHeaderLinkRow(l = {}) {
+      const div = document.createElement("div");
+      div.className = "builder-row hl-row grid-4";
+      div.style.gridTemplateColumns = "1fr 2fr auto";
+      div.innerHTML = `
+        <input class="hl-label" placeholder="Link Label (e.g. YouTube)" value="${escHtml(l.label || '')}" />
+        <input class="hl-url" placeholder="https://..." value="${escHtml(l.url || '')}" />
+        <button type="button" onclick="this.parentElement.remove()" class="btn-danger-outline" style="padding:7px 10px;"><i class="fa-solid fa-trash"></i></button>
+      `;
+      document.getElementById("adminHeaderLinksBox").appendChild(div);
+    }
+
+    function renderAdminHeaderLinks() {
+      const box = document.getElementById("adminHeaderLinksBox");
+      box.innerHTML = "";
+      (globalSettings.headerLinks || []).forEach(l => addHeaderLinkRow(l));
     }
 
     function renderBottomSlider() {
@@ -679,13 +810,10 @@
       wrap.classList.remove("hidden");
       track.innerHTML = slides.map(url => `<div class="bottom-slide"><img src="${url}" alt="Banner Slide" /></div>`).join("");
       dots.innerHTML = slides.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></button>`).join("");
-      sliderIdx = 0;
-      updateSlidePos();
+      sliderIdx = 0; updateSlidePos();
 
       if (sliderTimer) clearInterval(sliderTimer);
-      if (slides.length > 1) {
-        sliderTimer = setInterval(() => moveSlide(1), 4000);
-      }
+      if (slides.length > 1) sliderTimer = setInterval(() => moveSlide(1), 4000);
     }
     function updateSlidePos() {
       document.getElementById("bottomSliderTrack").style.transform = `translateX(-${sliderIdx * 100}%)`;
@@ -719,9 +847,7 @@
         if (type === "logo") globalSettings.logoUrl = url;
         else globalSettings.faviconUrl = url;
         await db.collection("settings").doc("global").set(globalSettings, { merge: true });
-        applyBranding();
-        hideOverlay();
-        alert(type.toUpperCase() + " updated live!");
+        applyBranding(); hideOverlay(); alert(type.toUpperCase() + " updated live!");
       } catch (e) { hideOverlay(); alert("Upload failed: " + e.message); }
       input.value = "";
     }
@@ -742,9 +868,7 @@
         const url = await uploadToCloudinary(blob, `SLIDER_${Date.now()}.jpg`);
         globalSettings.bottomSlides = [...(globalSettings.bottomSlides || []), url];
         await db.collection("settings").doc("global").set(globalSettings, { merge: true });
-        renderBottomSlider();
-        renderAdminSliderList();
-        hideOverlay();
+        renderBottomSlider(); renderAdminSliderList(); hideOverlay();
         alert("Banner added to Home Page bottom slider!");
       } catch (e) { hideOverlay(); alert("Upload failed: " + e.message); }
       input.value = "";
@@ -754,8 +878,7 @@
       if (!confirm("Delete this slider banner?")) return;
       globalSettings.bottomSlides.splice(idx, 1);
       await db.collection("settings").doc("global").set(globalSettings, { merge: true });
-      renderBottomSlider();
-      renderAdminSliderList();
+      renderBottomSlider(); renderAdminSliderList();
     }
 
     async function uploadFormBanner(input) {
@@ -781,9 +904,7 @@
     async function refreshServicesFromCloud() {
       const svcSnap = await db.collection("services").get();
       allServices = svcSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderCategories();
-      renderServices();
-      renderAdminServices();
+      renderCategories(); renderServices(); renderAdminServices();
     }
 
     async function initPortal() {
@@ -791,8 +912,7 @@
       if (sDoc.exists) globalSettings = { ...globalSettings, ...sDoc.data() };
       else await db.collection("settings").doc("global").set(globalSettings);
 
-      applyBranding();
-      renderBottomSlider();
+      applyBranding(); renderBottomSlider();
       await refreshServicesFromCloud();
     }
 
@@ -866,9 +986,7 @@
           const h = targetH || Math.round(img.height * (w / img.width));
           canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
 
           let quality = 0.90;
           let blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", quality));
@@ -977,14 +1095,11 @@
       document.getElementById("applyFee").textContent = selectedService.fee;
       document.getElementById("applyTime").textContent = selectedService.time || "";
 
-      // Live Form Banner / Notice Image
       const bannerBox = document.getElementById("applyBannerBox");
       if (selectedService.bannerUrl) {
         document.getElementById("applyBannerImg").src = selectedService.bannerUrl;
         bannerBox.classList.remove("hidden");
-      } else {
-        bannerBox.classList.add("hidden");
-      }
+      } else bannerBox.classList.add("hidden");
 
       const noticeEl = document.getElementById("applyNotice");
       if (selectedService.notice) { noticeEl.textContent = selectedService.notice; noticeEl.classList.remove("hidden"); }
@@ -1031,11 +1146,12 @@
         return `<div><label>${label}</label><input data-label="${f.labelEn}" type="${f.type === 'date' ? 'date' : f.type === 'mobile' ? 'tel' : 'text'}" class="dyn-input ${f.type === 'text' ? 'uppercase-input' : ''}" ${req} /></div>`;
       }).join("");
 
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(globalSettings.upiId)}&pn=${encodeURIComponent("Kings Technology")}&am=${selectedService.fee}&cu=INR`;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(globalSettings.upiId)}&pn=${encodeURIComponent("Kings Technology")}&am=${selectedService.fee}&cu=INR&tn=${encodeURIComponent(selectedService.nameEn)}`;
       document.getElementById("upiQrBox").innerHTML = "";
       new QRCode(document.getElementById("upiQrBox"), { text: upiUrl, width: 130, height: 130 });
       document.getElementById("upiIdLabel").textContent = globalSettings.upiId;
       document.getElementById("upiPayBtn").href = upiUrl;
+      document.getElementById("upiPayAmt").textContent = selectedService.fee;
       showTab("apply");
     }
 
@@ -1146,48 +1262,140 @@
       document.getElementById(`admin-${id}`).classList.remove("hidden");
     }
 
+    // ===== ADMIN ORDERS =====
     async function loadAdminOrders() {
       const snap = await db.collection("orders").orderBy("createdAt", "desc").get();
+      allOrders = snap.docs.map(d => d.data());
+      renderAdminOrders();
+    }
+
+    function renderAdminOrders() {
+      const q = (document.getElementById("adminOrderSearch")?.value || "").trim().toLowerCase();
       const box = document.getElementById("adminOrdersList");
-      if (snap.empty) { box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No orders yet.</p>`; return; }
-      box.innerHTML = snap.docs.map(d => {
-        const o = d.data();
-        const extras = Object.entries(o.extraInputs || {}).map(([k,v]) => `<span><b>${k}:</b> ${v}</span>`).join(" | ");
+      const filtered = allOrders.filter(o => {
+        if (!q) return true;
+        return [o.orderId, o.clientName, o.mobile, o.serviceName, o.paymentUtr, o.area, o.status]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+      if (filtered.length === 0) {
+        box.innerHTML = `<p style="font-size:12px;color:#94a3b8;">No matching orders found.</p>`;
+        return;
+      }
+      box.innerHTML = filtered.map(o => {
+        const stCls = (o.status || "").toLowerCase();
         return `
-          <div class="order-item space-y">
-            <div class="flex-between"><strong style="color:#93c5fd;">${o.orderId} — ${o.clientName} (${o.serviceName})</strong><span class="badge">${o.status}</span></div>
-            <div>Mobile: ${o.mobile} | Area: ${o.area} | OTP Time: ${o.otpCallTime} | UTR: <b>${o.paymentUtr}</b></div>
-            ${extras ? `<div style="font-size:12px;color:#bfdbfe;">${extras}</div>` : ""}
-            <div class="flex-row">
-              ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" download="${o.paymentFileName || 'Payment_Screenshot.jpg'}" target="_blank" class="btn-link" style="color:#34d399;"><i class="fa-solid fa-receipt"></i> ${o.paymentFileName || 'Payment Screenshot'}</a>` : ""}
-              ${(o.files || []).map(f => `<a href="${f.url}" download="${f.fileName || f.label}" target="_blank" class="btn-link"><i class="fa-solid fa-file"></i> ${f.fileName || f.label}</a>`).join("")}
+          <div class="order-item flex-between" style="cursor:pointer;" onclick="openOrderModal('${o.orderId}')">
+            <div>
+              <strong style="color:#93c5fd;">${o.orderId}</strong> — <b>${escHtml(o.clientName)}</b>
+              <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">
+                ${escHtml(o.serviceName)} • ₹${o.fee || 0} • <i class="fa-solid fa-phone" style="font-size:10px;"></i> ${escHtml(o.mobile)}
+              </div>
             </div>
-            <div class="grid-5">
-              <select id="st-${o.orderId}">${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select>
-              <input id="ack-${o.orderId}" value="${o.ackNumber || ''}" placeholder="ACK Number" />
-              <input id="rem-${o.orderId}" value="${o.adminRemarks || ''}" placeholder="Admin Remarks" />
-              <button onclick="updateOrder('${o.orderId}')" class="btn-primary">Save Update</button>
-              <button onclick="deleteOrder('${o.orderId}')" class="btn-danger-outline"><i class="fa-solid fa-trash"></i> Delete</button>
+            <div class="flex-row" onclick="event.stopPropagation();">
+              <span class="badge ${stCls}">${escHtml(o.status)}</span>
+              <button type="button" onclick="openOrderModal('${o.orderId}')" class="btn-primary" style="padding:6px 12px;font-size:11px;">
+                <i class="fa-solid fa-folder-open"></i> Open Details
+              </button>
+              <button type="button" onclick="deleteOrder('${o.orderId}')" class="btn-danger-outline" style="padding:6px 10px;font-size:11px;">
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </div>
           </div>`;
       }).join("");
     }
 
-    async function updateOrder(id) {
+    function detailFieldRow(label, value) {
+      const safe = escHtml(value || "—");
+      const rawAttr = String(value ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n");
+      return `
+        <div class="detail-row">
+          <div>
+            <div class="detail-label">${escHtml(label)}</div>
+            <div class="detail-value">${safe}</div>
+          </div>
+          ${value ? `<button type="button" class="btn-copy" onclick="copyTextBtn(this, '${rawAttr}')"><i class="fa-regular fa-copy"></i> Copy</button>` : ""}
+        </div>`;
+    }
+
+    function openOrderModal(orderId) {
+      const o = allOrders.find(x => x.orderId === orderId);
+      if (!o) return;
+      document.getElementById("orderModalTitle").innerHTML = `<i class="fa-solid fa-file-invoice"></i> ${escHtml(o.orderId)} — ${escHtml(o.serviceName)}`;
+
+      const extraRows = Object.entries(o.extraInputs || {}).map(([k, v]) => detailFieldRow(k, v)).join("");
+      const filesHtml = (o.files || []).map(f => `
+        <a href="${f.url}" download="${f.fileName || f.label}" target="_blank" class="btn-outline" style="font-size:12px;padding:7px 12px;">
+          <i class="fa-solid fa-download"></i> ${escHtml(f.fileName || f.label)}
+        </a>
+      `).join("");
+
+      document.getElementById("orderModalBody").innerHTML = `
+        <div class="grid-2">
+          ${detailFieldRow("Order ID", o.orderId)}
+          ${detailFieldRow("Service", o.serviceName)}
+          ${detailFieldRow("Full Name", o.clientName)}
+          ${detailFieldRow("Mobile Number", o.mobile)}
+          ${detailFieldRow("Area / Village", o.area)}
+          ${detailFieldRow("OTP Call Time", o.otpCallTime)}
+          ${detailFieldRow("12-Digit UTR / Transaction ID", o.paymentUtr)}
+          ${detailFieldRow("Fee (₹)", String(o.fee || 0))}
+          ${extraRows}
+        </div>
+
+        <div class="builder-row space-y">
+          <label style="margin:0;color:#6ee7b7;"><i class="fa-solid fa-paperclip"></i> Uploaded Documents & Payment Proof</label>
+          <div class="flex-row">
+            ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" download="${o.paymentFileName || 'Payment_Screenshot.jpg'}" target="_blank" class="btn-success" style="font-size:12px;padding:7px 12px;"><i class="fa-solid fa-receipt"></i> ${escHtml(o.paymentFileName || 'Payment Screenshot')}</a>` : ""}
+            ${filesHtml || `<span style="font-size:12px;color:#94a3b8;">No documents attached.</span>`}
+          </div>
+        </div>
+
+        <div class="builder-row space-y">
+          <label style="margin:0;color:#93c5fd;"><i class="fa-solid fa-pen-to-square"></i> Update Order Status</label>
+          <div class="grid-2">
+            <div>
+              <label>Status</label>
+              <select id="modal-st">${["Pending","Processing","Completed","Rejected"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select>
+            </div>
+            <div>
+              <label>ACK Number</label>
+              <div style="display:flex;gap:6px;">
+                <input id="modal-ack" value="${escHtml(o.ackNumber || '')}" placeholder="ACK Number" />
+                <button type="button" class="btn-copy" onclick="copyTextBtn(this, document.getElementById('modal-ack').value)"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label>Admin Remarks</label>
+            <input id="modal-rem" value="${escHtml(o.adminRemarks || '')}" placeholder="Remarks visible to client" />
+          </div>
+          <div class="flex-between">
+            <button type="button" onclick="deleteOrder('${o.orderId}')" class="btn-danger-outline"><i class="fa-solid fa-trash"></i> Delete Order</button>
+            <button type="button" onclick="updateOrderFromModal('${o.orderId}')" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Update</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("orderDetailModal").classList.remove("hidden");
+    }
+
+    function closeOrderModal() { document.getElementById("orderDetailModal").classList.add("hidden"); }
+
+    async function updateOrderFromModal(id) {
       await db.collection("orders").doc(id).update({
-        status: document.getElementById(`st-${id}`).value,
-        ackNumber: document.getElementById(`ack-${id}`).value.trim(),
-        adminRemarks: document.getElementById(`rem-${id}`).value.trim()
+        status: document.getElementById("modal-st").value,
+        ackNumber: document.getElementById("modal-ack").value.trim(),
+        adminRemarks: document.getElementById("modal-rem").value.trim()
       });
-      alert("Order updated!"); loadAdminOrders();
+      alert("Order updated!"); closeOrderModal(); loadAdminOrders();
     }
 
     async function deleteOrder(id) {
       if (!confirm(`Delete order ${id} permanently?`)) return;
       await db.collection("orders").doc(id).delete();
-      alert("Order deleted!"); loadAdminOrders();
+      closeOrderModal(); alert("Order deleted!"); loadAdminOrders();
     }
 
+    // ===== FORM BUILDER =====
     function resetBuilder() {
       editingServiceId = null;
       document.getElementById("builderHeading").innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Create New Service & Form`;
@@ -1384,10 +1592,16 @@
     }
 
     function loadAdminSettings() {
-      document.getElementById("setUpiId").value = globalSettings.upiId;
-      document.getElementById("setWhatsapp").value = globalSettings.whatsappNumber;
-      document.getElementById("setTicker").value = globalSettings.tickerText;
+      document.getElementById("setUpiId").value = globalSettings.upiId || "";
+      document.getElementById("setWhatsapp").value = globalSettings.whatsappNumber || "";
+      document.getElementById("setTicker").value = globalSettings.tickerText || "";
+      document.getElementById("setHeroBadge").value = globalSettings.heroBadge || "";
+      document.getElementById("setHeroTitle").value = globalSettings.heroTitle || "";
+      document.getElementById("setHeroSub").value = globalSettings.heroSub || "";
+      document.getElementById("setHeroBtn1").value = globalSettings.heroBtn1 || "";
+      document.getElementById("setHeroBtn2").value = globalSettings.heroBtn2 || "";
       applyBranding();
+      renderAdminHeaderLinks();
       renderAdminSliderList();
     }
 
@@ -1395,9 +1609,19 @@
       globalSettings.upiId = document.getElementById("setUpiId").value.trim();
       globalSettings.whatsappNumber = document.getElementById("setWhatsapp").value.trim();
       globalSettings.tickerText = document.getElementById("setTicker").value.trim();
+      globalSettings.heroBadge = document.getElementById("setHeroBadge").value.trim();
+      globalSettings.heroTitle = document.getElementById("setHeroTitle").value.trim();
+      globalSettings.heroSub = document.getElementById("setHeroSub").value.trim();
+      globalSettings.heroBtn1 = document.getElementById("setHeroBtn1").value.trim();
+      globalSettings.heroBtn2 = document.getElementById("setHeroBtn2").value.trim();
+      globalSettings.headerLinks = [...document.querySelectorAll(".hl-row")].map(r => ({
+        label: r.querySelector(".hl-label").value.trim(),
+        url: r.querySelector(".hl-url").value.trim()
+      })).filter(l => l.label && l.url);
+
       await db.collection("settings").doc("global").set(globalSettings, { merge: true });
       applyBranding();
-      alert("Settings saved!");
+      alert("Settings saved live!");
     }
 
     function showTab(tab) {
