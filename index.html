@@ -114,6 +114,12 @@
     }
     .btn-upi-pay:hover { background: linear-gradient(135deg, #34d399, #10b981); transform: translateY(-1px); }
 
+    .file-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+
     main { flex: 1; padding: 24px 16px; }
     .space-y > * + * { margin-top: 18px; }
     .hero {
@@ -320,7 +326,7 @@
     </div>
   </div>
 
-  <!-- Admin Individual Order Details Modal (With Copy Buttons) -->
+  <!-- Admin Individual Order Details Modal (With Copy, Preview & One-Click Download) -->
   <div id="orderDetailModal" class="comp-overlay hidden" onclick="if(event.target===this) closeOrderModal()">
     <div class="preview-modal" style="max-width:760px;">
       <div class="flex-between" style="border-bottom:1px solid rgba(96,165,250,0.25);padding-bottom:10px;">
@@ -508,11 +514,18 @@
           <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
         </div>
 
-        <!-- ORDERS SUB WITH SEARCH & INDIVIDUAL VIEW -->
+        <!-- ORDERS SUB WITH SEARCH, 30-DAY CLEANUP & INDIVIDUAL VIEW -->
         <div id="admin-orders" class="glass space-y" style="padding:20px;">
           <div class="flex-between">
             <h3 style="font-size:16px;">Client Orders (Live Firestore)</h3>
-            <button onclick="loadAdminOrders()" class="btn-outline" style="font-size:11px;padding:6px 12px;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            <div class="flex-row">
+              <button onclick="clearOldCompletedOrders()" class="btn-danger-outline" style="font-size:11px;padding:6px 12px;">
+                <i class="fa-solid fa-broom"></i> Clear 30+ Days Completed
+              </button>
+              <button onclick="loadAdminOrders()" class="btn-outline" style="font-size:11px;padding:6px 12px;">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
           </div>
           <div class="search-box" style="max-width:100%;">
             <i class="fa-solid fa-search"></i>
@@ -666,7 +679,7 @@
 
   <footer>
     <p style="font-weight:700;color:#fff;margin-bottom:4px;">KINGS TECHNOLOGY — CSC & e-Sevai Portal</p>
-    <p>Salem (Near Sona College) • Belukkurichi (Sandhai Road, Near Govt School), Namakkal — 637402</p>
+    <p>Belukkurichi, Namakkal — 637402 • Tamil Nadu</p>
   </footer>
 
   <a id="floatingWaBtn" href="https://wa.me/917845573455" target="_blank" class="wa-float">
@@ -726,6 +739,12 @@
     }
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function forceDownloadUrl(url) {
+      if (!url) return "";
+      return url.includes("/upload/") && !url.includes("/upload/fl_attachment/")
+        ? url.replace("/upload/", "/upload/fl_attachment/")
+        : url;
     }
 
     function copyTextBtn(btnEl, text) {
@@ -1185,7 +1204,6 @@
         const fileInputs = [...document.querySelectorAll(".dyn-file")].filter(i => i.files[0]);
         const payInput = document.getElementById("cPayScreenshot");
 
-        // Sequential one-by-one upload for maximum reliability across all browsers & Incognito
         const uploadedFiles = [];
         for (let i = 0; i < fileInputs.length; i++) {
           const inp = fileInputs[i];
@@ -1282,11 +1300,33 @@
       document.getElementById(`admin-${id}`).classList.remove("hidden");
     }
 
-    // ===== ADMIN ORDERS =====
+    // ===== ADMIN ORDERS + 30-DAY CLEANUP + PREVIEW & ONE-CLICK DOWNLOAD =====
     async function loadAdminOrders() {
       const snap = await db.collection("orders").orderBy("createdAt", "desc").get();
       allOrders = snap.docs.map(d => d.data());
       renderAdminOrders();
+    }
+
+    async function clearOldCompletedOrders() {
+      const cutoff = Date.now() - (30 * 24 * 60 * 60 * 1000);
+      const oldCompleted = allOrders.filter(o => {
+        if (o.status !== "Completed" || !o.createdAt) return false;
+        const ts = new Date(o.createdAt).getTime();
+        return !isNaN(ts) && ts < cutoff;
+      });
+      if (oldCompleted.length === 0) {
+        alert("No Completed orders older than 30 days found.");
+        return;
+      }
+      if (!confirm(`Delete ${oldCompleted.length} Completed order(s) older than 30 days from Firestore?`)) return;
+
+      showOverlay("Cleaning Old Orders...", `Deleting ${oldCompleted.length} orders...`, 50, "fa-broom");
+      const batch = db.batch();
+      oldCompleted.forEach(o => batch.delete(db.collection("orders").doc(o.orderId)));
+      await batch.commit();
+      hideOverlay();
+      alert(`${oldCompleted.length} old Completed order(s) deleted from Firestore!`);
+      loadAdminOrders();
     }
 
     function renderAdminOrders() {
@@ -1337,17 +1377,38 @@
         </div>`;
     }
 
+    function fileActionCard(name, url, iconClass = "fa-file", isPayment = false) {
+      if (!url) return "";
+      const dlUrl = forceDownloadUrl(url);
+      return `
+        <div class="file-card">
+          <div style="font-size:12px;font-weight:700;color:${isPayment ? '#6ee7b7' : '#dbeafe'};word-break:break-all;">
+            <i class="fa-solid ${iconClass}"></i> ${escHtml(name)}
+          </div>
+          <div class="flex-row">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:11px;padding:6px 10px;">
+              <i class="fa-solid fa-eye"></i> Preview
+            </a>
+            <a href="${dlUrl}" download="${escHtml(name)}" class="${isPayment ? 'btn-success' : 'btn-primary'}" style="font-size:11px;padding:6px 10px;">
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+        </div>`;
+    }
+
     function openOrderModal(orderId) {
       const o = allOrders.find(x => x.orderId === orderId);
       if (!o) return;
       document.getElementById("orderModalTitle").innerHTML = `<i class="fa-solid fa-file-invoice"></i> ${escHtml(o.orderId)} — ${escHtml(o.serviceName)}`;
 
       const extraRows = Object.entries(o.extraInputs || {}).map(([k, v]) => detailFieldRow(k, v)).join("");
-      const filesHtml = (o.files || []).map(f => `
-        <a href="${f.url}" download="${f.fileName || f.label}" target="_blank" class="btn-outline" style="font-size:12px;padding:7px 12px;">
-          <i class="fa-solid fa-download"></i> ${escHtml(f.fileName || f.label)}
-        </a>
-      `).join("");
+      const payCard = o.paymentScreenshotUrl
+        ? fileActionCard(o.paymentFileName || "Payment_Screenshot.jpg", o.paymentScreenshotUrl, "fa-receipt", true)
+        : "";
+      const filesHtml = (o.files || []).map(f => {
+        const isPdf = String(f.fileName || f.url || "").toLowerCase().includes(".pdf");
+        return fileActionCard(f.fileName || f.label, f.url, isPdf ? "fa-file-pdf" : "fa-image", false);
+      }).join("");
 
       document.getElementById("orderModalBody").innerHTML = `
         <div class="grid-2">
@@ -1363,9 +1424,9 @@
         </div>
 
         <div class="builder-row space-y">
-          <label style="margin:0;color:#6ee7b7;"><i class="fa-solid fa-paperclip"></i> Uploaded Documents & Payment Proof</label>
-          <div class="flex-row">
-            ${o.paymentScreenshotUrl ? `<a href="${o.paymentScreenshotUrl}" download="${o.paymentFileName || 'Payment_Screenshot.jpg'}" target="_blank" class="btn-success" style="font-size:12px;padding:7px 12px;"><i class="fa-solid fa-receipt"></i> ${escHtml(o.paymentFileName || 'Payment Screenshot')}</a>` : ""}
+          <label style="margin:0;color:#6ee7b7;"><i class="fa-solid fa-paperclip"></i> Uploaded Documents & Payment Proof (Preview & One-Click Download)</label>
+          <div class="space-y" style="margin-top:8px;">
+            ${payCard}
             ${filesHtml || `<span style="font-size:12px;color:#94a3b8;">No documents attached.</span>`}
           </div>
         </div>
