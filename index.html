@@ -1122,57 +1122,25 @@
       });
     }
 
-    // ===== RELIABLE UPLOAD: VERCEL PROXY (/api/upload) FIRST, THEN DIRECT CLOUDINARY FALLBACK =====
-    async function uploadToCloudinary(blob, customFileName, retries = 2) {
-      let lastErr = "Upload failed";
-
-      // 1) Try same-origin Vercel Serverless Proxy first (bypasses Ad-blockers / Private DNS / Incognito blocks)
-      try {
-        const fileData = await blobToDataUrl(blob);
-        const proxyRes = await fetch("/api/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fileData,
-            fileName: customFileName,
-            uploadPreset: CLOUDINARY_PRESET,
-            cloudName: CLOUDINARY_CLOUD
-          })
-        });
-        if (proxyRes.ok) {
-          const proxyData = await proxyRes.json();
-          if (proxyData.secure_url) return proxyData.secure_url;
-          lastErr = proxyData.error?.message || lastErr;
-        }
-      } catch (e) {
-        // Fallback to direct Cloudinary upload if /api/upload isn't deployed yet
-      }
-
-      // 2) Direct Cloudinary upload with sequential retries
-      const namedFile = new File([blob], customFileName, {
-        type: blob.type || "application/octet-stream"
+    // ===== DIRECT VERCEL PROXY (/api/upload) WITH EXACT ERROR REPORTING =====
+    async function uploadToCloudinary(blob, customFileName) {
+      const fileData = await blobToDataUrl(blob);
+      const proxyRes = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fileData,
+          fileName: customFileName,
+          uploadPreset: CLOUDINARY_PRESET,
+          cloudName: CLOUDINARY_CLOUD
+        })
       });
-      const fd = new FormData();
-      fd.append("file", namedFile);
-      fd.append("upload_preset", CLOUDINARY_PRESET);
 
-      for (let attempt = 1; attempt <= retries + 1; attempt++) {
-        try {
-          const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`, {
-            method: "POST",
-            body: fd
-          });
-          const data = await res.json();
-          if (data.secure_url) return data.secure_url;
-          lastErr = data.error?.message || `Upload rejected (HTTP ${res.status})`;
-        } catch (err) {
-          lastErr = err.message || "Network error";
-        }
-        if (attempt <= retries) {
-          await new Promise(r => setTimeout(r, 1200 * attempt));
-        }
+      const proxyData = await proxyRes.json().catch(() => ({}));
+      if (!proxyRes.ok || !proxyData.secure_url) {
+        throw new Error(proxyData.error?.message || `Server error (HTTP ${proxyRes.status})`);
       }
-      throw new Error(lastErr);
+      return proxyData.secure_url;
     }
 
     function openApply(serviceId) {
