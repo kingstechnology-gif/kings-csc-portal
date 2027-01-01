@@ -742,8 +742,10 @@
     }
     function forceDownloadUrl(url) {
       if (!url) return "";
-      return url.includes("/upload/") && !url.includes("/upload/fl_attachment/")
-        ? url.replace("/upload/", "/upload/fl_attachment/")
+      const isPdf = url.toLowerCase().includes(".pdf");
+      const flags = isPdf ? "fl_attachment" : "fl_attachment,f_jpg,q_auto:best";
+      return url.includes("/upload/") && !url.includes("fl_attachment")
+        ? url.replace("/upload/", `/upload/${flags}/`)
         : url;
     }
 
