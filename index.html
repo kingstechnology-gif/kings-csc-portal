@@ -394,6 +394,9 @@
         <button type="button" class="slider-btn slider-next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
         <div id="bottomSliderDots" class="slider-dots"></div>
       </div>
+
+      <!-- Home Page Ad Slot (Below Bottom Slider) -->
+      <div id="homeAdSlot" class="hidden" style="margin-top:20px;text-align:center;"></div>
     </section>
 
     <!-- ================= APPLY FORM TAB ================= -->
@@ -491,6 +494,9 @@
         </div>
         <div id="trackResult" class="space-y"></div>
       </div>
+
+      <!-- Tracking Page Ad Slot -->
+      <div id="trackAdSlot" class="hidden" style="margin-top:20px;text-align:center;"></div>
     </section>
 
     <!-- ================= ADMIN TAB ================= -->
@@ -509,7 +515,7 @@
           <div class="flex-row">
             <button onclick="showAdminSub('orders')" class="btn-primary">Orders</button>
             <button onclick="showAdminSub('services')" class="btn-outline">Services & Form Builder</button>
-            <button onclick="showAdminSub('settings')" class="btn-outline">Branding / Header / Hero</button>
+            <button onclick="showAdminSub('settings')" class="btn-outline">Branding / Header / Hero / Ads</button>
           </div>
           <button onclick="adminSignOut()" class="btn-outline" style="border-color:#fb7185;color:#fda4af;">Logout</button>
         </div>
@@ -595,7 +601,7 @@
           </div>
         </div>
 
-        <!-- SETTINGS: HEADER LINKS, HERO CARD TEXT, BRANDING, SLIDER, UPI -->
+        <!-- SETTINGS: HEADER LINKS, HERO CARD TEXT, BRANDING, SLIDER, ADS, UPI -->
         <div id="admin-settings" class="hidden space-y">
           <div class="glass space-y" style="padding:22px;max-width:740px;">
             <div class="flex-between">
@@ -666,6 +672,19 @@
           </div>
 
           <div class="glass space-y" style="padding:22px;max-width:740px;">
+            <h3 style="font-size:16px;font-weight:800;"><i class="fa-solid fa-rectangle-ad" style="color:#fbbf24;"></i> Ads Management (AdSense / Adsterra / Custom HTML)</h3>
+            <div>
+              <label>Home Page Ad Code (Below Bottom Slider)</label>
+              <textarea id="setHomeAdCode" rows="4" placeholder="Paste <script> or HTML ad code here..."></textarea>
+            </div>
+            <div>
+              <label>Tracking Page Ad Code (Below Track Box)</label>
+              <textarea id="setTrackAdCode" rows="4" placeholder="Paste <script> or HTML ad code here..."></textarea>
+            </div>
+            <button onclick="saveGlobalSettings()" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Ad Codes</button>
+          </div>
+
+          <div class="glass space-y" style="padding:22px;max-width:740px;">
             <h3 style="font-size:15px;">Global Payment & Contact Settings</h3>
             <div><label>UPI ID (Dynamic QR)</label><input id="setUpiId" /></div>
             <div><label>WhatsApp Number (with 91)</label><input id="setWhatsapp" /></div>
@@ -720,7 +739,9 @@
       heroTitle: "Apply PAN, Certificates & PVC Cards Online",
       heroSub: "Auto-compressed document upload, instant UPI QR payment & real-time WhatsApp acknowledgement tracking.",
       heroBtn1: "Browse Services / சேவைகள்",
-      heroBtn2: "Track Status / நிலையை அறிய"
+      heroBtn2: "Track Status / நிலையை அறிய",
+      homeAdCode: "",
+      trackAdCode: ""
     };
     let allServices = [];
     let allOrders = [];
@@ -747,6 +768,26 @@
       return url.includes("/upload/") && !url.includes("fl_attachment")
         ? url.replace("/upload/", `/upload/${flags}/`)
         : url;
+    }
+
+    function renderAdSlot(elId, code) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const trimmed = (code || "").trim();
+      if (!trimmed) {
+        el.innerHTML = "";
+        el.classList.add("hidden");
+        return;
+      }
+      el.classList.remove("hidden");
+      el.innerHTML = trimmed;
+      // Re-execute any <script> tags inside the pasted ad code
+      el.querySelectorAll("script").forEach(oldScript => {
+        const newScript = document.createElement("script");
+        [...oldScript.attributes].forEach(attr => newScript.setAttribute(attr.name, attr.value));
+        if (oldScript.textContent) newScript.textContent = oldScript.textContent;
+        oldScript.parentNode.replaceChild(newScript, oldScript);
+      });
     }
 
     function copyTextBtn(btnEl, text) {
@@ -790,6 +831,9 @@
       document.getElementById("heroSub").textContent = globalSettings.heroSub;
       document.getElementById("heroBtn1").textContent = globalSettings.heroBtn1;
       document.getElementById("heroBtn2").textContent = globalSettings.heroBtn2;
+
+      renderAdSlot("homeAdSlot", globalSettings.homeAdCode);
+      renderAdSlot("trackAdSlot", globalSettings.trackAdCode);
     }
 
     function addHeaderLinkRow(l = {}) {
@@ -1707,6 +1751,8 @@
       document.getElementById("setHeroSub").value = globalSettings.heroSub || "";
       document.getElementById("setHeroBtn1").value = globalSettings.heroBtn1 || "";
       document.getElementById("setHeroBtn2").value = globalSettings.heroBtn2 || "";
+      document.getElementById("setHomeAdCode").value = globalSettings.homeAdCode || "";
+      document.getElementById("setTrackAdCode").value = globalSettings.trackAdCode || "";
       applyBranding();
       renderAdminHeaderLinks();
       renderAdminSliderList();
@@ -1721,6 +1767,8 @@
       globalSettings.heroSub = document.getElementById("setHeroSub").value.trim();
       globalSettings.heroBtn1 = document.getElementById("setHeroBtn1").value.trim();
       globalSettings.heroBtn2 = document.getElementById("setHeroBtn2").value.trim();
+      globalSettings.homeAdCode = document.getElementById("setHomeAdCode").value.trim();
+      globalSettings.trackAdCode = document.getElementById("setTrackAdCode").value.trim();
       globalSettings.headerLinks = [...document.querySelectorAll(".hl-row")].map(r => ({
         label: r.querySelector(".hl-label").value.trim(),
         url: r.querySelector(".hl-url").value.trim()
